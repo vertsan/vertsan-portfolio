@@ -152,6 +152,7 @@ function AdminDashboard() {
 	const [stats, setStats] = useState<CollectionStats | null>(null);
 	const [recentItems, setRecentItems] = useState<RecentItem[]>([]);
 	const [totalProfit, setTotalProfit] = useState(0);
+	const [paidProjects, setPaidProjects] = useState(0);
 	const [loading, setLoading] = useState(true);
 
 	useEffect(() => {
@@ -184,6 +185,9 @@ function AdminDashboard() {
 					0,
 				);
 				setTotalProfit(profitSum);
+				setPaidProjects(
+					projectItems.filter((p) => (Number(p.profit) || 0) > 0).length,
+				);
 
 				const allItems: RecentItem[] = [];
 				results.forEach((res, idx) => {
@@ -334,14 +338,15 @@ function AdminDashboard() {
 										${totalProfit.toLocaleString()}
 									</p>
 									<p className="mt-2 text-xs text-muted-foreground">
-										Combined earnings from {stats.projects} managed project
-										{stats.projects === 1 ? "" : "s"}
+										From {paidProjects} paid project
+										{paidProjects === 1 ? "" : "s"} out of {stats.projects}{" "}
+										managed
 									</p>
 								</div>
 							</div>
 							<div className="inline-flex items-center gap-2 self-start rounded-full border border-emerald-200 dark:border-emerald-500/20 bg-white/70 dark:bg-white/5 px-3 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
 								<TrendingUp className="size-3.5" />
-								Tracked in project management
+								Freelance project profit
 							</div>
 						</div>
 					</motion.div>

@@ -1,13 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import {
-	ArrowUpRight,
-	Briefcase,
-	DollarSign,
-	Download,
-	Github,
-	Linkedin,
-	Mail,
-} from "lucide-react";
+import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { type CSSProperties, useEffect, useState } from "react";
 import ElapsedYearsCounter from "#/components/ElapsedYearsCounter";
@@ -54,6 +46,33 @@ function useGlyphCellSize() {
 	return size;
 }
 
+function useCountUp(target: number, duration = 1400) {
+	const [value, setValue] = useState(0);
+	const reduced = useReducedMotion() ?? false;
+
+	useEffect(() => {
+		if (reduced || target <= 0) {
+			setValue(target);
+			return;
+		}
+
+		let frame = 0;
+		const start = performance.now();
+
+		const tick = (now: number) => {
+			const progress = Math.min((now - start) / duration, 1);
+			const eased = 1 - (1 - progress) ** 3;
+			setValue(Math.round(eased * target));
+			if (progress < 1) frame = requestAnimationFrame(tick);
+		};
+
+		frame = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(frame);
+	}, [target, duration, reduced]);
+
+	return value;
+}
+
 /**
  * Home hero — one full-bleed GradientASCII field with the copy anchored to the
  * bottom-left. The field carries the whole composition; the supporting UI is
@@ -71,6 +90,7 @@ export default function HeroSection() {
 	const paidProjects = projects.filter(
 		(p) => (Number(p.profit) || 0) > 0,
 	).length;
+	const animatedProfit = useCountUp(totalProfit);
 
 	return (
 		<section
@@ -136,113 +156,69 @@ export default function HeroSection() {
 			{/* ============================================================== */}
 			<div className="relative z-10 w-full pt-32">
 				<div className="mx-auto w-full max-w-336 px-5 pb-6 sm:px-8 sm:pb-8 lg:px-10 lg:pb-10">
-					<div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end lg:gap-12">
-						<div className="max-w-264">
-							{/* Live age counter */}
-							<ElapsedYearsCounter birthDate={BIRTH_DATE} />
+					<div className="max-w-264">
+						{/* Live age counter */}
+						<ElapsedYearsCounter birthDate={BIRTH_DATE} />
 
-							{/* Statement headline — same wrapper shape as the registry demo. */}
-							<motion.h1
-								layout
-								initial={{ opacity: 0 }}
-								whileInView={{ opacity: 1 }}
-								viewport={{ once: true }}
-								transition={{ duration: 0.5, delay: 0.12, ease: "easeOut" }}
-								className="mt-4 max-w-5xl text-balance text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-(--ui-text)"
+						{/* Statement headline ? same wrapper shape as the registry demo. */}
+						<motion.h1
+							layout
+							initial={{ opacity: 0 }}
+							whileInView={{ opacity: 1 }}
+							viewport={{ once: true }}
+							transition={{ duration: 0.5, delay: 0.12, ease: "easeOut" }}
+							className="mt-4 max-w-5xl text-balance text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-(--ui-text)"
+						>
+							<span className="inline-block">
+								Building fast,{" "}
+								<ContainerTextFlip words={HERO_ADJECTIVES} interval={2600} />
+								<br className="hidden sm:block" /> web &amp; mobile software.
+							</span>
+						</motion.h1>
+
+						{/* Supporting statement */}
+						<p
+							data-reveal
+							style={reveal(180)}
+							className="mt-5 max-w-184 text-pretty text-sm leading-relaxed text-(--ui-text-muted) sm:text-base"
+						>
+							I build accessible, scalable, and secure web and mobile
+							applications ? with modern architecture and thoughtful UX.
+						</p>
+
+						{/* Actions */}
+						<div
+							data-reveal
+							style={reveal(240)}
+							className="mt-7 flex flex-wrap items-center gap-3"
+						>
+							<Link
+								to="/projects"
+								className={buttonVariants({ variant: "ghost" })}
 							>
-								<span className="inline-block">
-									Building fast,{" "}
-									<ContainerTextFlip words={HERO_ADJECTIVES} interval={2600} />
-									<br className="hidden sm:block" /> web &amp; mobile software.
-								</span>
-							</motion.h1>
+								Explore Project
+								<ArrowUpRight
+									aria-hidden="true"
+									className="size-4 transition-transform duration-200"
+								/>
+							</Link>
 
-							{/* Supporting statement */}
-							<p
-								data-reveal
-								style={reveal(180)}
-								className="mt-5 max-w-184 text-pretty text-sm leading-relaxed text-(--ui-text-muted) sm:text-base"
+							<a
+								href="/resume.pdf"
+								download
+								className={buttonVariants({ variant: "ghost" })}
 							>
-								I build accessible, scalable, and secure web and mobile
-								applications — with modern architecture and thoughtful UX.
-							</p>
-
-							{/* Actions */}
-							<div
-								data-reveal
-								style={reveal(240)}
-								className="mt-7 flex flex-wrap items-center gap-3"
-							>
-								<Link
-									to="/projects"
-									className={buttonVariants({ variant: "ghost" })}
-								>
-									Explore Project
-									<ArrowUpRight
-										aria-hidden="true"
-										className="size-4 transition-transform duration-200"
-									/>
-								</Link>
-
-								<a
-									href="/resume.pdf"
-									download
-									className={buttonVariants({ variant: "ghost" })}
-								>
-									<Download aria-hidden="true" className="size-4" />
-									Download resume
-								</a>
-							</div>
+								<Download aria-hidden="true" className="size-4" />
+								Download resume
+							</a>
 						</div>
-
-						{totalProfit > 0 && (
-							<motion.div
-								initial={{ opacity: 0, y: 16 }}
-								whileInView={{ opacity: 1, y: 0 }}
-								viewport={{ once: true }}
-								transition={{ duration: 0.5, delay: 0.28, ease: "easeOut" }}
-								className="w-full max-w-sm lg:justify-self-end"
-							>
-								<div className="rounded-2xl border border-white/10 bg-(--ui-bg)/35 p-5 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.08)]">
-									<div className="flex items-center gap-2 text-(--ui-text-muted)">
-										<div className="flex size-8 items-center justify-center rounded-full bg-emerald-500/12 text-emerald-500">
-											<DollarSign className="size-4" />
-										</div>
-										<p className="text-[11px] font-medium uppercase tracking-[0.18em]">
-											Freelance earnings
-										</p>
-									</div>
-									<div className="mt-4 flex items-end justify-between gap-4">
-										<div>
-											<p className="text-3xl font-semibold tracking-tight text-(--ui-text)">
-												${totalProfit.toLocaleString()}
-											</p>
-											<p className="mt-1 text-xs text-(--ui-text-muted)">
-												Total profit from freelance projects
-											</p>
-										</div>
-										<div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-right">
-											<div className="flex items-center justify-end gap-1.5 text-(--ui-text)">
-												<Briefcase className="size-3.5 text-(--ui-text-muted)" />
-												<span className="text-sm font-semibold">
-													{paidProjects}
-												</span>
-											</div>
-											<p className="mt-0.5 text-[10px] uppercase tracking-[0.14em] text-(--ui-text-muted)">
-												Paid projects
-											</p>
-										</div>
-									</div>
-								</div>
-							</motion.div>
-						)}
 					</div>
 
-					{/* Baseline rail: socials, live counts, scroll cue. */}
+					{/* Baseline rail: socials + freelance impact. */}
 					<div
 						data-reveal
 						style={reveal(320)}
-						className="mt-9 flex flex-col gap-4  pt-5 sm:flex-row sm:items-center sm:justify-between"
+						className="mt-10 flex flex-col gap-6 border-t border-(--ui-text)/10 pt-5 sm:flex-row sm:items-end sm:justify-between"
 					>
 						<div className="flex items-center gap-1">
 							{socials.map(({ href, label, icon: Icon }) => (
@@ -259,6 +235,38 @@ export default function HeroSection() {
 								</a>
 							))}
 						</div>
+
+						{totalProfit > 0 && (
+							<div className="flex items-end gap-6 sm:gap-8">
+								<div>
+									<p className="text-[10px] font-medium uppercase tracking-[0.18em] text-(--ui-text-muted)">
+										Freelance profit
+									</p>
+									<p className="mt-1 text-2xl font-semibold tracking-tight text-(--ui-text) sm:text-3xl">
+										<span className="mr-1 text-emerald-500">$</span>
+										{animatedProfit.toLocaleString()}
+										<span className="ml-1 text-sm font-medium text-(--ui-text-muted)">
+											USD
+										</span>
+									</p>
+								</div>
+								<div
+									className="hidden h-10 w-px bg-(--ui-text)/10 sm:block"
+									aria-hidden="true"
+								/>
+								<div>
+									<p className="text-[10px] font-medium uppercase tracking-[0.18em] text-(--ui-text-muted)">
+										Paid projects
+									</p>
+									<p className="mt-1 text-2xl font-semibold tracking-tight text-(--ui-text) sm:text-3xl">
+										{paidProjects}
+										<span className="ml-2 text-sm font-medium text-(--ui-text-muted)">
+											delivered
+										</span>
+									</p>
+								</div>
+							</div>
+						)}
 					</div>
 				</div>
 			</div>
