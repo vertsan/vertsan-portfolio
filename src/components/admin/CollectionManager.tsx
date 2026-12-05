@@ -18,14 +18,14 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "#/components/ui/button";
+import { useAuth } from "#/lib/admin/auth-context";
 import type {
 	CollectionConfig,
 	CollectionKey,
 	FieldConfig,
 } from "#/lib/admin/config";
-import TagInput from "./TagInput";
-import { useAuth } from "#/lib/admin/auth-context";
 import { clearCache } from "#/lib/useLiveContent";
+import TagInput from "./TagInput";
 
 interface Props {
 	collection: CollectionKey;
@@ -61,7 +61,7 @@ export default function CollectionManager({ collection, title }: Props) {
 		(action: string, extra: Record<string, unknown> = {}) =>
 			fetch("/api/admin", {
 				method: "POST",
-				headers: { "Content-Type":"application/json" },
+				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ collection, action, ...extra }),
 			}).then((r) => r.json()),
 		[collection],
@@ -97,6 +97,8 @@ export default function CollectionManager({ collection, title }: Props) {
 		for (const field of config.fields) {
 			if (field.type === "tags") {
 				record[field.name] = [];
+			} else if (field.type === "number") {
+				record[field.name] = 0;
 			} else {
 				record[field.name] = "";
 			}
@@ -247,7 +249,7 @@ export default function CollectionManager({ collection, title }: Props) {
 
 				const res = await fetch("/api/admin/upload", {
 					method: "POST",
-					headers: { "Content-Type":"application/json" },
+					headers: { "Content-Type": "application/json" },
 					body: JSON.stringify({
 						name: file.name,
 						data: dataUrl,
@@ -266,7 +268,7 @@ export default function CollectionManager({ collection, title }: Props) {
 				const formData = new FormData();
 				formData.append("file", file);
 				formData.append("timestamp", String(timestamp));
-				formData.append("folder","vertsan");
+				formData.append("folder", "vertsan");
 				formData.append("api_key", api_key);
 				formData.append("signature", signature);
 
@@ -345,7 +347,10 @@ export default function CollectionManager({ collection, title }: Props) {
 					</div>
 				</div>
 				{!editing && isAdmin && (
-					<Button onClick={handleNew} className="gap-2 shadow-sm w-full sm:w-auto">
+					<Button
+						onClick={handleNew}
+						className="gap-2 shadow-sm w-full sm:w-auto"
+					>
 						<Plus className="size-4" />
 						Add {config.label.slice(0, -1)}
 					</Button>
@@ -614,6 +619,25 @@ export default function CollectionManager({ collection, title }: Props) {
 											</div>
 										)}
 									</div>
+								) : field.type === "number" ? (
+									<input
+										type="number"
+										min={0}
+										step="any"
+										value={
+											editing[field.name] === "" || editing[field.name] == null
+												? ""
+												: Number(editing[field.name])
+										}
+										onChange={(e) =>
+											handleFieldChange(
+												field.name,
+												e.target.value === "" ? 0 : Number(e.target.value),
+											)
+										}
+										className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
+										placeholder="0"
+									/>
 								) : field.type === "date" ? (
 									<input
 										type="date"
@@ -664,6 +688,10 @@ export default function CollectionManager({ collection, title }: Props) {
 						<div className="divide-y">
 							{items.map((item) => {
 								const dateVal = getDateValue(item);
+								const profit =
+									item.profit != null && Number(item.profit) > 0
+										? Number(item.profit)
+										: null;
 								return (
 									<div
 										key={item.id as number}
@@ -685,6 +713,14 @@ export default function CollectionManager({ collection, title }: Props) {
 														<>
 															<span>&middot;</span>
 															<span>{dateVal}</span>
+														</>
+													)}
+													{profit !== null && (
+														<>
+															<span>&middot;</span>
+															<span className="font-medium text-emerald-600 dark:text-emerald-400">
+																${profit.toLocaleString()}
+															</span>
 														</>
 													)}
 												</div>
@@ -713,7 +749,9 @@ export default function CollectionManager({ collection, title }: Props) {
 											</div>
 										) : (
 											<div className="opacity-70 transition-opacity">
-												<span className="text-[10px] text-muted-foreground/50 px-2 py-1 rounded-md bg-muted/30">Read only</span>
+												<span className="text-[10px] text-muted-foreground/50 px-2 py-1 rounded-md bg-muted/30">
+													Read only
+												</span>
 											</div>
 										)}
 									</div>

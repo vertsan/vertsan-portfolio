@@ -1,7 +1,7 @@
 export type FieldConfig = {
 	name: string;
 	label: string;
-	type: "text" | "tags" | "markdown" | "date" | "file";
+	type: "text" | "tags" | "markdown" | "date" | "file" | "number";
 	required?: boolean;
 };
 
@@ -50,12 +50,17 @@ export const collectionConfig: Record<string, CollectionConfig> = {
 			{ name: "slug", label: "Slug", type: "text", required: true },
 			{ name: "summary", label: "Summary", type: "text", required: true },
 			{ name: "status", label: "Status", type: "text", required: true },
+			{ name: "profit", label: "Profit (USD)", type: "number" },
 			{ name: "startDate", label: "Start Date", type: "date", required: true },
 			{ name: "endDate", label: "End Date", type: "date", required: true },
 			{ name: "image", label: "Image", type: "file" },
 			{ name: "link", label: "Link", type: "text" },
 			{ name: "github", label: "GitHub", type: "text" },
-			{ name: "downloadAndroid", label: "Download Android (APK)", type: "file" },
+			{
+				name: "downloadAndroid",
+				label: "Download Android (APK)",
+				type: "file",
+			},
 			{ name: "downloadIos", label: "Download iOS (IPA)", type: "file" },
 			{ name: "tags", label: "Tags", type: "tags", required: true },
 			{ name: "content", label: "Content", type: "markdown" },

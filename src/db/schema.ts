@@ -52,6 +52,7 @@ export const projects = pgTable("projects", {
 	downloadIos: text("download_ios"),
 	tags: text("tags").array().notNull().default([]),
 	content: text("content").notNull().default(""),
+	profit: integer("profit").notNull().default(0),
 	createdAt: timestamp("created_at").notNull().defaultNow(),
 	updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });

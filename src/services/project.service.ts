@@ -4,12 +4,13 @@ import {
 } from "#/repositories/project.repository";
 
 function slugify(text: string): string {
-	return text
-		.toLowerCase()
-		.replace(/[^\w\s-]/g, "")
-		.replace(/[\s_]+/g, "-")
-		.replace(/^-+|-+$/g, "")
-		|| "untitled";
+	return (
+		text
+			.toLowerCase()
+			.replace(/[^\w\s-]/g, "")
+			.replace(/[\s_]+/g, "-")
+			.replace(/^-+|-+$/g, "") || "untitled"
+	);
 }
 
 export function createProjectService() {
@@ -35,10 +36,15 @@ export function createProjectService() {
 			image: data.image ? String(data.image) : null,
 			link: data.link ? String(data.link) : null,
 			github: data.github ? String(data.github) : null,
-			downloadAndroid: data.downloadAndroid ? String(data.downloadAndroid) : null,
+			downloadAndroid: data.downloadAndroid
+				? String(data.downloadAndroid)
+				: null,
 			downloadIos: data.downloadIos ? String(data.downloadIos) : null,
 			tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
 			content: String(data.content ?? ""),
+			profit: Number.isFinite(Number(data.profit))
+				? Math.max(0, Math.round(Number(data.profit)))
+				: 0,
 		};
 		return repo.create(input);
 	}
@@ -46,7 +52,8 @@ export function createProjectService() {
 	function update(id: number, data: Partial<Record<string, unknown>>) {
 		const input: Partial<NewProject> = { updatedAt: new Date() };
 		if (data.title !== undefined) input.title = String(data.title);
-		if (data.slug !== undefined) input.slug = String(data.slug).trim() || undefined;
+		if (data.slug !== undefined)
+			input.slug = String(data.slug).trim() || undefined;
 		if (data.summary !== undefined) input.summary = String(data.summary);
 		if (data.status !== undefined) input.status = String(data.status);
 		if (data.startDate !== undefined) input.startDate = String(data.startDate);
@@ -58,12 +65,18 @@ export function createProjectService() {
 		if (data.github !== undefined)
 			input.github = data.github ? String(data.github) : null;
 		if (data.downloadAndroid !== undefined)
-			input.downloadAndroid = data.downloadAndroid ? String(data.downloadAndroid) : null;
+			input.downloadAndroid = data.downloadAndroid
+				? String(data.downloadAndroid)
+				: null;
 		if (data.downloadIos !== undefined)
 			input.downloadIos = data.downloadIos ? String(data.downloadIos) : null;
 		if (data.tags !== undefined)
 			input.tags = Array.isArray(data.tags) ? data.tags.map(String) : [];
 		if (data.content !== undefined) input.content = String(data.content);
+		if (data.profit !== undefined)
+			input.profit = Number.isFinite(Number(data.profit))
+				? Math.max(0, Math.round(Number(data.profit)))
+				: 0;
 		return repo.update(id, input);
 	}
 
