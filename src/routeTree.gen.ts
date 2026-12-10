@@ -18,19 +18,25 @@ import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NavbarDemoRouteImport } from './routes/navbar-demo'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as RequestProjectRouteImport } from './routes/request-project'
+import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TechnologiesRouteImport } from './routes/technologies'
 import { Route as VisitorsRouteImport } from './routes/visitors'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminCertificatesRouteImport } from './routes/admin.certificates'
 import { Route as AdminEducationRouteImport } from './routes/admin.education'
+import { Route as AdminInquiriesRouteImport } from './routes/admin.inquiries'
 import { Route as AdminJobsRouteImport } from './routes/admin.jobs'
 import { Route as AdminProjectsRouteImport } from './routes/admin.projects'
+import { Route as AdminServicesRouteImport } from './routes/admin.services'
 import { Route as AdminTechnologiesRouteImport } from './routes/admin.technologies'
 import { Route as ApiAdminRouteImport } from './routes/api.admin'
 import { Route as ApiDownloadRouteImport } from './routes/api.download'
+import { Route as ApiInquiriesRouteImport } from './routes/api.inquiries'
 import { Route as ApiPresenceRouteImport } from './routes/api.presence'
 import { Route as ApiPublicRouteImport } from './routes/api.public'
 import { Route as ApiResumeChatRouteImport } from './routes/api.resume-chat'
+import { Route as ApiServicesRouteImport } from './routes/api.services'
 import { Route as ApiTestimonialsRouteImport } from './routes/api.testimonials'
 import { Route as ApiVisitorCountriesRouteImport } from './routes/api.visitor-countries'
 import { Route as ApiVotesRouteImport } from './routes/api.votes'
@@ -89,6 +95,16 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RequestProjectRoute = RequestProjectRouteImport.update({
+  id: '/request-project',
+  path: '/request-project',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TechnologiesRoute = TechnologiesRouteImport.update({
   id: '/technologies',
   path: '/technologies',
@@ -114,6 +130,11 @@ const AdminEducationRoute = AdminEducationRouteImport.update({
   path: '/education',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminInquiriesRoute = AdminInquiriesRouteImport.update({
+  id: '/inquiries',
+  path: '/inquiries',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminJobsRoute = AdminJobsRouteImport.update({
   id: '/jobs',
   path: '/jobs',
@@ -122,6 +143,11 @@ const AdminJobsRoute = AdminJobsRouteImport.update({
 const AdminProjectsRoute = AdminProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminServicesRoute = AdminServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminTechnologiesRoute = AdminTechnologiesRouteImport.update({
@@ -139,6 +165,11 @@ const ApiDownloadRoute = ApiDownloadRouteImport.update({
   path: '/api/download',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiInquiriesRoute = ApiInquiriesRouteImport.update({
+  id: '/api/inquiries',
+  path: '/api/inquiries',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPresenceRoute = ApiPresenceRouteImport.update({
   id: '/api/presence',
   path: '/api/presence',
@@ -152,6 +183,11 @@ const ApiPublicRoute = ApiPublicRouteImport.update({
 const ApiResumeChatRoute = ApiResumeChatRouteImport.update({
   id: '/api/resume-chat',
   path: '/api/resume-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiServicesRoute = ApiServicesRouteImport.update({
+  id: '/api/services',
+  path: '/api/services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiTestimonialsRoute = ApiTestimonialsRouteImport.update({
@@ -225,18 +261,24 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/navbar-demo': typeof NavbarDemoRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/request-project': typeof RequestProjectRoute
+  '/services': typeof ServicesRoute
   '/technologies': typeof TechnologiesRoute
   '/visitors': typeof VisitorsRoute
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/education': typeof AdminEducationRoute
+  '/admin/inquiries': typeof AdminInquiriesRoute
   '/admin/jobs': typeof AdminJobsRoute
   '/admin/projects': typeof AdminProjectsRoute
+  '/admin/services': typeof AdminServicesRoute
   '/admin/technologies': typeof AdminTechnologiesRoute
   '/api/admin': typeof ApiAdminRouteWithChildren
   '/api/download': typeof ApiDownloadRoute
+  '/api/inquiries': typeof ApiInquiriesRoute
   '/api/presence': typeof ApiPresenceRoute
   '/api/public': typeof ApiPublicRoute
   '/api/resume-chat': typeof ApiResumeChatRoute
+  '/api/services': typeof ApiServicesRoute
   '/api/testimonials': typeof ApiTestimonialsRoute
   '/api/visitor-countries': typeof ApiVisitorCountriesRoute
   '/api/votes': typeof ApiVotesRoute
@@ -259,18 +301,24 @@ export interface FileRoutesByTo {
   '/experience': typeof ExperienceRoute
   '/login': typeof LoginRoute
   '/navbar-demo': typeof NavbarDemoRoute
+  '/request-project': typeof RequestProjectRoute
+  '/services': typeof ServicesRoute
   '/technologies': typeof TechnologiesRoute
   '/visitors': typeof VisitorsRoute
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/education': typeof AdminEducationRoute
+  '/admin/inquiries': typeof AdminInquiriesRoute
   '/admin/jobs': typeof AdminJobsRoute
   '/admin/projects': typeof AdminProjectsRoute
+  '/admin/services': typeof AdminServicesRoute
   '/admin/technologies': typeof AdminTechnologiesRoute
   '/api/admin': typeof ApiAdminRouteWithChildren
   '/api/download': typeof ApiDownloadRoute
+  '/api/inquiries': typeof ApiInquiriesRoute
   '/api/presence': typeof ApiPresenceRoute
   '/api/public': typeof ApiPublicRoute
   '/api/resume-chat': typeof ApiResumeChatRoute
+  '/api/services': typeof ApiServicesRoute
   '/api/testimonials': typeof ApiTestimonialsRoute
   '/api/visitor-countries': typeof ApiVisitorCountriesRoute
   '/api/votes': typeof ApiVotesRoute
@@ -296,18 +344,24 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/navbar-demo': typeof NavbarDemoRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/request-project': typeof RequestProjectRoute
+  '/services': typeof ServicesRoute
   '/technologies': typeof TechnologiesRoute
   '/visitors': typeof VisitorsRoute
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/education': typeof AdminEducationRoute
+  '/admin/inquiries': typeof AdminInquiriesRoute
   '/admin/jobs': typeof AdminJobsRoute
   '/admin/projects': typeof AdminProjectsRoute
+  '/admin/services': typeof AdminServicesRoute
   '/admin/technologies': typeof AdminTechnologiesRoute
   '/api/admin': typeof ApiAdminRouteWithChildren
   '/api/download': typeof ApiDownloadRoute
+  '/api/inquiries': typeof ApiInquiriesRoute
   '/api/presence': typeof ApiPresenceRoute
   '/api/public': typeof ApiPublicRoute
   '/api/resume-chat': typeof ApiResumeChatRoute
+  '/api/services': typeof ApiServicesRoute
   '/api/testimonials': typeof ApiTestimonialsRoute
   '/api/visitor-countries': typeof ApiVisitorCountriesRoute
   '/api/votes': typeof ApiVotesRoute
@@ -334,18 +388,24 @@ export interface FileRouteTypes {
     | '/login'
     | '/navbar-demo'
     | '/projects'
+    | '/request-project'
+    | '/services'
     | '/technologies'
     | '/visitors'
     | '/admin/certificates'
     | '/admin/education'
+    | '/admin/inquiries'
     | '/admin/jobs'
     | '/admin/projects'
+    | '/admin/services'
     | '/admin/technologies'
     | '/api/admin'
     | '/api/download'
+    | '/api/inquiries'
     | '/api/presence'
     | '/api/public'
     | '/api/resume-chat'
+    | '/api/services'
     | '/api/testimonials'
     | '/api/visitor-countries'
     | '/api/votes'
@@ -368,18 +428,24 @@ export interface FileRouteTypes {
     | '/experience'
     | '/login'
     | '/navbar-demo'
+    | '/request-project'
+    | '/services'
     | '/technologies'
     | '/visitors'
     | '/admin/certificates'
     | '/admin/education'
+    | '/admin/inquiries'
     | '/admin/jobs'
     | '/admin/projects'
+    | '/admin/services'
     | '/admin/technologies'
     | '/api/admin'
     | '/api/download'
+    | '/api/inquiries'
     | '/api/presence'
     | '/api/public'
     | '/api/resume-chat'
+    | '/api/services'
     | '/api/testimonials'
     | '/api/visitor-countries'
     | '/api/votes'
@@ -404,18 +470,24 @@ export interface FileRouteTypes {
     | '/login'
     | '/navbar-demo'
     | '/projects'
+    | '/request-project'
+    | '/services'
     | '/technologies'
     | '/visitors'
     | '/admin/certificates'
     | '/admin/education'
+    | '/admin/inquiries'
     | '/admin/jobs'
     | '/admin/projects'
+    | '/admin/services'
     | '/admin/technologies'
     | '/api/admin'
     | '/api/download'
+    | '/api/inquiries'
     | '/api/presence'
     | '/api/public'
     | '/api/resume-chat'
+    | '/api/services'
     | '/api/testimonials'
     | '/api/visitor-countries'
     | '/api/votes'
@@ -441,13 +513,17 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   NavbarDemoRoute: typeof NavbarDemoRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
+  RequestProjectRoute: typeof RequestProjectRoute
+  ServicesRoute: typeof ServicesRoute
   TechnologiesRoute: typeof TechnologiesRoute
   VisitorsRoute: typeof VisitorsRoute
   ApiAdminRoute: typeof ApiAdminRouteWithChildren
   ApiDownloadRoute: typeof ApiDownloadRoute
+  ApiInquiriesRoute: typeof ApiInquiriesRoute
   ApiPresenceRoute: typeof ApiPresenceRoute
   ApiPublicRoute: typeof ApiPublicRoute
   ApiResumeChatRoute: typeof ApiResumeChatRoute
+  ApiServicesRoute: typeof ApiServicesRoute
   ApiTestimonialsRoute: typeof ApiTestimonialsRoute
   ApiVisitorCountriesRoute: typeof ApiVisitorCountriesRoute
   ApiVotesRoute: typeof ApiVotesRoute
@@ -521,6 +597,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/request-project': {
+      id: '/request-project'
+      path: '/request-project'
+      fullPath: '/request-project'
+      preLoaderRoute: typeof RequestProjectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/technologies': {
       id: '/technologies'
       path: '/technologies'
@@ -556,6 +646,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminEducationRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/inquiries': {
+      id: '/admin/inquiries'
+      path: '/inquiries'
+      fullPath: '/admin/inquiries'
+      preLoaderRoute: typeof AdminInquiriesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/jobs': {
       id: '/admin/jobs'
       path: '/jobs'
@@ -568,6 +665,13 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/admin/projects'
       preLoaderRoute: typeof AdminProjectsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/services': {
+      id: '/admin/services'
+      path: '/services'
+      fullPath: '/admin/services'
+      preLoaderRoute: typeof AdminServicesRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/technologies': {
@@ -591,6 +695,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDownloadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/inquiries': {
+      id: '/api/inquiries'
+      path: '/api/inquiries'
+      fullPath: '/api/inquiries'
+      preLoaderRoute: typeof ApiInquiriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/presence': {
       id: '/api/presence'
       path: '/api/presence'
@@ -610,6 +721,13 @@ declare module '@tanstack/react-router' {
       path: '/api/resume-chat'
       fullPath: '/api/resume-chat'
       preLoaderRoute: typeof ApiResumeChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/services': {
+      id: '/api/services'
+      path: '/api/services'
+      fullPath: '/api/services'
+      preLoaderRoute: typeof ApiServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/testimonials': {
@@ -702,8 +820,10 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminCertificatesRoute: typeof AdminCertificatesRoute
   AdminEducationRoute: typeof AdminEducationRoute
+  AdminInquiriesRoute: typeof AdminInquiriesRoute
   AdminJobsRoute: typeof AdminJobsRoute
   AdminProjectsRoute: typeof AdminProjectsRoute
+  AdminServicesRoute: typeof AdminServicesRoute
   AdminTechnologiesRoute: typeof AdminTechnologiesRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
@@ -711,8 +831,10 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminCertificatesRoute: AdminCertificatesRoute,
   AdminEducationRoute: AdminEducationRoute,
+  AdminInquiriesRoute: AdminInquiriesRoute,
   AdminJobsRoute: AdminJobsRoute,
   AdminProjectsRoute: AdminProjectsRoute,
+  AdminServicesRoute: AdminServicesRoute,
   AdminTechnologiesRoute: AdminTechnologiesRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
@@ -771,13 +893,17 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   NavbarDemoRoute: NavbarDemoRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
+  RequestProjectRoute: RequestProjectRoute,
+  ServicesRoute: ServicesRoute,
   TechnologiesRoute: TechnologiesRoute,
   VisitorsRoute: VisitorsRoute,
   ApiAdminRoute: ApiAdminRouteWithChildren,
   ApiDownloadRoute: ApiDownloadRoute,
+  ApiInquiriesRoute: ApiInquiriesRoute,
   ApiPresenceRoute: ApiPresenceRoute,
   ApiPublicRoute: ApiPublicRoute,
   ApiResumeChatRoute: ApiResumeChatRoute,
+  ApiServicesRoute: ApiServicesRoute,
   ApiTestimonialsRoute: ApiTestimonialsRoute,
   ApiVisitorCountriesRoute: ApiVisitorCountriesRoute,
   ApiVotesRoute: ApiVotesRoute,

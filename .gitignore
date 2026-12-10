@@ -21,6 +21,5 @@ todos.json
 # Local Vercel folder (build output)
 .vercel
 
-# Drizzle migrations
-drizzle/
+# Local databases
 *.db

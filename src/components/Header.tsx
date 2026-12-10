@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Award, FolderKanban, Home, LogIn, UserRound } from "lucide-react";
+import { Award, FolderKanban, Home, LogIn, UserRound, Wrench } from "lucide-react";
 import {
 	startTransition,
 	useCallback,
@@ -26,6 +26,7 @@ const navItems = [
 	{ name: "Home", link: "/", icon: Home },
 	{ name: "About", link: "/about", icon: UserRound },
 	{ name: "Projects", link: "/projects", icon: FolderKanban },
+	{ name: "Services", link: "/services", icon: Wrench },
 	{ name: "Certificates", link: "/certificates", icon: Award },
 ];
 
@@ -96,6 +97,9 @@ export default function Header() {
 				/>
 
 				<div className="relative z-20 flex shrink-0 items-center gap-1 md:gap-1.5">
+					<Button asChild size="sm" className="hidden rounded-full px-4 sm:inline-flex">
+						<Link to="/request-project">Start a project</Link>
+					</Button>
 					<PresenceBadge />
 					<ThemeToggle />
 					<Button
@@ -157,6 +161,16 @@ export default function Header() {
 					})}
 
 					<div className="mt-1 w-full border-t border-border/40 pt-1">
+						<Link
+							to="/request-project"
+							onClick={closeMenu}
+							className="header-chip header-chip-nav flex min-h-11 w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-sm font-medium cursor-pointer"
+						>
+							<span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+								<Wrench className="size-4" />
+							</span>
+							Request a project
+						</Link>
 						<Link
 							to="/login"
 							onClick={closeMenu}

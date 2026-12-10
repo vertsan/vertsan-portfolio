@@ -8,7 +8,9 @@ const footerLinks = [
 	{ to: "/" as const, label:"Home" },
 	{ to: "/about" as const, label:"About" },
 	{ to: "/projects" as const, label:"Projects" },
+	{ to: "/services" as const, label:"Services" },
 	{ to: "/certificates" as const, label:"Certificates" },
+	{ to: "/request-project" as const, label:"Request a project" },
 	{ to: "/visitors" as const, label:"Visitors" },
 ];
 

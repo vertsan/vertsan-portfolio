@@ -1,0 +1,8 @@
+ALTER TABLE "project_inquiries" ADD CONSTRAINT "project_inquiries_currency_check" CHECK ("project_inquiries"."currency" IN ('USD', 'KHR'));--> statement-breakpoint
+ALTER TABLE "project_inquiries" ADD CONSTRAINT "project_inquiries_status_check" CHECK ("project_inquiries"."status" IN ('inquiry', 'under_review', 'quotation_sent', 'approved', 'archived'));--> statement-breakpoint
+ALTER TABLE "project_inquiries" ADD CONSTRAINT "project_inquiries_contact_method_check" CHECK ("project_inquiries"."preferred_contact_method" IN ('email', 'telegram', 'whatsapp'));--> statement-breakpoint
+ALTER TABLE "service_packages" ADD CONSTRAINT "service_packages_currency_check" CHECK ("service_packages"."currency" IN ('USD', 'KHR'));--> statement-breakpoint
+ALTER TABLE "service_packages" ADD CONSTRAINT "service_packages_pricing_type_check" CHECK ("service_packages"."pricing_type" IN ('custom', 'starting_at', 'fixed'));--> statement-breakpoint
+ALTER TABLE "service_packages" ADD CONSTRAINT "service_packages_price_nonnegative_check" CHECK ("service_packages"."price" IS NULL OR "service_packages"."price" >= 0);--> statement-breakpoint
+ALTER TABLE "services" ADD CONSTRAINT "services_pricing_type_check" CHECK ("services"."pricing_type" IN ('custom', 'starting_at', 'fixed', 'hourly'));--> statement-breakpoint
+ALTER TABLE "services" ADD CONSTRAINT "services_price_nonnegative_check" CHECK (("services"."starting_price_usd" IS NULL OR "services"."starting_price_usd" >= 0) AND ("services"."starting_price_khr" IS NULL OR "services"."starting_price_khr" >= 0));

@@ -29,11 +29,10 @@ const socials = [
 		label: "LinkedIn",
 		icon: <Linkedin className="size-4" />,
 	},
-	{ href: `mailto:${EMAIL}`, label: "Email", icon: <Mail className="size-4" /> },
 	{
-		href: "t.me/vertsan",
-		label: "Telegram",
-		icon: <HugeiconsIcon icon={TelegramIcon} className="size-4" />,
+		href: `mailto:${EMAIL}`,
+		label: "Email",
+		icon: <Mail className="size-4" />,
 	},
 ];
 
@@ -194,7 +193,7 @@ export default function HeroSection() {
 							className="mt-5 max-w-184 text-pretty text-sm leading-relaxed text-(--ui-text-muted) sm:text-base"
 						>
 							I build accessible, scalable, and secure web and mobile
-							applications ? with modern architecture and thoughtful UX.
+							applications with modern architecture and thoughtful UX.
 						</p>
 
 						{/* Actions */}
@@ -204,14 +203,20 @@ export default function HeroSection() {
 							className="mt-7 flex flex-wrap items-center gap-3"
 						>
 							<Link
+								to="/services"
+								hash="pricing"
+								className={buttonVariants({ variant: "default" })}
+							>
+								Services &amp; pricing
+								<ArrowUpRight aria-hidden="true" className="size-4" />
+							</Link>
+
+							<Link
 								to="/projects"
 								className={buttonVariants({ variant: "ghost" })}
 							>
-								Explore Project
-								<ArrowUpRight
-									aria-hidden="true"
-									className="size-4 transition-transform duration-200"
-								/>
+								Explore projects
+								<ArrowUpRight aria-hidden="true" className="size-4" />
 							</Link>
 
 							<a
@@ -231,20 +236,46 @@ export default function HeroSection() {
 						style={reveal(320)}
 						className="mt-10 flex flex-col gap-6 border-t border-(--ui-text)/10 pt-5 sm:flex-row sm:items-end sm:justify-between"
 					>
-						<div className="flex items-center gap-1">
-							{socials.map(({ href, label, icon }) => (
+						<div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+							<div className="flex items-center gap-1">
+								{socials.map(({ href, label, icon }) => (
+									<a
+										key={label}
+										href={href}
+										target="_blank"
+										rel="noreferrer"
+										aria-label={label}
+										title={label}
+										className="ui-focusable flex size-9 items-center justify-center rounded-full text-(--ui-text-muted) transition-colors"
+									>
+										{icon}
+									</a>
+								))}
+							</div>
+							<div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+								<span className="text-(--ui-text-muted)">
+									Have a project in mind?
+								</span>
 								<a
-									key={label}
-									href={href}
-									target={href.startsWith("mailto:") ? undefined : "_blank"}
-									rel="noreferrer"
-									aria-label={label}
-									title={label}
-									className="ui-focusable flex size-9 items-center justify-center rounded-full text-(--ui-text-muted) transition-colors"
+									href={`mailto:${EMAIL}`}
+									className="ui-focusable inline-flex items-center gap-1.5 font-medium text-(--ui-text)"
 								>
-									{icon}
+									<Mail aria-hidden="true" className="size-3.5" /> Email me
 								</a>
-							))}	
+								<a
+									href="https://t.me/vertsan"
+									target="_blank"
+									rel="noreferrer"
+									className="ui-focusable inline-flex items-center gap-1.5 font-medium text-(--ui-text)"
+								>
+									<HugeiconsIcon
+										aria-hidden="true"
+										icon={TelegramIcon}
+										className="size-3.5"
+									/>{" "}
+									Telegram
+								</a>
+							</div>
 						</div>
 
 						{totalProfit > 0 && (
