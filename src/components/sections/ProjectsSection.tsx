@@ -2,10 +2,8 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import { marked } from "marked";
 import { type CSSProperties, memo, useMemo, useState } from "react";
-import GradientASCII from "#/components/GradientASCII";
 import { Badge } from "#/components/ui/badge";
 import { Button } from "#/components/ui/button";
-import { VoteControl } from "#/components/ui/vote-control";
 import {
 	Card,
 	CardContent,
@@ -13,14 +11,14 @@ import {
 	CardHeader,
 	CardTitle,
 } from "#/components/ui/card";
-import { useProjectVotes } from "#/hooks/use-project-votes";
 import Pagination from "#/components/ui/pagination";
 import SectionHeading from "#/components/ui/section-heading";
 import { Skeleton } from "#/components/ui/skeleton";
-import { ASCII_FADE_MASK, GRADIENT_ASCII_COLORS } from "#/lib/gradient-ascii";
-import type { VoteTally } from "#/services/project-vote.service";
-import { useIsDark } from "#/lib/useIsDark";
+import { VoteControl } from "#/components/ui/vote-control";
+import { useProjectVotes } from "#/hooks/use-project-votes";
+import { sortProjects } from "#/lib/project-order";
 import { setCache, useLiveContent } from "#/lib/useLiveContent";
+import type { VoteTally } from "#/services/project-vote.service";
 import "#/lib/markdown";
 
 export interface Project {
@@ -38,12 +36,14 @@ export interface Project {
 	downloadIos?: string | null;
 	tags: string[];
 	content: string;
+	profit?: number;
+	sortOrder?: number;
 }
 
 function prefetchProjects() {
 	fetch("/api/public", {
 		method: "POST",
-		headers: { "Content-Type":"application/json" },
+		headers: { "Content-Type": "application/json" },
 		body: JSON.stringify({ collection: "projects" }),
 	})
 		.then((r) => r.json())
@@ -51,14 +51,6 @@ function prefetchProjects() {
 			if (data.items) setCache("projects", data.items);
 		})
 		.catch(() => {});
-}
-
-function getDomain(url: string) {
-	try {
-		return new URL(url).hostname.replace("www.", "");
-	} catch {
-		return "";
-	}
 }
 
 /** Rounded-square logo on the preview, derived from the existing project link. */
@@ -131,7 +123,6 @@ function ProjectPreview({ project }: { project: Project }) {
 					</a>
 				)}
 			</div>
-			
 		</div>
 	);
 }
@@ -261,19 +252,11 @@ export default function ProjectsSection() {
 	const { items: projects, loading } = useLiveContent<Project>("projects");
 	const location = useLocation();
 	const isHome = location.pathname === "/";
-	const isDark = useIsDark();
 	const MAX_HOME = 6;
 	const PAGE_SIZE = 6;
 	const [page, setPage] = useState(1);
 
-	const sortedProjects = useMemo(
-		() =>
-			[...projects].sort(
-				(a, b) =>
-					new Date(b.startDate).getTime() - new Date(a.startDate).getTime(),
-			),
-		[projects],
-	);
+	const sortedProjects = useMemo(() => sortProjects(projects), [projects]);
 
 	const pageCount = Math.max(1, Math.ceil(sortedProjects.length / PAGE_SIZE));
 	const safePage = Math.min(page, pageCount);
@@ -292,7 +275,7 @@ export default function ProjectsSection() {
 		setPage(nextPage);
 		document
 			.getElementById("projects")
-			?.scrollIntoView({ behavior: "smooth", block:"start" });
+			?.scrollIntoView({ behavior: "smooth", block: "start" });
 	};
 
 	if (loading && projects.length === 0) return <ProjectsShimmer />;

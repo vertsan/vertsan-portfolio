@@ -16,6 +16,11 @@ function slugify(text: string): string {
 export function createProjectService() {
 	const repo = createProjectRepository();
 
+	function normalizeSortOrder(value: unknown): number {
+		const numeric = Number(value);
+		return Number.isFinite(numeric) ? Math.max(0, Math.round(numeric)) : 0;
+	}
+
 	function list() {
 		return repo.findAll();
 	}
@@ -45,6 +50,7 @@ export function createProjectService() {
 			profit: Number.isFinite(Number(data.profit))
 				? Math.max(0, Math.round(Number(data.profit)))
 				: 0,
+			sortOrder: normalizeSortOrder(data.sortOrder),
 		};
 		return repo.create(input);
 	}
@@ -77,6 +83,8 @@ export function createProjectService() {
 			input.profit = Number.isFinite(Number(data.profit))
 				? Math.max(0, Math.round(Number(data.profit)))
 				: 0;
+		if (data.sortOrder !== undefined)
+			input.sortOrder = normalizeSortOrder(data.sortOrder);
 		return repo.update(id, input);
 	}
 
@@ -84,5 +92,9 @@ export function createProjectService() {
 		return repo.remove(id);
 	}
 
-	return { list, get, create, update, remove };
+	function reorder(ids: number[]) {
+		return repo.reorder(ids.filter((id) => Number.isInteger(id)));
+	}
+
+	return { list, get, create, update, remove, reorder };
 }

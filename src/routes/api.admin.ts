@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { hasAdminSession, unauthorizedResponse } from "#/lib/admin/server-auth";
 import { collectionConfig } from "#/lib/admin/config";
+import { hasAdminSession, unauthorizedResponse } from "#/lib/admin/server-auth";
 import { createCertificateService } from "#/services/certificate.service";
 import { createEducationService } from "#/services/education.service";
 import { createJobService } from "#/services/job.service";
 import { createProjectService } from "#/services/project.service";
 import { createTechnologyService } from "#/services/technology.service";
 
-const MUTATIONS = new Set(["create", "update", "delete"]);
+const MUTATIONS = new Set(["create", "update", "delete", "reorder"]);
 
 function requireAdmin(request: Request): Response | null {
 	return hasAdminSession(request) ? null : unauthorizedResponse();
@@ -31,11 +31,12 @@ export const Route = createFileRoute("/api/admin")({
 			POST: async ({ request }) => {
 				try {
 					const body = await request.json();
-					const { collection, action, id, data } = body as {
+					const { collection, action, id, data, ids } = body as {
 						collection: string;
 						action: string;
 						id?: number;
 						data?: Record<string, unknown>;
+						ids?: number[];
 					};
 
 					if (!validCollections.has(collection)) {
@@ -92,6 +93,18 @@ export const Route = createFileRoute("/api/admin")({
 							if (!id)
 								return Response.json({ error: "Missing id" }, { status: 400 });
 							await service.remove(id);
+							return Response.json({ success: true });
+						}
+						case "reorder": {
+							if (collection !== "projects" || !Array.isArray(ids))
+								return Response.json(
+									{ error: "Invalid reorder payload" },
+									{ status: 400 },
+								);
+							const projectService = services.projects as unknown as {
+								reorder: (ids: number[]) => Promise<unknown>;
+							};
+							await projectService.reorder(ids.map(Number));
 							return Response.json({ success: true });
 						}
 						default:

@@ -1,11 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-	ArrowLeft,
-	Github,
-	Globe,
-	Smartphone,
-	Table2,
-} from "lucide-react";
+import { ArrowLeft, Github, Globe, Smartphone, Table2 } from "lucide-react";
 import { marked } from "marked";
 import { useEffect, useMemo, useState } from "react";
 import { Badge } from "#/components/ui/badge";
@@ -22,6 +16,7 @@ import { Skeleton } from "#/components/ui/skeleton";
 import { VoteControl } from "#/components/ui/vote-control";
 import { useProjectVotes } from "#/hooks/use-project-votes";
 import { ASCII_FADE_MASK } from "#/lib/gradient-ascii";
+import { sortProjects } from "#/lib/project-order";
 import { useIsDark } from "#/lib/useIsDark";
 import { getCache, setCache, useLiveContent } from "#/lib/useLiveContent";
 import "#/lib/markdown";
@@ -41,6 +36,7 @@ interface Project {
 	downloadIos?: string | null;
 	tags: string[];
 	content: string;
+	sortOrder?: number;
 }
 
 export const Route = createFileRoute("/projects/$projectId")({
@@ -48,11 +44,43 @@ export const Route = createFileRoute("/projects/$projectId")({
 });
 
 const TECH_KEYWORDS = [
-	"react", "next", "vue", "angular", "svelte", "tanstack", "typescript",
-	"javascript", "tailwind", "node", "express", "nest", "django", "flask",
-	"python", "golang", "java", "spring", "php", "laravel", "ruby", "rails",
-	"postgres", "mysql", "mongo", "sqlite", "firebase", "supabase", "graphql",
-	"redis", "docker", "kubernetes", "aws", "azure", "gcp", "figma", "git",
+	"react",
+	"next",
+	"vue",
+	"angular",
+	"svelte",
+	"tanstack",
+	"typescript",
+	"javascript",
+	"tailwind",
+	"node",
+	"express",
+	"nest",
+	"django",
+	"flask",
+	"python",
+	"golang",
+	"java",
+	"spring",
+	"php",
+	"laravel",
+	"ruby",
+	"rails",
+	"postgres",
+	"mysql",
+	"mongo",
+	"sqlite",
+	"firebase",
+	"supabase",
+	"graphql",
+	"redis",
+	"docker",
+	"kubernetes",
+	"aws",
+	"azure",
+	"gcp",
+	"figma",
+	"git",
 ];
 
 const CHIP_COLORS = [
@@ -203,7 +231,10 @@ function ProjectDetail() {
 	);
 
 	const moreProjects = useMemo(
-		() => allProjects.filter((item) => item.slug !== project?.slug).slice(0, 4),
+		() =>
+			sortProjects(
+				allProjects.filter((item) => item.slug !== project?.slug),
+			).slice(0, 4),
 		[allProjects, project?.slug],
 	);
 
@@ -212,7 +243,8 @@ function ProjectDetail() {
 		TECH_KEYWORDS.some((keyword) => tag.toLowerCase().includes(keyword)),
 	);
 	const useCases = tags.filter(
-		(tag) => !TECH_KEYWORDS.some((keyword) => tag.toLowerCase().includes(keyword)),
+		(tag) =>
+			!TECH_KEYWORDS.some((keyword) => tag.toLowerCase().includes(keyword)),
 	);
 	const builtWithChips = builtWith.length ? builtWith : tags;
 	const useCaseChips = useCases.length

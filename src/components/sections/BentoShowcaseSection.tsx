@@ -8,6 +8,7 @@ import {
 import { type CSSProperties, useMemo } from "react";
 import SectionHeading from "#/components/ui/section-heading";
 import { Skeleton } from "#/components/ui/skeleton";
+import { sortProjects } from "#/lib/project-order";
 import { useLiveContent } from "#/lib/useLiveContent";
 import { BentoCard, BentoGrid } from "#/registry/magicui/bento-grid";
 import "./BentoShowcaseSection.css";
@@ -18,6 +19,7 @@ interface BentoProject {
 	summary?: string;
 	status?: string;
 	startDate?: string;
+	sortOrder?: number;
 	image?: string | null;
 }
 
@@ -85,14 +87,7 @@ export default function BentoShowcaseSection() {
 
 	const projects = useMemo(
 		() =>
-			[...items]
-				.filter((project) => project.slug)
-				.sort(
-					(a, b) =>
-						new Date(b.startDate ?? 0).getTime() -
-						new Date(a.startDate ?? 0).getTime(),
-				)
-				.slice(0, MAX_ITEMS),
+			sortProjects(items.filter((project) => project.slug)).slice(0, MAX_ITEMS),
 		[items],
 	);
 
