@@ -94,12 +94,12 @@ const BAR_SURFACE_BASE = "pointer-events-none absolute inset-0 -z-10";
 const SURFACE = {
 	desktop: {
 		solid:
-			"rounded-2xl border border-border/60 bg-background/70 shadow-[0_8px_28px_-14px_rgb(0_0_0/0.32)] backdrop-blur-md",
+			"rounded-2xl border border-border/70 bg-background/95 shadow-[0_8px_28px_-14px_rgb(0_0_0/0.32)] backdrop-blur-xl",
 		clear: "rounded-full border border-transparent bg-transparent shadow-none",
 	},
 	mobile: {
 		solid:
-			"rounded-2xl border border-border/60 bg-background/80 shadow-[0_8px_28px_-14px_rgb(0_0_0/0.32)] backdrop-blur-md",
+			"rounded-2xl border border-border/70 bg-background/95 shadow-[0_8px_28px_-14px_rgb(0_0_0/0.32)] backdrop-blur-xl",
 		clear: "rounded-3xl border border-transparent bg-transparent shadow-none",
 	},
 } as const;
@@ -107,7 +107,7 @@ const SURFACE = {
 /** Fraction of `threshold` at which the bar expands again (hysteresis band). */
 const RELEASE_RATIO = 0.6;
 
-const DESKTOP_QUERY = "(min-width: 768px)";
+const DESKTOP_QUERY = "(min-width: 1024px)";
 
 const PILL_TRANSITION = {
 	type: "spring",
@@ -256,10 +256,10 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
 			className={cn(
 				// `isolate` keeps the surface layer behind the content without
 				// forcing a `z-index` onto every child.
-				"relative z-10 isolate mx-auto hidden w-full self-start flex-nowrap items-center justify-between px-4 py-2.5 md:flex [contain:layout_style]",
+				"relative z-10 isolate mx-auto hidden w-full self-start flex-nowrap items-center justify-between px-4 py-2.5 lg:flex [contain:layout_style]",
 				BAR_GEOMETRY,
 				reducedMotion ? "duration-0" : BAR_DURATION,
-				isVisible ? "max-w-[min(52rem,94vw)]" :"max-w-[92rem]",
+				isVisible ? "max-w-[min(70rem,94vw)]" :"max-w-[92rem]",
 				className,
 			)}
 		>
@@ -283,7 +283,7 @@ export const NavItems = ({
 	return (
 		<div
 			className={cn(
-				"hidden min-w-0 flex-1 flex-nowrap items-center justify-center gap-0.5 whitespace-nowrap md:flex",
+				"hidden min-w-0 flex-1 flex-nowrap items-center justify-center gap-0.5 whitespace-nowrap lg:flex",
 				className,
 			)}
 		>
@@ -332,7 +332,7 @@ export const MobileNav = ({ children, className, visible }: MobileNavProps) => {
 		<div
 			data-scrolled={isVisible ? "true" :"false"}
 			className={cn(
-				"relative z-10 isolate mx-auto flex w-full flex-col items-center justify-between px-3 py-2 md:hidden [contain:layout_style]",
+				"relative z-10 isolate mx-auto flex w-full flex-col items-center justify-between px-3 py-2 lg:hidden [contain:layout_style]",
 				BAR_GEOMETRY,
 				reducedMotion ? "duration-0" : BAR_DURATION,
 				isVisible

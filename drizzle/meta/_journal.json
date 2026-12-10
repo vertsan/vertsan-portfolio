@@ -15,6 +15,13 @@
       "when": 1796927889502,
       "tag": "0001_talented_riptide",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796932939206,
+      "tag": "0002_silent_chronomancer",
+      "breakpoints": true
     }
   ]
 }

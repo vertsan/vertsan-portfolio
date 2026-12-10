@@ -1,5 +1,5 @@
-import { eq } from "drizzle-orm";
-import { getDb, type DbInstance } from "#/db/index";
+import { asc, desc, eq } from "drizzle-orm";
+import { type DbInstance, getDb } from "#/db/index";
 import { projects } from "#/db/schema";
 
 export type Project = typeof projects.$inferSelect;
@@ -7,7 +7,14 @@ export type NewProject = typeof projects.$inferInsert;
 
 export function createProjectRepository(dbInstance: DbInstance = getDb()) {
 	function findAll() {
-		return dbInstance.select().from(projects).orderBy(projects.startDate);
+		return dbInstance
+			.select()
+			.from(projects)
+			.orderBy(
+				asc(projects.sortOrder),
+				desc(projects.startDate),
+				desc(projects.id),
+			);
 	}
 
 	function findById(id: number) {
@@ -42,5 +49,16 @@ export function createProjectRepository(dbInstance: DbInstance = getDb()) {
 		return dbInstance.delete(projects).where(eq(projects.id, id));
 	}
 
-	return { findAll, findById, findBySlug, create, update, remove };
+	function reorder(ids: number[]) {
+		return Promise.all(
+			ids.map((id, index) =>
+				dbInstance
+					.update(projects)
+					.set({ sortOrder: index, updatedAt: new Date() })
+					.where(eq(projects.id, id)),
+			),
+		);
+	}
+
+	return { findAll, findById, findBySlug, create, update, remove, reorder };
 }

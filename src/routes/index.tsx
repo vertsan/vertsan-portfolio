@@ -6,7 +6,6 @@ import GetInTouchSection from "#/components/sections/GetInTouchSection";
 import HeroSection from "#/components/sections/HeroSection";
 import ShowcaseSection from "#/components/sections/ShowcaseSection";
 import TestimonialsSection from "#/components/sections/TestimonialsSection";
-import WhatICanDoSection from "#/components/sections/WhatICanDoSection";
 import { DataProvider, type InitialData } from "#/lib/data-context";
 
 const EMPTY: InitialData = {
@@ -41,7 +40,6 @@ function Home() {
 		<DataProvider data={data}>
 			<ResumeAssistant />
 			<HeroSection />
-			<WhatICanDoSection />
 			<ShowcaseSection />
 			<AboutSection hideIntro />
 			<TestimonialsSection />

@@ -1,5 +1,8 @@
 import {
 	AlertTriangle,
+	ArrowDown,
+	ArrowUp,
+	ArrowUpDown,
 	Award,
 	Briefcase,
 	Check,
@@ -50,6 +53,7 @@ export default function CollectionManager({ collection, title }: Props) {
 	const [editing, setEditing] = useState<RecordData | null>(null);
 	const [isNew, setIsNew] = useState(false);
 	const [saving, setSaving] = useState(false);
+	const [reordering, setReordering] = useState(false);
 	const [error, setError] = useState("");
 	const [success, setSuccess] = useState("");
 	const [markdownPreview, setMarkdownPreview] = useState<string | null>(null);
@@ -108,7 +112,11 @@ export default function CollectionManager({ collection, title }: Props) {
 
 	function handleNew() {
 		if (!isAdmin) return;
-		setEditing(emptyRecord());
+		const record = emptyRecord();
+		if (config?.fields.some((field) => field.name === "sortOrder")) {
+			record.sortOrder = items.length;
+		}
+		setEditing(record);
 		setIsNew(true);
 		setError("");
 		setMarkdownPreview(null);
@@ -189,6 +197,33 @@ export default function CollectionManager({ collection, title }: Props) {
 			await loadConfigAndItems();
 		} catch (err: unknown) {
 			setError(err instanceof Error ? err.message : "Delete failed");
+		}
+	}
+
+	async function handleMove(item: RecordData, direction: -1 | 1) {
+		if (!isAdmin || reordering) return;
+		const from = items.findIndex((row) => row.id === item.id);
+		const to = from + direction;
+		if (from < 0 || to < 0 || to >= items.length) return;
+
+		const next = [...items];
+		const [moved] = next.splice(from, 1);
+		next.splice(to, 0, moved);
+
+		setReordering(true);
+		setError("");
+		try {
+			const res = await api("reorder", {
+				ids: next.map((row) => Number(row.id)),
+			});
+			if (res.error) throw new Error(res.error);
+			setItems(next.map((row, index) => ({ ...row, sortOrder: index })));
+			clearCache(collection);
+			setSuccess("Project order updated");
+		} catch (err: unknown) {
+			setError(err instanceof Error ? err.message : "Reorder failed");
+		} finally {
+			setReordering(false);
 		}
 	}
 
@@ -326,6 +361,9 @@ export default function CollectionManager({ collection, title }: Props) {
 	}
 
 	const Icon = icons[config.icon];
+	const supportsOrdering = config.fields.some(
+		(field) => field.name === "sortOrder",
+	);
 
 	return (
 		<div className="space-y-6">
@@ -686,7 +724,14 @@ export default function CollectionManager({ collection, title }: Props) {
 						</div>
 					) : (
 						<div className="divide-y">
-							{items.map((item) => {
+							{supportsOrdering && (
+								<div className="flex items-center gap-2 bg-muted/20 px-5 py-2.5 text-xs text-muted-foreground">
+									<ArrowUpDown className="size-3.5" />
+									Use the arrows to reorder projects. Lower numbers appear
+									first.
+								</div>
+							)}
+							{items.map((item, itemIndex) => {
 								const dateVal = getDateValue(item);
 								const profit =
 									item.profit != null && Number(item.profit) > 0
@@ -723,11 +768,45 @@ export default function CollectionManager({ collection, title }: Props) {
 															</span>
 														</>
 													)}
+													{supportsOrdering && (
+														<>
+															<span>&middot;</span>
+															<span>Position {itemIndex + 1}</span>
+														</>
+													)}
 												</div>
 											</div>
 										</div>
 										{isAdmin ? (
 											<div className="flex gap-1 shrink-0 opacity-70 transition-opacity">
+												{supportsOrdering && (
+													<>
+														<Button
+															variant="ghost"
+															size="sm"
+															className="size-8 p-0"
+															onClick={() => handleMove(item, -1)}
+															disabled={reordering || itemIndex === 0}
+															title="Move up"
+															aria-label={`Move ${getDisplayName(item)} up`}
+														>
+															<ArrowUp className="size-4" />
+														</Button>
+														<Button
+															variant="ghost"
+															size="sm"
+															className="size-8 p-0"
+															onClick={() => handleMove(item, 1)}
+															disabled={
+																reordering || itemIndex === items.length - 1
+															}
+															title="Move down"
+															aria-label={`Move ${getDisplayName(item)} down`}
+														>
+															<ArrowDown className="size-4" />
+														</Button>
+													</>
+												)}
 												<Button
 													variant="ghost"
 													size="sm"

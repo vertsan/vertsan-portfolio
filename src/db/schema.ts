@@ -201,25 +201,32 @@ export const education = pgTable("education", {
 	updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
 
-export const projects = pgTable("projects", {
-	id: serial("id").primaryKey(),
-	title: text("title").notNull(),
-	slug: text("slug").notNull().unique(),
-	summary: text("summary").notNull(),
-	status: text("status").notNull(),
-	startDate: text("start_date").notNull(),
-	endDate: text("end_date").notNull(),
-	image: text("image"),
-	link: text("link"),
-	github: text("github"),
-	downloadAndroid: text("download_android"),
-	downloadIos: text("download_ios"),
-	tags: text("tags").array().notNull().default([]),
-	content: text("content").notNull().default(""),
-	profit: integer("profit").notNull().default(0),
-	createdAt: timestamp("created_at").notNull().defaultNow(),
-	updatedAt: timestamp("updated_at").notNull().defaultNow(),
-});
+export const projects = pgTable(
+	"projects",
+	{
+		id: serial("id").primaryKey(),
+		title: text("title").notNull(),
+		slug: text("slug").notNull().unique(),
+		summary: text("summary").notNull(),
+		status: text("status").notNull(),
+		startDate: text("start_date").notNull(),
+		endDate: text("end_date").notNull(),
+		image: text("image"),
+		link: text("link"),
+		github: text("github"),
+		downloadAndroid: text("download_android"),
+		downloadIos: text("download_ios"),
+		tags: text("tags").array().notNull().default([]),
+		content: text("content").notNull().default(""),
+		profit: integer("profit").notNull().default(0),
+		sortOrder: integer("sort_order").notNull().default(0),
+		createdAt: timestamp("created_at").notNull().defaultNow(),
+		updatedAt: timestamp("updated_at").notNull().defaultNow(),
+	},
+	(table) => [
+		index("projects_sort_order_idx").on(table.sortOrder, table.startDate),
+	],
+);
 
 export const certificates = pgTable("certificates", {
 	id: serial("id").primaryKey(),

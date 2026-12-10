@@ -8,17 +8,17 @@ import {
 	useState,
 } from "react";
 import {
-	ProjectCard,
 	type Project,
+	ProjectCard,
 } from "#/components/sections/ProjectsSection";
 import { Button } from "#/components/ui/button";
 import SectionHeading from "#/components/ui/section-heading";
 import { Skeleton } from "#/components/ui/skeleton";
 import { useProjectVotes } from "#/hooks/use-project-votes";
+import { sortProjects } from "#/lib/project-order";
 import { useLiveContent } from "#/lib/useLiveContent";
 import "./ShowcaseSection.css";
 
-const MAX_ITEMS = 6;
 const AUTOPLAY_MS = 5200;
 
 function usePerView() {
@@ -64,16 +64,7 @@ export default function ShowcaseSection() {
 	const [index, setIndex] = useState(0);
 	const [paused, setPaused] = useState(false);
 
-	const showcase = useMemo(
-		() =>
-			[...projects]
-				.sort(
-					(a, b) =>
-						new Date(b.startDate).getTime() - new Date(a.startDate).getTime(),
-				)
-				.slice(0, MAX_ITEMS),
-		[projects],
-	);
+	const showcase = useMemo(() => sortProjects(projects), [projects]);
 
 	const slugs = useMemo(
 		() => showcase.map((project) => project.slug).filter(Boolean),
