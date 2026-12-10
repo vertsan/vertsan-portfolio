@@ -1,3 +1,5 @@
+import { TelegramIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
@@ -17,13 +19,22 @@ const BIRTH_DATE = new Date("2004-09-25T00:00:00Z");
 const HERO_ADJECTIVES = ["immersive", "accessible", "scalable", "secure"];
 
 const socials = [
-	{ href: "https://github.com/vertsan", label: "GitHub", icon: Github },
+	{
+		href: "https://github.com/vertsan",
+		label: "GitHub",
+		icon: <Github className="size-4" />,
+	},
 	{
 		href: "https://linkedin.com/in/vertsan",
 		label: "LinkedIn",
-		icon: Linkedin,
+		icon: <Linkedin className="size-4" />,
 	},
-	{ href: `mailto:${EMAIL}`, label: "Email", icon: Mail },
+	{ href: `mailto:${EMAIL}`, label: "Email", icon: <Mail className="size-4" /> },
+	{
+		href: "t.me/vertsan",
+		label: "Telegram",
+		icon: <HugeiconsIcon icon={TelegramIcon} className="size-4" />,
+	},
 ];
 
 const reveal = (delay: number) =>
@@ -221,7 +232,7 @@ export default function HeroSection() {
 						className="mt-10 flex flex-col gap-6 border-t border-(--ui-text)/10 pt-5 sm:flex-row sm:items-end sm:justify-between"
 					>
 						<div className="flex items-center gap-1">
-							{socials.map(({ href, label, icon: Icon }) => (
+							{socials.map(({ href, label, icon }) => (
 								<a
 									key={label}
 									href={href}
@@ -231,9 +242,9 @@ export default function HeroSection() {
 									title={label}
 									className="ui-focusable flex size-9 items-center justify-center rounded-full text-(--ui-text-muted) transition-colors"
 								>
-									<Icon className="size-4" />
+									{icon}
 								</a>
-							))}
+							))}	
 						</div>
 
 						{totalProfit > 0 && (
