@@ -5,12 +5,11 @@ import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { type CSSProperties, useEffect, useState } from "react";
 import ElapsedYearsCounter from "#/components/ElapsedYearsCounter";
-import GradientASCII from "#/components/GradientASCII";
 import WhatICanDoSection from "#/components/sections/WhatICanDoSection";
 import { buttonVariants } from "#/components/ui/button";
-import { ContainerTextFlip } from "#/components/ui/container-text-flip";
+import Heatwave from "#/components/ui/Heatwave";
+import RotatingText from "#/components/ui/RotatingText";
 import { useInitialData } from "#/lib/data-context";
-import { GRADIENT_ASCII_COLORS } from "#/lib/gradient-ascii";
 import { useIsDark } from "#/lib/useIsDark";
 
 const EMAIL = "itsanvert@gmail.com";
@@ -18,6 +17,10 @@ const BIRTH_DATE = new Date("2004-09-25T00:00:00Z");
 
 /** The hero statement cycles its second adjective — see the supporting copy. */
 const HERO_ADJECTIVES = ["immersive", "accessible", "scalable", "secure"];
+
+/** Cool edge → hot crown palettes that read against each theme. */
+const HEATWAVE_DARK = ["#1e1b4b", "#4338ca", "#6366f1", "#22d3ee", "#ecfeff"];
+const HEATWAVE_LIGHT = ["#e0e7ff", "#a5b4fc", "#6366f1", "#0ea5e9", "#f0f9ff"];
 
 const socials = [
 	{
@@ -51,23 +54,6 @@ const socials = [
 const reveal = (delay: number) =>
 	({ "--reveal-delay": `${delay}ms` }) as CSSProperties;
 
-/** Phones need chunkier cells, or the character grid turns into noise. */
-function useGlyphCellSize() {
-	const [size, setSize] = useState(18);
-
-	useEffect(() => {
-		const compute = () => {
-			const width = window.innerWidth;
-			setSize(width < 480 ? 13 : width < 1024 ? 16 : 18);
-		};
-		compute();
-		window.addEventListener("resize", compute, { passive: true });
-		return () => window.removeEventListener("resize", compute);
-	}, []);
-
-	return size;
-}
-
 function useCountUp(target: number, duration = 1400) {
 	const [value, setValue] = useState(0);
 	const reduced = useReducedMotion() ?? false;
@@ -96,14 +82,13 @@ function useCountUp(target: number, duration = 1400) {
 }
 
 /**
- * Home hero — one full-bleed GradientASCII field with the copy anchored to the
- * bottom-left. The field carries the whole composition; the supporting UI is
- * deliberately quiet so the light and the type do the work.
+ * Home hero — a full-bleed Heatwave field with the copy anchored to the
+ * bottom-left. The waves carry the composition; the supporting UI stays quiet
+ * so the light and the type do the work.
  */
 export default function HeroSection() {
 	const isDark = useIsDark();
 	const reduced = useReducedMotion() ?? false;
-	const cellSize = useGlyphCellSize();
 	const projects = useInitialData<{ profit?: number }>("projects");
 	const totalProfit = projects.reduce(
 		(sum, p) => sum + (Number(p.profit) || 0),
@@ -128,28 +113,26 @@ export default function HeroSection() {
 					aria-hidden="true"
 					className="pointer-events-none absolute inset-x-0 top-0 h-svh select-none"
 				>
-					<GradientASCII
-						colors={GRADIENT_ASCII_COLORS}
-						shape="horizon"
-						characters=" =+xX0S8#@"
-						cellSize={cellSize}
-						density={0.8}
-						glyphOpacity={0.85}
-						gradientOpacity={0.9}
-						glow={0.2}
-						softness={0.5}
-						scale={1}
-						flow={0.5}
-						speed={reduced ? 0 : 1}
-						flicker={reduced ? 0 : 0.2}
-						depthOfField={0}
-						grain={0.08}
-						variation={0}
-						mouseInteraction={!reduced}
-						clickEffect="wave"
-						scrambleRadius={0.1}
+					<Heatwave
+						colors={isDark ? HEATWAVE_DARK : HEATWAVE_LIGHT}
+						source="bottom"
+						spacing={1.1}
+						spread={1.35}
+						stretch={1.15}
+						sharpness={1.05}
+						heat={1.15}
+						fill={0.4}
+						haze={0.35}
+						shimmer={reduced ? 0 : 0.4}
+						speed={reduced ? 0 : 0.65}
+						grain={0.12}
+						fade={0.3}
+						opacity={isDark ? 0.95 : 0.8}
 						intro={!reduced}
-						lightMode={!isDark}
+						mouseInteraction={!reduced}
+						mouseStrength={1.2}
+						clickWave={!reduced}
+						paused={reduced}
 						className="size-full"
 					/>
 				</div>
@@ -164,13 +147,13 @@ export default function HeroSection() {
 					}}
 				/>
 
-				{/* Bottom-left scrim anchors the copy without flattening the field. */}
+				{/* Bottom-left scrim anchors the copy without flattening the waves. */}
 				<div
 					aria-hidden="true"
 					className="pointer-events-none absolute inset-x-0 top-0 h-svh"
 					style={{
 						background:
-							"radial-gradient(100% 82% at 0% 100%, var(--ui-bg) 0%, color-mix(in srgb, var(--ui-bg) 76%, transparent) 42%, transparent 78%), linear-gradient(to top, var(--ui-bg) 0%, color-mix(in srgb, var(--ui-bg) 80%, transparent) 24%, transparent 62%)",
+							"radial-gradient(100% 82% at 0% 100%, var(--ui-bg) 0%, color-mix(in srgb, var(--ui-bg) 72%, transparent) 42%, transparent 78%), linear-gradient(to top, color-mix(in srgb, var(--ui-bg) 88%, transparent) 0%, color-mix(in srgb, var(--ui-bg) 72%, transparent) 24%, transparent 62%)",
 					}}
 				/>
 
@@ -183,7 +166,7 @@ export default function HeroSection() {
 							{/* Live age counter */}
 							<ElapsedYearsCounter birthDate={BIRTH_DATE} />
 
-							{/* Statement headline ? same wrapper shape as the registry demo. */}
+							{/* Statement headline — same wrapping rhythm as the registry demo. */}
 							<motion.h1
 								layout
 								initial={{ opacity: 0 }}
@@ -194,7 +177,20 @@ export default function HeroSection() {
 							>
 								<span className="inline-block">
 									Building fast,{" "}
-									<ContainerTextFlip words={HERO_ADJECTIVES} interval={2600} />
+									<RotatingText
+										texts={HERO_ADJECTIVES}
+										effect="slide"
+										direction="up"
+										highlight
+										highlightColor={isDark ? "#6366f1" : "#4f46e5"}
+										staggerFrom="last"
+										staggerDuration={0.025}
+										splitLevelClassName="overflow-hidden pb-0.5 sm:pb-1"
+										rotationInterval={2600}
+										auto={!reduced}
+										pauseOnHover
+										mainClassName="text-rotate-inline"
+									/>
 									<br className="hidden sm:block" /> web &amp; mobile software.
 								</span>
 							</motion.h1>
