@@ -3,13 +3,15 @@ import {
 	ArrowLeft,
 	Award,
 	Briefcase,
+	ClipboardList,
 	Cpu,
+	Eye,
 	FolderKanban,
 	GraduationCap,
+	Layers3,
 	LayoutDashboard,
-	Settings,
 	LogOut,
-	Eye,
+	Settings,
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "#/components/ui/button";
@@ -45,6 +47,13 @@ const navSections: NavSection[] = [
 			{ to: "/admin/projects", label:"Projects", icon: FolderKanban, color:"violet" },
 			{ to: "/admin/certificates", label:"Certificates", icon: Award, color:"amber" },
 			{ to: "/admin/technologies", label:"Technologies", icon: Cpu, color:"rose" },
+		],
+	},
+	{
+		label: "Client work",
+		items: [
+			{ to: "/admin/inquiries", label:"Project inquiries", icon: ClipboardList, color:"blue" },
+			{ to: "/admin/services", label:"Services & pricing", icon: Layers3, color:"emerald" },
 		],
 	},
 	{
@@ -173,15 +182,17 @@ export default function AdminSidebar({ open, onClose }: AdminSidebarProps) {
 										);
 									}
 
+									if (!link.to) return null;
+
 									return (
 										<Link
 											key={link.to}
-											to={link.to!}
+											to={link.to}
 											onClick={onClose}
 											className={cn(
 												"relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200",
 												active
-													? cs.activeBg + " text-foreground"
+													? `${cs.activeBg} text-foreground`
 													: "text-muted-foreground",
 											)}
 										>

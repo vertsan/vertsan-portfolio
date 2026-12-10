@@ -1,15 +1,179 @@
+import { sql } from "drizzle-orm";
 import {
 	boolean,
+	check,
+	index,
 	integer,
 	pgTable,
 	serial,
 	text,
 	timestamp,
 	uniqueIndex,
+	uuid,
 } from "drizzle-orm/pg-core";
 
 export type VisitorSession = typeof visitorSessions.$inferSelect;
 export type ProjectVote = typeof projectVotes.$inferSelect;
+
+export const serviceCategories = pgTable(
+	"service_categories",
+	{
+		id: uuid("id").defaultRandom().primaryKey(),
+		slug: text("slug").notNull().unique(),
+		name: text("name").notNull(),
+		description: text("description").notNull().default(""),
+		sortOrder: integer("sort_order").notNull().default(0),
+		isActive: boolean("is_active").notNull().default(true),
+		createdAt: timestamp("created_at", { withTimezone: true })
+			.notNull()
+			.defaultNow(),
+		updatedAt: timestamp("updated_at", { withTimezone: true })
+			.notNull()
+			.defaultNow(),
+	},
+	(table) => [
+		index("service_categories_active_order_idx").on(
+			table.isActive,
+			table.sortOrder,
+		),
+	],
+);
+
+export const services = pgTable(
+	"services",
+	{
+		id: uuid("id").defaultRandom().primaryKey(),
+		categoryId: uuid("category_id")
+			.notNull()
+			.references(() => serviceCategories.id, { onDelete: "restrict" }),
+		slug: text("slug").notNull().unique(),
+		name: text("name").notNull(),
+		description: text("description").notNull(),
+		startingPriceUsd: integer("starting_price_usd"),
+		startingPriceKhr: integer("starting_price_khr"),
+		pricingType: text("pricing_type").notNull().default("custom"),
+		sortOrder: integer("sort_order").notNull().default(0),
+		isActive: boolean("is_active").notNull().default(true),
+		createdAt: timestamp("created_at", { withTimezone: true })
+			.notNull()
+			.defaultNow(),
+		updatedAt: timestamp("updated_at", { withTimezone: true })
+			.notNull()
+			.defaultNow(),
+	},
+	(table) => [
+		index("services_category_active_order_idx").on(
+			table.categoryId,
+			table.isActive,
+			table.sortOrder,
+		),
+		check(
+			"services_pricing_type_check",
+			sql`${table.pricingType} IN ('custom', 'starting_at', 'fixed', 'hourly')`,
+		),
+		check(
+			"services_price_nonnegative_check",
+			sql`(${table.startingPriceUsd} IS NULL OR ${table.startingPriceUsd} >= 0) AND (${table.startingPriceKhr} IS NULL OR ${table.startingPriceKhr} >= 0)`,
+		),
+	],
+);
+
+export const servicePackages = pgTable(
+	"service_packages",
+	{
+		id: uuid("id").defaultRandom().primaryKey(),
+		name: text("name").notNull(),
+		description: text("description").notNull(),
+		currency: text("currency").notNull().default("USD"),
+		price: integer("price"),
+		pricingType: text("pricing_type").notNull().default("custom"),
+		features: text("features").array().notNull().default([]),
+		sortOrder: integer("sort_order").notNull().default(0),
+		isActive: boolean("is_active").notNull().default(true),
+		createdAt: timestamp("created_at", { withTimezone: true })
+			.notNull()
+			.defaultNow(),
+		updatedAt: timestamp("updated_at", { withTimezone: true })
+			.notNull()
+			.defaultNow(),
+	},
+	(table) => [
+		index("service_packages_active_order_idx").on(
+			table.isActive,
+			table.sortOrder,
+		),
+		check(
+			"service_packages_currency_check",
+			sql`${table.currency} IN ('USD', 'KHR')`,
+		),
+		check(
+			"service_packages_pricing_type_check",
+			sql`${table.pricingType} IN ('custom', 'starting_at', 'fixed')`,
+		),
+		check(
+			"service_packages_price_nonnegative_check",
+			sql`${table.price} IS NULL OR ${table.price} >= 0`,
+		),
+	],
+);
+
+export const projectInquiries = pgTable(
+	"project_inquiries",
+	{
+		id: uuid("id").defaultRandom().primaryKey(),
+		reference: text("reference").notNull().unique(),
+		fullName: text("full_name").notNull(),
+		email: text("email").notNull(),
+		messenger: text("messenger"),
+		company: text("company"),
+		country: text("country").notNull(),
+		projectTitle: text("project_title").notNull(),
+		categoryId: uuid("category_id").references(() => serviceCategories.id, {
+			onDelete: "set null",
+		}),
+		serviceId: uuid("service_id").references(() => services.id, {
+			onDelete: "set null",
+		}),
+		customService: text("custom_service"),
+		description: text("description").notNull(),
+		problem: text("problem"),
+		features: text("features").array().notNull().default([]),
+		preferredTechnologies: text("preferred_technologies"),
+		budgetRange: text("budget_range"),
+		currency: text("currency").notNull().default("USD"),
+		expectedTimeline: text("expected_timeline"),
+		preferredContactMethod: text("preferred_contact_method")
+			.notNull()
+			.default("email"),
+		additionalNotes: text("additional_notes"),
+		status: text("status").notNull().default("inquiry"),
+		createdAt: timestamp("created_at", { withTimezone: true })
+			.notNull()
+			.defaultNow(),
+		updatedAt: timestamp("updated_at", { withTimezone: true })
+			.notNull()
+			.defaultNow(),
+	},
+	(table) => [
+		index("project_inquiries_status_created_idx").on(
+			table.status,
+			table.createdAt,
+		),
+		index("project_inquiries_email_idx").on(table.email),
+		check(
+			"project_inquiries_currency_check",
+			sql`${table.currency} IN ('USD', 'KHR')`,
+		),
+		check(
+			"project_inquiries_status_check",
+			sql`${table.status} IN ('inquiry', 'under_review', 'quotation_sent', 'approved', 'archived')`,
+		),
+		check(
+			"project_inquiries_contact_method_check",
+			sql`${table.preferredContactMethod} IN ('email', 'telegram', 'whatsapp')`,
+		),
+	],
+);
 
 export const jobs = pgTable("jobs", {
 	id: serial("id").primaryKey(),

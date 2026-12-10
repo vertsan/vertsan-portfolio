@@ -18,6 +18,8 @@ A modern, full-stack personal portfolio showcasing projects, experience, educati
 - **Education & Certifications** - Academic background and professional certifications
 - **Testimonials** - OAuth-authenticated testimonial system with GitHub/Discord providers
 - **Admin Dashboard** - Protected admin panel for managing portfolio content (jobs, projects, education, certificates, technologies)
+- **Service Catalog & Project Requests** - Database-backed offerings, service categories, and an accessible project inquiry flow with unique references
+- **Inquiry Workspace** - Admin-only inquiry triage, project brief review, contact links, and status tracking
 - **AI Resume Assistant** - Interactive chatbot powered by TanStack AI to answer questions about the resume
 - **Live Presence** - Discord presence integration via Lanyard API
 - **Theme System** - Dark/light/auto theme with SSR-safe hydration
@@ -147,8 +149,9 @@ vertsan/
    pnpm db:generate
    pnpm db:migrate
    # or pnpm db:push
-   pnpm seed  # optional
    ```
+
+   The service platform migration is additive: it creates service categories, service offerings, package records, and project inquiries, then seeds the initial editable catalog. Existing portfolio tables are not recreated. Configure `DATABASE_URL_UNPOOLED` for Drizzle migrations when available; `DATABASE_URL` remains the pooled runtime connection. Review generated SQL and test it on a non-production branch before applying it to production.
 
 5. **Start the development server**
 
@@ -178,6 +181,21 @@ vertsan/
 
 Configured for Netlify with `netlify.toml` (build: `vite build`, publish: `dist/client`). Set environment variables in the Netlify dashboard and deploy on push to `main`.
 
+### Service request foundation
+
+- Public catalog: `/services` (loaded from `service_categories`, `services`, and `service_packages`)
+- Project request form: `/request-project`
+- Admin management: `/admin/services` and `/admin/inquiries`
+- Public inquiry API: `POST /api/inquiries` (Zod validation, honeypot, per-IP in-memory rate limit)
+- Admin inquiry APIs: authenticated `GET`/`PATCH /api/inquiries`; catalog mutations require the signed admin cookie.
+- Inquiry reference format: `VS-YYYY-XXXXXXXX`; retain the reference for follow-up.
+
+Set a strong, unique `ADMIN_SECRET` and `ADMIN_PASSWORD` in production. There is no default admin password or default session signing secret; admin APIs fail closed without the secret. The one-time registration endpoint also requires a private `ADMIN_SETUP_TOKEN`.
+
+### Current delivery boundaries
+
+The implemented slice stores inquiries and allows admin follow-up/status tracking. Transactional email delivery is not configured yet (no email provider recommendation was available in this environment). Secure document uploads, client accounts/portal, quotation and PDF generation, invoicing, payment-provider callbacks, audit/activity logs, and automated database backup procedures still need their dedicated integrations before accepting a complete client lifecycle in production. Do not collect payment details in the app; payment confirmation requires verified provider webhooks or manual reconciliation.
+
 ## 🔐 Admin Panel
 
 Admin dashboard at `/admin` for managing projects, jobs, education, certificates, and technologies.
@@ -186,7 +204,10 @@ Admin dashboard at `/admin` for managing projects, jobs, education, certificates
 
 ```bash
 pnpm test
+pnpm build
 ```
+
+Inquiry payload validation has focused unit coverage. Before production rollout, run the additive migration against a staging/preview database, verify a public inquiry can be created and reviewed by an admin account, and configure transactional email, secure file storage, backups, and error monitoring.
 
 ## 📬 Contact
 
