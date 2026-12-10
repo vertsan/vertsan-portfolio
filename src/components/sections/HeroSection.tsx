@@ -258,20 +258,24 @@ export default function HeroSection() {
 								</span>
 								<a
 									href={`mailto:${EMAIL}`}
-									className="ui-focusable inline-flex items-center gap-1.5 font-medium text-(--ui-text)"
+									className="ui-focusable group inline-flex min-h-9 items-center gap-2 rounded-full border border-(--ui-border-strong) bg-(--ui-surface-soft) px-3.5 py-2 text-xs font-semibold text-(--ui-text) shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-(--ui-accent)/50 hover:bg-(--ui-accent-soft) active:translate-y-0"
 								>
-									<Mail aria-hidden="true" className="size-3.5" /> Email me
+									<Mail
+										aria-hidden="true"
+										className="size-4 text-(--ui-text-muted) transition-colors group-hover:text-(--ui-accent)"
+									/>
+									Email me
 								</a>
 								<a
 									href="https://t.me/vertsan"
 									target="_blank"
 									rel="noreferrer"
-									className="ui-focusable inline-flex items-center gap-1.5 font-medium text-(--ui-text)"
+									className="ui-focusable group inline-flex min-h-9 items-center gap-2 rounded-full border border-(--ui-accent)/25 bg-(--ui-accent-soft) px-3.5 py-2 text-xs font-semibold text-(--ui-text) shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-(--ui-accent)/50 hover:shadow-md active:translate-y-0"
 								>
 									<HugeiconsIcon
 										aria-hidden="true"
 										icon={TelegramIcon}
-										className="size-3.5"
+										className="size-4 text-(--ui-accent) transition-transform group-hover:translate-x-0.5"
 									/>{" "}
 									Telegram
 								</a>
