@@ -265,6 +265,16 @@ code {
   }
 }
 
+@keyframes card-awaiting-pulse {
+  0%,
+  100% {
+    opacity: 0.68;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
 @keyframes aurora {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -687,6 +697,17 @@ code {
     outline: 2px solid var(--ui-accent);
     outline-offset: 3px;
   }
+
+  /* Whole-card loading/awaiting state: blur the entire card surface while data loads. */
+  .card-awaiting {
+    filter: blur(5px);
+    opacity: 0.68;
+    pointer-events: none;
+    user-select: none;
+    animation: card-awaiting-pulse 1.6s ease-in-out infinite;
+    transform: translateZ(0);
+    will-change: filter, opacity;
+  }
 }
 
 /* Tighter, 12px fade-up used by the hero and About page. */
@@ -707,6 +728,10 @@ code {
 
   .animate-page-enter {
     animation: none !important;
+  }
+
+  .card-awaiting {
+    animation: none;
   }
 }
 

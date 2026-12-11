@@ -26,9 +26,9 @@ function CertificatesShimmer() {
 					<Skeleton className="h-10 w-44 mx-auto" />
 					<Skeleton className="h-5 w-64 mx-auto" />
 				</div>
-				<div className="grid gap-4 md:gap-6 md:grid-cols-2 lg:grid-cols-3">
+				<div className="grid gap-4 md:gap-6 md:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading certificates">
 					{[...Array(3)].map((_, i) => (
-						<Card key={i} className="border shadow-sm">
+						<Card key={i} awaiting className="border shadow-sm">
 							<CardHeader>
 								<div className="flex items-start gap-3">
 									<Skeleton className="size-10 rounded-lg shrink-0" />

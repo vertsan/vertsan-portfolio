@@ -135,10 +135,11 @@ function ProjectsShimmer() {
 					<Skeleton className="h-10 w-40 mx-auto" />
 					<Skeleton className="h-5 w-64 mx-auto" />
 				</div>
-				<div className="grid gap-4 md:gap-6 md:grid-cols-2 lg:grid-cols-3">
+				<div className="grid gap-4 md:gap-6 md:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading projects">
 					{[...Array(3)].map((_, i) => (
 						<Card
 							key={i}
+							awaiting
 							className="flex h-full flex-col gap-0 overflow-hidden rounded-lg border border-border/60 bg-card py-0 pt-0 shadow-sm ring-0 backdrop-blur-none"
 						>
 							<Skeleton className="aspect-video w-full shrink-0 rounded-none" />

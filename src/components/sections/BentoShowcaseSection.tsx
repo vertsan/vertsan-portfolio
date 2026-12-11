@@ -71,11 +71,12 @@ function projectBackground(project: BentoProject) {
 
 function BentoShowcaseSkeleton() {
 	return (
-		<BentoGrid className={GRID_ROWS}>
+		<BentoGrid className={GRID_ROWS} aria-busy="true" aria-label="Loading projects">
 			{GRID_SPANS.map((span) => (
 				<Skeleton
 					key={span}
-					className={`col-span-3 h-full w-full rounded-xl ${span}`}
+					data-awaiting="true"
+					className={`card-awaiting col-span-3 h-full w-full rounded-xl ${span}`}
 				/>
 			))}
 		</BentoGrid>

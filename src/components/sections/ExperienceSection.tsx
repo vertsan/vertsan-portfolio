@@ -29,9 +29,9 @@ function ExperienceShimmer() {
 					<Skeleton className="h-10 w-48 mx-auto" />
 					<Skeleton className="h-5 w-72 mx-auto" />
 				</div>
-				<div className="space-y-8">
+				<div className="space-y-8" aria-busy="true" aria-label="Loading experience">
 					{[...Array(3)].map((_, i) => (
-						<Card key={i} className="border shadow-sm">
+						<Card key={i} awaiting className="border shadow-sm">
 							<CardHeader>
 								<div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
 									<div className="space-y-2">

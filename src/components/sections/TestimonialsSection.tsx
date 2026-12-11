@@ -263,11 +263,12 @@ export default function TestimonialsSection() {
 				/>
 
 				{loading ? (
-					<div className="flex flex-wrap items-stretch justify-center gap-4 overflow-hidden">
+					<div className="flex flex-wrap items-stretch justify-center gap-4 overflow-hidden" aria-busy="true" aria-label="Loading testimonials">
 						{[...Array(3)].map((_, i) => (
 							<div
 								key={i}
-								className="w-[15rem] sm:w-72 shrink-0 rounded-2xl border border-border/60 bg-card/70 p-4 shadow-sm backdrop-blur-sm"
+								data-awaiting="true"
+								className="card-awaiting w-[15rem] sm:w-72 shrink-0 rounded-2xl border border-border/60 bg-card/70 p-4 shadow-sm backdrop-blur-sm"
 							>
 								<div className="flex items-start gap-3">
 									<Skeleton className="size-8 rounded-full" />

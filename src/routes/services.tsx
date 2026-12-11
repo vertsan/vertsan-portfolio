@@ -157,9 +157,31 @@ function ServicesPage() {
 					</fieldset>
 				)}
 				{loading ? (
-					<div className="flex min-h-48 items-center justify-center text-sm text-muted-foreground">
-						<LoaderCircle className="mr-2 size-4 animate-spin" />
-						Loading service catalog
+					<div
+						className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+						aria-busy="true"
+						aria-label="Loading services"
+					>
+						{[...Array(6)].map((_, i) => (
+							<article
+								key={i}
+								data-awaiting="true"
+								className="card-awaiting flex min-h-52 flex-col rounded-2xl border border-border/80 bg-card p-5"
+							>
+								<div className="mb-4 size-9 rounded-xl bg-muted" />
+								<div className="h-2.5 w-20 rounded bg-muted" />
+								<div className="mt-3 h-5 w-2/3 rounded bg-muted" />
+								<div className="mt-3 flex-1 space-y-2">
+									<div className="h-3.5 w-full rounded bg-muted" />
+									<div className="h-3.5 w-5/6 rounded bg-muted" />
+									<div className="h-3.5 w-2/3 rounded bg-muted" />
+								</div>
+								<div className="mt-5 flex items-center justify-between border-t border-border/70 pt-4">
+									<div className="h-3 w-20 rounded bg-muted" />
+									<div className="h-3 w-14 rounded bg-muted" />
+								</div>
+							</article>
+						))}
 					</div>
 				) : error ? (
 					<div
@@ -225,7 +247,7 @@ function ServicesPage() {
 				)}
 			</section>
 
-			{!loading && catalog.packages.length > 0 && (
+			{(loading || catalog.packages.length > 0) && (
 				<section
 					id="pricing"
 					className="mt-24 scroll-mt-24"
@@ -246,6 +268,36 @@ function ServicesPage() {
 							and final quote around your project.
 						</p>
 					</div>
+					{loading ? (
+						<div
+							className="mt-9 grid items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4"
+							aria-busy="true"
+							aria-label="Loading packages"
+						>
+							{[...Array(4)].map((_, i) => (
+								<div
+									key={i}
+									data-awaiting="true"
+									className="card-awaiting flex min-h-[24rem] flex-col rounded-3xl border border-border/80 bg-card p-6 sm:p-7"
+								>
+									<div className="h-2.5 w-24 rounded bg-muted" />
+									<div className="mt-4 h-7 w-2/3 rounded bg-muted" />
+									<div className="mt-3 h-4 w-full rounded bg-muted" />
+									<div className="mt-2 h-4 w-4/5 rounded bg-muted" />
+									<div className="mt-6 border-t border-border/70 pt-5">
+										<div className="h-2.5 w-20 rounded bg-muted" />
+										<div className="mt-2 h-8 w-28 rounded bg-muted" />
+									</div>
+									<div className="mt-5 flex-1 space-y-3">
+										<div className="h-3.5 w-full rounded bg-muted" />
+										<div className="h-3.5 w-5/6 rounded bg-muted" />
+										<div className="h-3.5 w-4/5 rounded bg-muted" />
+									</div>
+									<div className="mt-7 h-10 w-full rounded-md bg-muted" />
+								</div>
+							))}
+						</div>
+					) : (
 					<div className="mt-9 grid items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4">
 						{catalog.packages.map((item, index) => {
 							const featured = item.name.toLowerCase() === "professional";
@@ -345,6 +397,7 @@ function ServicesPage() {
 							);
 						})}
 					</div>
+					)}
 					<p className="mt-5 text-center text-xs leading-5 text-muted-foreground">
 						All prices are indicative starting points. Final pricing depends on
 						your requirements, integrations, and delivery scope; USD and KHR
