@@ -142,7 +142,7 @@ export default function TestimonialsSection() {
 	const [newCompany, setNewCompany] = useState("");
 	const [submitting, setSubmitting] = useState(false);
 	const [submitMessage, setSubmitMessage] = useState<{
-		type: "success" |"error";
+		type: "success" | "error";
 		text: string;
 	} | null>(null);
 
@@ -162,7 +162,7 @@ export default function TestimonialsSection() {
 		try {
 			const res = await fetch("/api/auth/check", {
 				method: "POST",
-				headers: { "Content-Type":"application/json" },
+				headers: { "Content-Type": "application/json" },
 				credentials: "include",
 			});
 			const data = await res.json();
@@ -193,7 +193,7 @@ export default function TestimonialsSection() {
 		try {
 			const res = await fetch("/api/testimonials", {
 				method: "POST",
-				headers: { "Content-Type":"application/json" },
+				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({
 					action: "create",
 					content: newContent.trim(),
@@ -215,9 +215,9 @@ export default function TestimonialsSection() {
 			}
 			setNewContent("");
 			setNewCompany("");
-			setSubmitMessage({ type: "success", text:"Testimonial submitted!" });
+			setSubmitMessage({ type: "success", text: "Testimonial submitted!" });
 		} catch {
-			setSubmitMessage({ type: "error", text:"Connection error" });
+			setSubmitMessage({ type: "error", text: "Connection error" });
 		} finally {
 			setSubmitting(false);
 		}
@@ -227,7 +227,7 @@ export default function TestimonialsSection() {
 		try {
 			const res = await fetch("/api/testimonials", {
 				method: "POST",
-				headers: { "Content-Type":"application/json" },
+				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ action: "delete", testimonialId: id }),
 			});
 			if (res.ok) {
@@ -263,7 +263,10 @@ export default function TestimonialsSection() {
 				/>
 
 				{loading ? (
-					<div className="flex flex-wrap items-stretch justify-center gap-4 overflow-hidden" aria-busy="true" aria-label="Loading testimonials">
+					<div
+						className="flex flex-wrap items-stretch justify-center gap-4 overflow-hidden"
+						aria-busy="true"
+					>
 						{[...Array(3)].map((_, i) => (
 							<div
 								key={i}

@@ -26,7 +26,10 @@ function CertificatesShimmer() {
 					<Skeleton className="h-10 w-44 mx-auto" />
 					<Skeleton className="h-5 w-64 mx-auto" />
 				</div>
-				<div className="grid gap-4 md:gap-6 md:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading certificates">
+				<div
+					className="grid gap-4 md:gap-6 md:grid-cols-2 lg:grid-cols-3"
+					aria-busy="true"
+				>
 					{[...Array(3)].map((_, i) => (
 						<Card key={i} awaiting className="border shadow-sm">
 							<CardHeader>
@@ -89,7 +92,7 @@ export default function CertificatesSection() {
 		setPage(nextPage);
 		document
 			.getElementById("certificates")
-			?.scrollIntoView({ behavior: "smooth", block:"start" });
+			?.scrollIntoView({ behavior: "smooth", block: "start" });
 	};
 
 	return (
@@ -97,7 +100,6 @@ export default function CertificatesSection() {
 			id="certificates"
 			className="relative min-h-screen flex flex-col justify-center py-16 md:py-24 bg-muted/30 scroll-mt-20 overflow-hidden"
 		>
-			
 			<div
 				aria-hidden
 				className="pointer-events-none absolute inset-x-0 top-0 z-0 h-72 bg-gradient-to-b from-background/70 via-background/20 to-transparent"

@@ -27,7 +27,7 @@ function EducationShimmer() {
 					<Skeleton className="h-10 w-40 mx-auto" />
 					<Skeleton className="h-5 w-64 mx-auto" />
 				</div>
-				<div className="space-y-6" aria-busy="true" aria-label="Loading education">
+				<div className="space-y-6" aria-busy="true">
 					{[...Array(2)].map((_, i) => (
 						<Card key={i} awaiting className="border shadow-sm">
 							<CardHeader>

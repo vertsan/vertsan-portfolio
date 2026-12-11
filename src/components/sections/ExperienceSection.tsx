@@ -29,7 +29,7 @@ function ExperienceShimmer() {
 					<Skeleton className="h-10 w-48 mx-auto" />
 					<Skeleton className="h-5 w-72 mx-auto" />
 				</div>
-				<div className="space-y-8" aria-busy="true" aria-label="Loading experience">
+				<div className="space-y-8" aria-busy="true">
 					{[...Array(3)].map((_, i) => (
 						<Card key={i} awaiting className="border shadow-sm">
 							<CardHeader>

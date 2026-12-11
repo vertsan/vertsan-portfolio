@@ -1,7 +1,15 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import { marked } from "marked";
-import { type CSSProperties, memo, useMemo, useState } from "react";
+import {
+	type CSSProperties,
+	memo,
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
 import { Badge } from "#/components/ui/badge";
 import { Button } from "#/components/ui/button";
 import {
@@ -18,6 +26,7 @@ import { VoteControl } from "#/components/ui/vote-control";
 import { useProjectVotes } from "#/hooks/use-project-votes";
 import { sortProjects } from "#/lib/project-order";
 import { setCache, useLiveContent } from "#/lib/useLiveContent";
+import { cn } from "#/lib/utils";
 import type { VoteTally } from "#/services/project-vote.service";
 import "#/lib/markdown";
 
@@ -55,9 +64,26 @@ function prefetchProjects() {
 
 /** Rounded-square logo on the preview, derived from the existing project link. */
 
-function ProjectPreview({ project }: { project: Project }) {
+function ProjectPreview({
+	project,
+	onReady,
+}: {
+	project: Project;
+	onReady?: () => void;
+}) {
 	const [imageFailed, setImageFailed] = useState(false);
 	const hasImage = Boolean(project.image?.trim()) && !imageFailed;
+	const readySentRef = useRef(false);
+
+	const markReady = useCallback(() => {
+		if (readySentRef.current) return;
+		readySentRef.current = true;
+		onReady?.();
+	}, [onReady]);
+
+	useEffect(() => {
+		if (!hasImage) markReady();
+	}, [hasImage, markReady]);
 
 	const media = hasImage ? (
 		<img
@@ -65,7 +91,11 @@ function ProjectPreview({ project }: { project: Project }) {
 			alt={`${project.title} preview`}
 			loading="lazy"
 			decoding="async"
-			onError={() => setImageFailed(true)}
+			onLoad={markReady}
+			onError={() => {
+				setImageFailed(true);
+				markReady();
+			}}
 			className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
 		/>
 	) : (
@@ -135,7 +165,10 @@ function ProjectsShimmer() {
 					<Skeleton className="h-10 w-40 mx-auto" />
 					<Skeleton className="h-5 w-64 mx-auto" />
 				</div>
-				<div className="grid gap-4 md:gap-6 md:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading projects">
+				<div
+					className="grid gap-4 md:gap-6 md:grid-cols-2 lg:grid-cols-3"
+					aria-busy="true"
+				>
 					{[...Array(3)].map((_, i) => (
 						<Card
 							key={i}
@@ -184,19 +217,25 @@ export const ProjectCard = memo(function ProjectCard({
 	pending?: boolean;
 	onVote: (slug: string, value: 1 | -1) => void;
 }) {
+	const hasImage = Boolean(project.image?.trim());
+	const [imageReady, setImageReady] = useState(!hasImage);
 	const renderedSummary = useMemo(
 		() => (project.summary?.trim() ? marked(project.summary) : ""),
 		[project.summary],
 	);
+	const handleReady = useCallback(() => setImageReady(true), []);
 
 	return (
 		<Card
 			data-reveal
 			style={{ "--reveal-delay": `${index * 60}ms` } as CSSProperties}
 			onMouseEnter={prefetchProjects}
-			className="group flex h-full flex-col gap-0 overflow-hidden rounded-lg border border-border/60 bg-card py-0 pt-0 shadow-sm ring-0 backdrop-blur-none transition-all duration-300 hover:shadow-md"
+			className={cn(
+				"group flex h-full flex-col gap-0 overflow-hidden rounded-lg border border-border/60 bg-card py-0 pt-0 shadow-sm ring-0 backdrop-blur-none transition-all duration-300 hover:shadow-md",
+				imageReady ? "card-content-loaded" : "card-content-loading",
+			)}
 		>
-			<ProjectPreview project={project} />
+			<ProjectPreview project={project} onReady={handleReady} />
 			<CardHeader className="flex flex-1 flex-col gap-1 px-4 pb-3 pt-3">
 				<CardTitle className="text-base font-bold leading-snug md:text-lg">
 					{project.slug ? (

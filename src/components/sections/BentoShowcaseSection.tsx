@@ -5,7 +5,7 @@ import {
 	Hourglass,
 	type LucideIcon,
 } from "lucide-react";
-import { type CSSProperties, useMemo } from "react";
+import { type CSSProperties, useMemo, useState } from "react";
 import SectionHeading from "#/components/ui/section-heading";
 import { Skeleton } from "#/components/ui/skeleton";
 import { sortProjects } from "#/lib/project-order";
@@ -49,7 +49,7 @@ function statusIcon(status?: string): LucideIcon {
 	return FolderOpen;
 }
 
-function projectBackground(project: BentoProject) {
+function projectBackground(project: BentoProject, onReady?: () => void) {
 	return (
 		<div>
 			{project.image ? (
@@ -59,6 +59,8 @@ function projectBackground(project: BentoProject) {
 					loading="lazy"
 					decoding="async"
 					draggable={false}
+					onLoad={onReady}
+					onError={onReady}
 					className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out"
 				/>
 			) : (
@@ -69,9 +71,37 @@ function projectBackground(project: BentoProject) {
 	);
 }
 
+function BentoProjectTile({
+	project,
+	index,
+}: {
+	project: BentoProject;
+	index: number;
+}) {
+	const hasImage = Boolean(project.image?.trim());
+	const [ready, setReady] = useState(!hasImage);
+
+	return (
+		<BentoCard
+			data-reveal
+			style={{ "--reveal-delay": `${index * 60}ms` } as CSSProperties}
+			className={`${GRID_SPANS[index % GRID_SPANS.length]} ${ready ? "card-content-loaded" : "card-content-loading"}`}
+			name={project.title}
+			description={
+				project.summary?.trim() ||
+				"A project I designed and shipped end to end."
+			}
+			Icon={statusIcon(project.status)}
+			href={`/projects/${project.slug}`}
+			cta="View project"
+			background={projectBackground(project, () => setReady(true))}
+		/>
+	);
+}
+
 function BentoShowcaseSkeleton() {
 	return (
-		<BentoGrid className={GRID_ROWS} aria-busy="true" aria-label="Loading projects">
+		<BentoGrid className={GRID_ROWS} aria-busy="true">
 			{GRID_SPANS.map((span) => (
 				<Skeleton
 					key={span}
@@ -117,24 +147,10 @@ export default function BentoShowcaseSection() {
 				) : (
 					<BentoGrid className={GRID_ROWS}>
 						{projects.map((project, index) => (
-							<BentoCard
+							<BentoProjectTile
 								key={project.slug ?? project.title}
-								data-reveal
-								style={
-									{
-										"--reveal-delay": `${index * 60}ms`,
-									} as CSSProperties
-								}
-								className={GRID_SPANS[index % GRID_SPANS.length]}
-								name={project.title}
-								description={
-									project.summary?.trim() ||
-									"A project I designed and shipped end to end."
-								}
-								Icon={statusIcon(project.status)}
-								href={`/projects/${project.slug}`}
-								cta="View project"
-								background={projectBackground(project)}
+								project={project}
+								index={index}
 							/>
 						))}
 					</BentoGrid>

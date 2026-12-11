@@ -708,6 +708,24 @@ code {
     transform: translateZ(0);
     will-change: filter, opacity;
   }
+
+  /* Whole-card blur while real content (e.g. image) is loading, then reveal. */
+  .card-content-loading {
+    filter: blur(6px);
+    opacity: 0.72;
+    transition:
+      filter 0.45s ease,
+      opacity 0.45s ease;
+    will-change: filter, opacity;
+  }
+
+  .card-content-loaded {
+    filter: blur(0px);
+    opacity: 1;
+    transition:
+      filter 0.45s ease,
+      opacity 0.45s ease;
+  }
 }
 
 /* Tighter, 12px fade-up used by the hero and About page. */
@@ -732,6 +750,11 @@ code {
 
   .card-awaiting {
     animation: none;
+  }
+
+  .card-content-loading,
+  .card-content-loaded {
+    transition: none;
   }
 }
 

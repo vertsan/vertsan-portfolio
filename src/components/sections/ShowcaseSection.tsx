@@ -39,11 +39,14 @@ function usePerView() {
 
 function ShowcaseSkeleton({ perView }: { perView: number }) {
 	return (
-		<div className="showcase-viewport" aria-busy="true" aria-label="Loading featured projects">
+		<output className="showcase-viewport block" aria-busy="true">
 			<div className="showcase-track">
 				{["a", "b", "c"].slice(0, perView).map((key) => (
 					<div className="showcase-slide" key={key}>
-						<div className="showcase-card-skeleton card-awaiting" data-awaiting="true">
+						<div
+							className="showcase-card-skeleton card-awaiting"
+							data-awaiting="true"
+						>
 							<Skeleton className="aspect-video w-full rounded-none" />
 							<div className="space-y-2 p-4">
 								<Skeleton className="h-5 w-2/3" />
@@ -54,7 +57,7 @@ function ShowcaseSkeleton({ perView }: { perView: number }) {
 					</div>
 				))}
 			</div>
-		</div>
+		</output>
 	);
 }
 
