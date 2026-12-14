@@ -2,6 +2,7 @@ import {
 	createJobRepository,
 	type NewJob,
 } from "#/repositories/job.repository";
+import { normalizeActivityGallery } from "#/types/activity-gallery";
 
 export function createJobService() {
 	const repo = createJobRepository();
@@ -24,6 +25,7 @@ export function createJobService() {
 			endDate: data.endDate ? String(data.endDate) : null,
 			tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
 			content: String(data.content ?? ""),
+			gallery: normalizeActivityGallery(data.gallery),
 		};
 		return repo.create(input);
 	}
@@ -40,6 +42,8 @@ export function createJobService() {
 		if (data.tags !== undefined)
 			input.tags = Array.isArray(data.tags) ? data.tags.map(String) : [];
 		if (data.content !== undefined) input.content = String(data.content);
+		if (data.gallery !== undefined)
+			input.gallery = normalizeActivityGallery(data.gallery);
 		return repo.update(id, input);
 	}
 

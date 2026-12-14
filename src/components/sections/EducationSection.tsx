@@ -1,55 +1,46 @@
-import { Calendar, GraduationCap } from "lucide-react";
+import { CalendarDays, GraduationCap, MapPin } from "lucide-react";
 import { marked } from "marked";
-import { type CSSProperties, useMemo } from "react";
-import { Badge } from "#/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "#/components/ui/card";
-import SectionHeading from "#/components/ui/section-heading";
+import { useMemo } from "react";
 import { Skeleton } from "#/components/ui/skeleton";
-import { TracingBeam } from "#/components/ui/tracing-beam";
-
+import ActivityGallery from "#/components/sections/ActivityGallery";
+import EditorialHeading from "#/components/sections/EditorialHeading";
+import EditorialTimeline from "#/components/sections/EditorialTimeline";
 import { useLiveContent } from "#/lib/useLiveContent";
+import {
+	normalizeActivityGallery,
+	type ActivityImage,
+} from "#/types/activity-gallery";
 
 interface Education {
 	id?: number;
 	school: string;
 	summary: string;
+	degree?: string | null;
+	fieldOfStudy?: string | null;
+	location?: string | null;
 	startDate: string;
 	endDate: string | null;
 	tags: string[];
 	content: string;
+	gallery?: ActivityImage[];
 }
 
 function EducationShimmer() {
 	return (
-		<section className="min-h-screen flex flex-col justify-center py-16 md:py-24 px-4 sm:px-6 bg-muted/30">
-			<div className="max-w-4xl mx-auto w-full space-y-12">
-				<div className="text-center space-y-4">
-					<Skeleton className="h-10 w-40 mx-auto" />
-					<Skeleton className="h-5 w-64 mx-auto" />
+		<section className="px-4 py-20 sm:px-6 md:py-28" aria-busy="true">
+			<div className="mx-auto max-w-4xl space-y-14">
+				<div className="space-y-4 text-center">
+					<Skeleton className="mx-auto h-3 w-28" />
+					<Skeleton className="mx-auto h-12 w-64" />
+					<Skeleton className="mx-auto h-5 w-80 max-w-full" />
 				</div>
-				<div className="space-y-6">
-					{[...Array(2)].map((_, i) => (
-						<Card key={i} className="border shadow-sm">
-							<CardHeader>
-								<div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-									<div className="space-y-2">
-										<Skeleton className="h-6 w-48" />
-										<Skeleton className="h-4 w-36" />
-									</div>
-									<Skeleton className="h-4 w-28" />
-								</div>
-							</CardHeader>
-							<CardContent className="space-y-3">
-								<Skeleton className="h-4 w-full" />
-								<Skeleton className="h-4 w-2/3" />
-								<div className="flex gap-2 pt-1">
-									<Skeleton className="h-5 w-16 rounded-full" />
-									<Skeleton className="h-5 w-20 rounded-full" />
-								</div>
-							</CardContent>
-						</Card>
-					))}
-				</div>
+				{[1, 2].map((item) => (
+					<div key={item} className="ml-8 space-y-4 sm:ml-12">
+						<Skeleton className="h-7 w-64" />
+						<Skeleton className="h-4 w-48" />
+						<Skeleton className="h-20 w-full" />
+					</div>
+				))}
 			</div>
 		</section>
 	);
@@ -60,7 +51,6 @@ const renderContent = (content: string) =>
 
 export default function EducationSection() {
 	const { items: education, loading } = useLiveContent<Education>("education");
-
 	const sortedEducation = useMemo(
 		() =>
 			[...education].sort(
@@ -75,74 +65,102 @@ export default function EducationSection() {
 	return (
 		<section
 			id="education"
-			className="min-h-screen flex flex-col justify-center py-16 md:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-20"
+			className="scroll-mt-20 px-4 py-20 sm:px-6 md:py-28 lg:px-8"
 		>
-			<div className="max-w-4xl mx-auto w-full space-y-10 md:space-y-12">
-				<SectionHeading
-					eyebrow="Learning"
+			<div className="mx-auto w-full max-w-4xl space-y-14 md:space-y-20">
+				<EditorialHeading
+					eyebrow="Education"
 					title="Education"
-					description="My academic background and continuous learning"
+					description="My academic journey and continuous learning"
 				/>
-
-				<div>
-					<TracingBeam>
-						<div className="space-y-4 md:space-y-6">
-							{sortedEducation.map((edu, index) => (
-								<Card
-									key={edu.school}
-									data-reveal
-									style={
-										{ "--reveal-delay": `${index * 80}ms` } as CSSProperties
-									}
-									className="border shadow-sm transition-all duration-300 gap-3 md:gap-6 py-3 md:py-6"
-								>
-									<CardHeader className="px-3 md:px-6">
-										<div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-											<div className="space-y-1 min-w-0">
-												<div className="flex items-center gap-2">
-													<GraduationCap className="size-4 text-primary shrink-0 mt-0.5" />
-													<CardTitle className="text-base sm:text-lg md:text-xl">
+				{sortedEducation.length > 0 ? (
+					<EditorialTimeline
+						items={sortedEducation.map((edu) => {
+							const degree = edu.degree?.trim() || edu.summary;
+							const field = edu.fieldOfStudy?.trim();
+							const location = edu.location?.trim();
+							return (
+								<div key={edu.id ?? edu.school} className="space-y-5">
+									<header className="space-y-3">
+										<div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+											<div className="min-w-0 space-y-2">
+												<div className="flex items-center gap-2 text-primary">
+													<GraduationCap
+														className="size-4 shrink-0"
+														aria-hidden="true"
+													/>
+													<h3 className="text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
 														{edu.school}
-													</CardTitle>
+													</h3>
 												</div>
-												<p className="text-muted-foreground font-medium text-sm sm:text-base truncate">
-													{edu.summary}
+												<p className="text-sm font-medium text-foreground/85 sm:text-base">
+													{degree}
+													{field && (
+														<>
+															<span
+																className="px-2 text-muted-foreground/60"
+																aria-hidden="true"
+															>
+																/
+															</span>
+															{field}
+														</>
+													)}
 												</p>
+												{location && (
+													<p className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+														<MapPin className="size-3.5" aria-hidden="true" />
+														{location}
+													</p>
+												)}
 											</div>
-											<div className="flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground shrink-0">
-												<Calendar className="size-3 sm:size-3.5" />
+											<div className="flex items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
+												<CalendarDays className="size-3.5" aria-hidden="true" />
 												<span className="whitespace-nowrap">
 													{edu.startDate} — {edu.endDate ?? "Present"}
 												</span>
 											</div>
 										</div>
-									</CardHeader>
-									<CardContent className="space-y-3 md:space-y-4 px-3 md:px-6">
-										{edu.content && (
-											<div
-												className="text-muted-foreground/80 text-xs sm:text-sm space-y-1.5 [&_ul]:list-disc [&_ul]:pl-4 sm:[&_ul]:pl-5 [&_ul]:space-y-1 [&_li]:leading-relaxed [&_p]:mb-0"
-												dangerouslySetInnerHTML={{
-													__html: renderContent(edu.content),
-												}}
-											/>
-										)}
-										<div className="flex flex-wrap gap-1.5 sm:gap-2">
-											{edu.tags?.map((tag) => (
-												<Badge
-													key={tag}
-													variant="outline"
-													className="text-[0.65rem] sm:text-xs transition-colors duration-200"
-												>
+									</header>
+									{edu.degree && edu.summary && (
+										<p className="max-w-3xl text-sm leading-7 text-muted-foreground sm:text-base">
+											{edu.summary}
+										</p>
+									)}
+									{edu.content && (
+										<div
+											className="experience-prose max-w-3xl text-sm leading-7 text-muted-foreground sm:text-[0.95rem]"
+											dangerouslySetInnerHTML={{
+												__html: renderContent(edu.content),
+											}}
+										/>
+									)}
+									{edu.tags?.length > 0 && (
+										<div
+										className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 pt-1"
+											aria-label="Skills and knowledge acquired"
+										>
+											{edu.tags.map((tag, index) => (
+												<span key={tag} className="inline-flex items-center gap-2.5 text-[0.7rem] text-muted-foreground">
+													{index > 0 && <span className="size-0.5 rounded-full bg-foreground/35" aria-hidden="true" />}
 													{tag}
-												</Badge>
+												</span>
 											))}
 										</div>
-									</CardContent>
-								</Card>
-							))}
-						</div>
-					</TracingBeam>
-				</div>
+									)}
+									<ActivityGallery
+										images={normalizeActivityGallery(edu.gallery)}
+										title="Academic"
+									/>
+								</div>
+							);
+						})}
+					/>
+				) : (
+					<p className="text-center text-sm text-muted-foreground">
+						Academic background details will appear here.
+					</p>
+				)}
 			</div>
 		</section>
 	);

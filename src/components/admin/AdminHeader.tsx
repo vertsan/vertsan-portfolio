@@ -14,7 +14,8 @@ import { useState } from "react";
 
 const breadcrumbMap: Record<string, string> = {
 	admin: "Dashboard",
-	jobs: "Jobs",
+	jobs: "Experience",
+	experience: "Experience",
 	education: "Education",
 	projects: "Projects",
 	certificates: "Certificates",

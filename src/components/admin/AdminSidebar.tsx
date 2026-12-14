@@ -42,7 +42,7 @@ const navSections: NavSection[] = [
 	{
 		label: "Content",
 		items: [
-			{ to: "/admin/jobs", label:"Jobs", icon: Briefcase, color:"blue" },
+			{ to: "/admin/experience", label:"Experience", icon: Briefcase, color:"blue" },
 			{ to: "/admin/education", label:"Education", icon: GraduationCap, color:"emerald" },
 			{ to: "/admin/projects", label:"Projects", icon: FolderKanban, color:"violet" },
 			{ to: "/admin/certificates", label:"Certificates", icon: Award, color:"amber" },

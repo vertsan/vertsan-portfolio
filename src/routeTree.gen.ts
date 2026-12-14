@@ -25,6 +25,7 @@ import { Route as VisitorsRouteImport } from './routes/visitors'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminCertificatesRouteImport } from './routes/admin.certificates'
 import { Route as AdminEducationRouteImport } from './routes/admin.education'
+import { Route as AdminExperienceRouteImport } from './routes/admin.experience'
 import { Route as AdminInquiriesRouteImport } from './routes/admin.inquiries'
 import { Route as AdminJobsRouteImport } from './routes/admin.jobs'
 import { Route as AdminProjectsRouteImport } from './routes/admin.projects'
@@ -128,6 +129,11 @@ const AdminCertificatesRoute = AdminCertificatesRouteImport.update({
 const AdminEducationRoute = AdminEducationRouteImport.update({
   id: '/education',
   path: '/education',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminExperienceRoute = AdminExperienceRouteImport.update({
+  id: '/experience',
+  path: '/experience',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminInquiriesRoute = AdminInquiriesRouteImport.update({
@@ -267,6 +273,7 @@ export interface FileRoutesByFullPath {
   '/visitors': typeof VisitorsRoute
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/education': typeof AdminEducationRoute
+  '/admin/experience': typeof AdminExperienceRoute
   '/admin/inquiries': typeof AdminInquiriesRoute
   '/admin/jobs': typeof AdminJobsRoute
   '/admin/projects': typeof AdminProjectsRoute
@@ -307,6 +314,7 @@ export interface FileRoutesByTo {
   '/visitors': typeof VisitorsRoute
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/education': typeof AdminEducationRoute
+  '/admin/experience': typeof AdminExperienceRoute
   '/admin/inquiries': typeof AdminInquiriesRoute
   '/admin/jobs': typeof AdminJobsRoute
   '/admin/projects': typeof AdminProjectsRoute
@@ -350,6 +358,7 @@ export interface FileRoutesById {
   '/visitors': typeof VisitorsRoute
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/education': typeof AdminEducationRoute
+  '/admin/experience': typeof AdminExperienceRoute
   '/admin/inquiries': typeof AdminInquiriesRoute
   '/admin/jobs': typeof AdminJobsRoute
   '/admin/projects': typeof AdminProjectsRoute
@@ -394,6 +403,7 @@ export interface FileRouteTypes {
     | '/visitors'
     | '/admin/certificates'
     | '/admin/education'
+    | '/admin/experience'
     | '/admin/inquiries'
     | '/admin/jobs'
     | '/admin/projects'
@@ -434,6 +444,7 @@ export interface FileRouteTypes {
     | '/visitors'
     | '/admin/certificates'
     | '/admin/education'
+    | '/admin/experience'
     | '/admin/inquiries'
     | '/admin/jobs'
     | '/admin/projects'
@@ -476,6 +487,7 @@ export interface FileRouteTypes {
     | '/visitors'
     | '/admin/certificates'
     | '/admin/education'
+    | '/admin/experience'
     | '/admin/inquiries'
     | '/admin/jobs'
     | '/admin/projects'
@@ -644,6 +656,13 @@ declare module '@tanstack/react-router' {
       path: '/education'
       fullPath: '/admin/education'
       preLoaderRoute: typeof AdminEducationRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/experience': {
+      id: '/admin/experience'
+      path: '/experience'
+      fullPath: '/admin/experience'
+      preLoaderRoute: typeof AdminExperienceRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/inquiries': {
@@ -820,6 +839,7 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminCertificatesRoute: typeof AdminCertificatesRoute
   AdminEducationRoute: typeof AdminEducationRoute
+  AdminExperienceRoute: typeof AdminExperienceRoute
   AdminInquiriesRoute: typeof AdminInquiriesRoute
   AdminJobsRoute: typeof AdminJobsRoute
   AdminProjectsRoute: typeof AdminProjectsRoute
@@ -831,6 +851,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminCertificatesRoute: AdminCertificatesRoute,
   AdminEducationRoute: AdminEducationRoute,
+  AdminExperienceRoute: AdminExperienceRoute,
   AdminInquiriesRoute: AdminInquiriesRoute,
   AdminJobsRoute: AdminJobsRoute,
   AdminProjectsRoute: AdminProjectsRoute,

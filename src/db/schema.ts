@@ -4,6 +4,7 @@ import {
 	check,
 	index,
 	integer,
+	jsonb,
 	pgTable,
 	serial,
 	text,
@@ -11,6 +12,7 @@ import {
 	uniqueIndex,
 	uuid,
 } from "drizzle-orm/pg-core";
+import type { ActivityImage } from "#/types/activity-gallery";
 
 export type VisitorSession = typeof visitorSessions.$inferSelect;
 export type ProjectVote = typeof projectVotes.$inferSelect;
@@ -185,6 +187,7 @@ export const jobs = pgTable("jobs", {
 	endDate: text("end_date"),
 	tags: text("tags").array().notNull().default([]),
 	content: text("content").notNull().default(""),
+	gallery: jsonb("gallery").$type<ActivityImage[]>().notNull().default([]),
 	createdAt: timestamp("created_at").notNull().defaultNow(),
 	updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
@@ -193,10 +196,14 @@ export const education = pgTable("education", {
 	id: serial("id").primaryKey(),
 	school: text("school").notNull(),
 	summary: text("summary").notNull(),
+	degree: text("degree"),
+	fieldOfStudy: text("field_of_study"),
+	location: text("location"),
 	startDate: text("start_date").notNull(),
 	endDate: text("end_date"),
 	tags: text("tags").array().notNull().default([]),
 	content: text("content").notNull().default(""),
+	gallery: jsonb("gallery").$type<ActivityImage[]>().notNull().default([]),
 	createdAt: timestamp("created_at").notNull().defaultNow(),
 	updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });

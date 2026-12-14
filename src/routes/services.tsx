@@ -1,11 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-	ArrowRight,
-	CheckCircle2,
-	Code2,
-	LoaderCircle,
-	Sparkles,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, Code2, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "#/components/ui/button";
 import PixelCard from "#/components/ui/PixelCard";
@@ -157,9 +151,30 @@ function ServicesPage() {
 					</fieldset>
 				)}
 				{loading ? (
-					<div className="flex min-h-48 items-center justify-center text-sm text-muted-foreground">
-						<LoaderCircle className="mr-2 size-4 animate-spin" />
-						Loading service catalog
+					<div
+						className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+						aria-busy="true"
+					>
+						{[...Array(6)].map((_, i) => (
+							<article
+								key={i}
+								data-awaiting="true"
+								className="card-awaiting flex min-h-52 flex-col rounded-2xl border border-border/80 bg-card p-5"
+							>
+								<div className="mb-4 size-9 rounded-xl bg-muted" />
+								<div className="h-2.5 w-20 rounded bg-muted" />
+								<div className="mt-3 h-5 w-2/3 rounded bg-muted" />
+								<div className="mt-3 flex-1 space-y-2">
+									<div className="h-3.5 w-full rounded bg-muted" />
+									<div className="h-3.5 w-5/6 rounded bg-muted" />
+									<div className="h-3.5 w-2/3 rounded bg-muted" />
+								</div>
+								<div className="mt-5 flex items-center justify-between border-t border-border/70 pt-4">
+									<div className="h-3 w-20 rounded bg-muted" />
+									<div className="h-3 w-14 rounded bg-muted" />
+								</div>
+							</article>
+						))}
 					</div>
 				) : error ? (
 					<div
@@ -225,7 +240,7 @@ function ServicesPage() {
 				)}
 			</section>
 
-			{!loading && catalog.packages.length > 0 && (
+			{(loading || catalog.packages.length > 0) && (
 				<section
 					id="pricing"
 					className="mt-24 scroll-mt-24"
@@ -246,105 +261,135 @@ function ServicesPage() {
 							and final quote around your project.
 						</p>
 					</div>
-					<div className="mt-9 grid items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4">
-						{catalog.packages.map((item, index) => {
-							const featured = item.name.toLowerCase() === "professional";
-							const variants = ["default", "blue", "yellow", "pink"] as const;
-							return (
-								<PixelCard
-									key={item.id}
-									variant={
-										featured ? "blue" : variants[index % variants.length]
-									}
-									theme={isDark ? "dark" : "light"}
-									className="pricing-pixel-card"
-									gap={7}
-									pixelSize={2.25}
-									spotlight={0.45}
-									glow={0.35}
-									opacity={isDark ? 0.3 : 0.16}
-									fade={0.82}
-									introDelay={index * 100}
-									radius={24}
+					{loading ? (
+						<div
+							className="mt-9 grid items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4"
+							aria-busy="true"
+						>
+							{[...Array(4)].map((_, i) => (
+								<div
+									key={i}
+									data-awaiting="true"
+									className="card-awaiting flex min-h-[24rem] flex-col rounded-3xl border border-border/80 bg-card p-6 sm:p-7"
 								>
-									<article
-										className="flex h-full min-h-[24rem] flex-col p-6 sm:p-7"
-										aria-labelledby={`package-${item.id}`}
+									<div className="h-2.5 w-24 rounded bg-muted" />
+									<div className="mt-4 h-7 w-2/3 rounded bg-muted" />
+									<div className="mt-3 h-4 w-full rounded bg-muted" />
+									<div className="mt-2 h-4 w-4/5 rounded bg-muted" />
+									<div className="mt-6 border-t border-border/70 pt-5">
+										<div className="h-2.5 w-20 rounded bg-muted" />
+										<div className="mt-2 h-8 w-28 rounded bg-muted" />
+									</div>
+									<div className="mt-5 flex-1 space-y-3">
+										<div className="h-3.5 w-full rounded bg-muted" />
+										<div className="h-3.5 w-5/6 rounded bg-muted" />
+										<div className="h-3.5 w-4/5 rounded bg-muted" />
+									</div>
+									<div className="mt-7 h-10 w-full rounded-md bg-muted" />
+								</div>
+							))}
+						</div>
+					) : (
+						<div className="mt-9 grid items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4">
+							{catalog.packages.map((item, index) => {
+								const featured = item.name.toLowerCase() === "professional";
+								const variants = ["default", "blue", "yellow", "pink"] as const;
+								return (
+									<PixelCard
+										key={item.id}
+										variant={
+											featured ? "blue" : variants[index % variants.length]
+										}
+										theme={isDark ? "dark" : "light"}
+										className="pricing-pixel-card"
+										gap={7}
+										pixelSize={2.25}
+										spotlight={0.45}
+										glow={0.35}
+										opacity={isDark ? 0.3 : 0.16}
+										fade={0.82}
+										introDelay={index * 100}
+										radius={24}
 									>
-										<div className="flex min-h-7 items-center justify-between gap-3">
-											<p className="text-[10px] font-semibold uppercase tracking-[.18em] text-muted-foreground">
-												{item.pricingType === "custom"
-													? "Made to fit"
-													: "Project package"}
-											</p>
-											{featured && (
-												<span className="rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[10px] font-semibold text-foreground">
-													Most popular
-												</span>
-											)}
-										</div>
-										<h3
-											id={`package-${item.id}`}
-											className="mt-3 text-xl font-semibold tracking-tight"
+										<article
+											className="flex h-full min-h-[24rem] flex-col p-6 sm:p-7"
+											aria-labelledby={`package-${item.id}`}
 										>
-											{item.name}
-										</h3>
-										<p className="mt-2 min-h-[3.5rem] text-sm leading-6 text-muted-foreground">
-											{item.description}
-										</p>
-										<div className="mt-5 border-t border-border/70 pt-5">
-											<p className="text-[10px] font-medium uppercase tracking-[.16em] text-muted-foreground">
-												{item.price != null
-													? item.pricingType === "starting_at"
-														? "Starting from"
-														: "Indicative price"
-													: "Investment"}
-											</p>
-											<p className="mt-1 text-3xl font-semibold tracking-tight">
-												{item.price != null
-													? `${item.currency === "USD" ? "$" : "៛"}${item.price.toLocaleString()}`
-													: "Custom quote"}
-												{item.price != null && (
-													<span className="ml-1.5 text-xs font-medium text-muted-foreground">
-														{item.currency}
+											<div className="flex min-h-7 items-center justify-between gap-3">
+												<p className="text-[10px] font-semibold uppercase tracking-[.18em] text-muted-foreground">
+													{item.pricingType === "custom"
+														? "Made to fit"
+														: "Project package"}
+												</p>
+												{featured && (
+													<span className="rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[10px] font-semibold text-foreground">
+														Most popular
 													</span>
 												)}
+											</div>
+											<h3
+												id={`package-${item.id}`}
+												className="mt-3 text-xl font-semibold tracking-tight"
+											>
+												{item.name}
+											</h3>
+											<p className="mt-2 min-h-[3.5rem] text-sm leading-6 text-muted-foreground">
+												{item.description}
 											</p>
-										</div>
-										{item.features.length > 0 && (
-											<ul className="mt-5 flex-1 space-y-3">
-												{item.features.map((feature) => (
-													<li
-														key={feature}
-														className="flex gap-2.5 text-xs leading-5 text-muted-foreground"
-													>
-														<CheckCircle2
-															aria-hidden="true"
-															className="mt-0.5 size-3.5 shrink-0 text-primary"
-														/>
-														{feature}
-													</li>
-												))}
-											</ul>
-										)}
-										<Button
-											asChild
-											variant={featured ? "default" : "outline"}
-											className="mt-7 w-full"
-										>
-											<Link to="/request-project">
-												Discuss this package{" "}
-												<ArrowRight
-													aria-hidden="true"
-													className="ml-2 size-4"
-												/>
-											</Link>
-										</Button>
-									</article>
-								</PixelCard>
-							);
-						})}
-					</div>
+											<div className="mt-5 border-t border-border/70 pt-5">
+												<p className="text-[10px] font-medium uppercase tracking-[.16em] text-muted-foreground">
+													{item.price != null
+														? item.pricingType === "starting_at"
+															? "Starting from"
+															: "Indicative price"
+														: "Investment"}
+												</p>
+												<p className="mt-1 text-3xl font-semibold tracking-tight">
+													{item.price != null
+														? `${item.currency === "USD" ? "$" : "៛"}${item.price.toLocaleString()}`
+														: "Custom quote"}
+													{item.price != null && (
+														<span className="ml-1.5 text-xs font-medium text-muted-foreground">
+															{item.currency}
+														</span>
+													)}
+												</p>
+											</div>
+											{item.features.length > 0 && (
+												<ul className="mt-5 flex-1 space-y-3">
+													{item.features.map((feature) => (
+														<li
+															key={feature}
+															className="flex gap-2.5 text-xs leading-5 text-muted-foreground"
+														>
+															<CheckCircle2
+																aria-hidden="true"
+																className="mt-0.5 size-3.5 shrink-0 text-primary"
+															/>
+															{feature}
+														</li>
+													))}
+												</ul>
+											)}
+											<Button
+												asChild
+												variant={featured ? "default" : "outline"}
+												className="mt-7 w-full"
+											>
+												<Link to="/request-project">
+													Discuss this package{" "}
+													<ArrowRight
+														aria-hidden="true"
+														className="ml-2 size-4"
+													/>
+												</Link>
+											</Button>
+										</article>
+									</PixelCard>
+								);
+							})}
+						</div>
+					)}
 					<p className="mt-5 text-center text-xs leading-5 text-muted-foreground">
 						All prices are indicative starting points. Final pricing depends on
 						your requirements, integrations, and delivery scope; USD and KHR

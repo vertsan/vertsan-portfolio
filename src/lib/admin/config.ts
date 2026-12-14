@@ -1,7 +1,7 @@
 export type FieldConfig = {
 	name: string;
 	label: string;
-	type: "text" | "tags" | "markdown" | "date" | "file" | "number";
+	type: "text" | "tags" | "markdown" | "date" | "file" | "number" | "gallery";
 	required?: boolean;
 };
 
@@ -15,7 +15,7 @@ export type CollectionConfig = {
 export const collectionConfig: Record<string, CollectionConfig> = {
 	jobs: {
 		dir: "jobs",
-		label: "Jobs",
+		label: "Experiences",
 		icon: "Briefcase",
 		fields: [
 			{ name: "jobTitle", label: "Job Title", type: "text", required: true },
@@ -26,6 +26,11 @@ export const collectionConfig: Record<string, CollectionConfig> = {
 			{ name: "endDate", label: "End Date", type: "date" },
 			{ name: "tags", label: "Tags", type: "tags", required: true },
 			{ name: "content", label: "Content", type: "markdown" },
+			{
+				name: "gallery",
+				label: "Professional Activities & Gallery",
+				type: "gallery",
+			},
 		],
 	},
 	education: {
@@ -35,10 +40,18 @@ export const collectionConfig: Record<string, CollectionConfig> = {
 		fields: [
 			{ name: "school", label: "School", type: "text", required: true },
 			{ name: "summary", label: "Summary", type: "text", required: true },
+			{ name: "degree", label: "Degree or Qualification", type: "text" },
+			{ name: "fieldOfStudy", label: "Major or Field of Study", type: "text" },
+			{ name: "location", label: "Institution Location", type: "text" },
 			{ name: "startDate", label: "Start Date", type: "date", required: true },
 			{ name: "endDate", label: "End Date", type: "date" },
 			{ name: "tags", label: "Tags", type: "tags", required: true },
 			{ name: "content", label: "Content", type: "markdown" },
+			{
+				name: "gallery",
+				label: "Academic Activities & Gallery",
+				type: "gallery",
+			},
 		],
 	},
 	projects: {
