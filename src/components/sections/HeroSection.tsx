@@ -228,14 +228,14 @@ export default function HeroSection() {
 									<ArrowUpRight aria-hidden="true" className="size-4" />
 								</Link>
 
-								<a
+								{/* <a
 									href="/resume.pdf"
 									download
 									className={buttonVariants({ variant: "ghost" })}
 								>
 									<Download aria-hidden="true" className="size-4" />
 									Download resume
-								</a>
+								</a> */}
 							</div>
 						</div>
 
@@ -243,7 +243,7 @@ export default function HeroSection() {
 						<div
 							data-reveal
 							style={reveal(320)}
-							className="mt-10 flex flex-col gap-6 border-t border-(--ui-text)/10 pt-5 sm:flex-row sm:items-end sm:justify-between"
+							className="mt-10 flex flex-col gap-6 pt-5 sm:flex-row sm:items-end sm:justify-between"
 						>
 							<div className="flex items-center gap-1">
 								{socials.map(({ href, label, icon }) => {
