@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { uploadFile } from "#/lib/cloudinary";
+import { hasAdminSession, unauthorizedResponse } from "#/lib/admin/server-auth";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/api/admin/upload")({
 	server: {
 		handlers: {
 			POST: async ({ request }) => {
+				if (!hasAdminSession(request)) return unauthorizedResponse();
 				try {
 					const body = (await request.json()) as {
 						name: string;

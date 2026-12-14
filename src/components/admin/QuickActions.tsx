@@ -10,8 +10,8 @@ import {
 
 const actions = [
 	{
-		label: "Add Job",
-		to: "/admin/jobs",
+		label: "Add Experience",
+		to: "/admin/experience",
 		icon: Briefcase,
 		iconBg: "bg-blue-50 dark:bg-blue-500/10",
 		iconColor: "text-blue-500",

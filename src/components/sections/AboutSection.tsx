@@ -50,6 +50,16 @@ export default function AboutSection({
 				)}
 
 				<ExperienceSection />
+				<div
+					className="mx-auto flex max-w-4xl flex-col items-center gap-4 px-4 py-2 text-center"
+					aria-hidden="true"
+				>
+					<div className="h-px w-full bg-gradient-to-r from-transparent via-foreground/15 to-transparent" />
+					<span className="text-[0.6rem] font-medium uppercase tracking-[0.24em] text-muted-foreground/65">
+						A practice shaped by learning
+					</span>
+					<div className="h-8 w-px bg-foreground/15" />
+				</div>
 				<EducationSection />
 			</div>
 		</section>

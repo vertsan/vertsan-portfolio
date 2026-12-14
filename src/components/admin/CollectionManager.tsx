@@ -101,6 +101,8 @@ export default function CollectionManager({ collection, title }: Props) {
 		for (const field of config.fields) {
 			if (field.type === "tags") {
 				record[field.name] = [];
+			} else if (field.type === "gallery") {
+				record[field.name] = [];
 			} else if (field.type === "number") {
 				record[field.name] = 0;
 			} else {
@@ -243,7 +245,7 @@ export default function CollectionManager({ collection, title }: Props) {
 	}
 
 	function isImageField(fieldName: string) {
-		return fieldName === "image";
+		return fieldName === "image" || fieldName.startsWith("gallery-");
 	}
 
 	const MAX_FILE_SIZE = 100 * 1024 * 1024;
@@ -252,7 +254,7 @@ export default function CollectionManager({ collection, title }: Props) {
 
 	async function handleFileUpload(fieldName: string, file: File | null) {
 		if (!file) {
-			handleFieldChange(fieldName, "");
+			if (!fieldName.startsWith("gallery-")) handleFieldChange(fieldName, "");
 			return;
 		}
 
@@ -294,7 +296,16 @@ export default function CollectionManager({ collection, title }: Props) {
 
 				const result = await res.json();
 				if (result.error) throw new Error(result.error);
-				handleFieldChange(fieldName, result.url);
+				if (fieldName.startsWith("gallery-")) {
+					const index = Number(fieldName.slice("gallery-".length));
+					const gallery = Array.isArray(editing?.gallery)
+						? [...(editing.gallery as Record<string, unknown>[])]
+						: [];
+					gallery[index] = { ...(gallery[index] ?? {}), url: result.url };
+					handleFieldChange("gallery", gallery);
+				} else {
+					handleFieldChange(fieldName, result.url);
+				}
 			} else {
 				const sigRes = await fetch("/api/admin/upload-signature");
 				const { signature, timestamp, api_key, cloud_name } =
@@ -510,7 +521,134 @@ export default function CollectionManager({ collection, title }: Props) {
 									)}
 								</label>
 
-								{field.type === "markdown" ? (
+								{field.type === "gallery" ? (
+									<div className="space-y-5">
+										{(Array.isArray(editing[field.name])
+											? (editing[field.name] as Record<string, unknown>[])
+											: []
+										).map((image, index, gallery) => (
+											<div
+												key={index}
+												className="grid gap-3 border-b border-border/60 pb-5 md:grid-cols-[9rem_1fr]"
+											>
+												<div className="space-y-2">
+													{image.url ? (
+														<img
+															src={String(image.url)}
+															alt={String(image.alt || "Gallery preview")}
+															className="aspect-[4/3] w-full object-cover"
+															loading="lazy"
+														/>
+													) : (
+														<div className="flex aspect-[4/3] items-center justify-center bg-muted/30 text-muted-foreground">
+															<ImageIcon className="size-6" />
+														</div>
+													)}
+													<label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-primary hover:underline">
+														<Upload className="size-3.5" />
+														{uploadingFile === `gallery-${index}`
+															? "Uploading…"
+															: "Upload image"}
+														<input
+															type="file"
+															accept="image/*"
+															className="sr-only"
+															disabled={uploadingFile === `gallery-${index}`}
+															onChange={(event) =>
+																handleFileUpload(
+																	`gallery-${index}`,
+																	event.target.files?.[0] ?? null,
+																)
+															}
+														/>
+													</label>
+												</div>
+												<div className="space-y-3">
+													<input
+														type="url"
+														aria-label={`Image ${index + 1} URL`}
+														placeholder="Image URL"
+														value={String(image.url ?? "")}
+														onChange={(event) => {
+															const next = [...gallery];
+															next[index] = {
+																...image,
+																url: event.target.value,
+															};
+															handleFieldChange(field.name, next);
+														}}
+														className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+													/>
+													<input
+														type="text"
+														aria-label={`Image ${index + 1} alternative text`}
+														placeholder="Alternative text for screen readers"
+														value={String(image.alt ?? "")}
+														onChange={(event) => {
+															const next = [...gallery];
+															next[index] = {
+																...image,
+																alt: event.target.value,
+															};
+															handleFieldChange(field.name, next);
+														}}
+														className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+													/>
+													<div className="flex gap-2">
+														<input
+															type="text"
+															aria-label={`Image ${index + 1} caption`}
+															placeholder="Optional caption"
+															value={String(image.caption ?? "")}
+															onChange={(event) => {
+																const next = [...gallery];
+																next[index] = {
+																	...image,
+																	caption: event.target.value,
+																};
+																handleFieldChange(field.name, next);
+															}}
+															className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+														/>
+														<Button
+															type="button"
+															variant="ghost"
+															size="icon"
+															aria-label={`Remove image ${index + 1}`}
+															onClick={() =>
+																handleFieldChange(
+																	field.name,
+																	gallery.filter(
+																		(_, imageIndex) => imageIndex !== index,
+																	),
+																)
+															}
+														>
+															<X className="size-4" />
+														</Button>
+													</div>
+												</div>
+											</div>
+										))}
+										<Button
+											type="button"
+											variant="ghost"
+											size="sm"
+											className="gap-2"
+											onClick={() =>
+												handleFieldChange(field.name, [
+													...(Array.isArray(editing[field.name])
+														? (editing[field.name] as Record<string, unknown>[])
+														: []),
+													{ url: "", alt: "", caption: "" },
+												])
+											}
+										>
+											<Plus className="size-4" />
+											Add gallery image
+										</Button>
+									</div>
+								) : field.type === "markdown" ? (
 									<div className="space-y-2">
 										<div className="grid grid-cols-1 md:grid-cols-2 gap-2 border rounded-lg overflow-hidden">
 											<textarea

@@ -553,6 +553,33 @@ code {
   }
 }
 
+.experience-prose :where(p + p) {
+	margin-top: 0.75rem;
+}
+
+.experience-prose :where(ul, ol) {
+	margin-top: 0.75rem;
+	margin-bottom: 0.75rem;
+	padding-left: 1.25rem;
+}
+
+.experience-prose :where(ul) {
+	list-style: disc;
+}
+
+.experience-prose :where(ol) {
+	list-style: decimal;
+}
+
+.experience-prose :where(li + li) {
+	margin-top: 0.35rem;
+}
+
+.experience-prose :where(strong, b) {
+	color: var(--foreground);
+	font-weight: 600;
+}
+
 /* Runtime escape hatch for reduced motion / missing IntersectionObserver. */
 .reveal-off [data-reveal] {
   opacity: 1;
