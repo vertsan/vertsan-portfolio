@@ -194,7 +194,7 @@ export default function ActivityGallery({
 						<button
 							type="button"
 							aria-label={`View ${image.alt || image.caption || `${title} image ${index + 1}`}`}
-							className="group block w-full overflow-hidden text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+							className="group block w-full overflow-hidden rounded-lg text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 							onClick={(event) => {
 								triggerRef.current = event.currentTarget;
 								setActiveIndex(index);
