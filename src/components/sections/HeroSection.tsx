@@ -1,10 +1,17 @@
 import { TelegramIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import {
+	SiNextdotjs,
+	SiReact,
+	SiTailwindcss,
+	SiTypescript,
+} from "react-icons/si";
 import { type CSSProperties, useEffect, useState } from "react";
 import ElapsedYearsCounter from "#/components/ElapsedYearsCounter";
+import LogoLoop from "#/components/LogoLoop";
 import WhatICanDoSection from "#/components/sections/WhatICanDoSection";
 import { buttonVariants } from "#/components/ui/button";
 import Heatwave from "#/components/ui/Heatwave";
@@ -48,6 +55,32 @@ const socials = [
 				className="size-4"
 			/>
 		),
+	},
+];
+
+const heroTechLogos = [
+	{
+		node: <SiReact />,
+		title: "React",
+		href: "https://react.dev",
+		hoverColor: "#61dafb",
+	},
+	{
+		node: <SiNextdotjs />,
+		title: "Next.js",
+		href: "https://nextjs.org",
+	},
+	{
+		node: <SiTypescript />,
+		title: "TypeScript",
+		href: "https://www.typescriptlang.org",
+		hoverColor: "#3178c6",
+	},
+	{
+		node: <SiTailwindcss />,
+		title: "Tailwind CSS",
+		href: "https://tailwindcss.com",
+		hoverColor: "#38bdf8",
 	},
 ];
 
@@ -205,10 +238,33 @@ export default function HeroSection() {
 								applications with modern architecture and thoughtful UX.
 							</p>
 
+							{/* Core stack sits close to the intro and stays quiet at rest. */}
+							<div
+								data-reveal
+								style={reveal(220)}
+								className="mt-6 flex max-w-full items-center gap-4 sm:gap-5"
+							>
+								<span className="shrink-0 text-[9px] font-semibold uppercase tracking-[0.2em] text-(--ui-text-muted) sm:text-[10px]">
+									Core stack
+								</span>
+								<div className="min-w-0 flex-1 max-w-112">
+									<LogoLoop
+										logos={heroTechLogos}
+										speed={80}
+										direction="left"
+										logoHeight={32}
+										gap={56}
+										hoverSpeed={0}
+										scaleOnHover={false}
+										ariaLabel="Core technologies: React, Next.js, TypeScript, and Tailwind CSS"
+									/>
+								</div>
+							</div>
+
 							{/* Actions */}
 							<div
 								data-reveal
-								style={reveal(240)}
+								style={reveal(280)}
 								className="mt-7 flex flex-wrap items-center gap-3"
 							>
 								<Link
@@ -242,7 +298,7 @@ export default function HeroSection() {
 						{/* Baseline rail: socials + freelance impact. */}
 						<div
 							data-reveal
-							style={reveal(320)}
+							style={reveal(360)}
 							className="mt-10 flex flex-col gap-6 pt-5 sm:flex-row sm:items-end sm:justify-between"
 						>
 							<div className="flex items-center gap-1">
