@@ -3,13 +3,13 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { type CSSProperties, useEffect, useState } from "react";
 import {
 	SiNextdotjs,
 	SiReact,
 	SiTailwindcss,
 	SiTypescript,
 } from "react-icons/si";
-import { type CSSProperties, useEffect, useState } from "react";
 import ElapsedYearsCounter from "#/components/ElapsedYearsCounter";
 import LogoLoop from "#/components/LogoLoop";
 import WhatICanDoSection from "#/components/sections/WhatICanDoSection";
@@ -115,9 +115,9 @@ function useCountUp(target: number, duration = 1400) {
 }
 
 /**
- * Home hero — a full-bleed Heatwave field with the copy anchored to the
- * bottom-left. The waves carry the composition; the supporting UI stays quiet
- * so the light and the type do the work.
+ * Home hero — a full-bleed Heatwave field with centered, bottom-anchored copy.
+ * The waves carry the composition; the supporting UI stays quiet so the light
+ * and the type do the work.
  */
 export default function HeroSection() {
 	const isDark = useIsDark();
@@ -180,22 +180,26 @@ export default function HeroSection() {
 					}}
 				/>
 
-				{/* Bottom-left scrim anchors the copy without flattening the waves. */}
+				{/* Bottom scrim anchors the centered copy without flattening the waves. */}
 				<div
 					aria-hidden="true"
 					className="pointer-events-none absolute inset-x-0 top-0 h-svh"
 					style={{
 						background:
-							"radial-gradient(100% 82% at 0% 100%, var(--ui-bg) 0%, color-mix(in srgb, var(--ui-bg) 72%, transparent) 42%, transparent 78%), linear-gradient(to top, color-mix(in srgb, var(--ui-bg) 88%, transparent) 0%, color-mix(in srgb, var(--ui-bg) 72%, transparent) 24%, transparent 62%)",
+							"radial-gradient(120% 85% at 50% 100%, var(--ui-bg) 0%, color-mix(in srgb, var(--ui-bg) 72%, transparent) 42%, transparent 78%), linear-gradient(to top, color-mix(in srgb, var(--ui-bg) 88%, transparent) 0%, color-mix(in srgb, var(--ui-bg) 72%, transparent) 24%, transparent 62%)",
 					}}
+				/>
+				<div
+					aria-hidden="true"
+					className="pointer-events-none absolute inset-x-0 bottom-0 h-[55svh] bg-linear-to-t from-(--ui-bg)/75 via-(--ui-bg)/25 to-transparent sm:hidden"
 				/>
 
 				{/* ============================================================== */}
-				{/* COPY — ANCHORED BOTTOM-LEFT                                     */}
+				{/* COPY — CENTERED                                                 */}
 				{/* ============================================================== */}
-				<div className="relative z-10 w-full pt-32">
-					<div className="mx-auto w-full max-w-336 px-5 pb-6 sm:px-8 sm:pb-8 lg:px-10 lg:pb-10">
-						<div className="max-w-264">
+				<div className="relative z-10 w-full pt-24 sm:pt-32 lg:pt-36">
+					<div className="mx-auto flex w-full max-w-336 flex-col items-center px-4 pb-8 text-center sm:px-8 sm:pb-10 lg:px-10 lg:pb-12">
+						<div className="mx-auto flex w-full max-w-4xl flex-col items-center">
 							{/* Live age counter */}
 							<ElapsedYearsCounter birthDate={BIRTH_DATE} />
 
@@ -206,7 +210,7 @@ export default function HeroSection() {
 								whileInView={{ opacity: 1 }}
 								viewport={{ once: true }}
 								transition={{ duration: 0.5, delay: 0.12, ease: "easeOut" }}
-								className="mt-4 max-w-5xl text-balance text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-(--ui-text)"
+								className="mt-4 max-w-5xl text-balance text-[clamp(2.2rem,8.5vw,5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-(--ui-text) sm:mt-5"
 							>
 								<span className="inline-block">
 									Building fast,{" "}
@@ -232,7 +236,7 @@ export default function HeroSection() {
 							<p
 								data-reveal
 								style={reveal(180)}
-								className="mt-5 max-w-184 text-pretty text-sm leading-relaxed text-(--ui-text-muted) sm:text-base"
+								className="mx-auto mt-4 max-w-2xl text-pretty text-[0.9375rem] leading-relaxed text-(--ui-text-muted) sm:mt-5 sm:text-base"
 							>
 								I build accessible, scalable, and secure web and mobile
 								applications with modern architecture and thoughtful UX.
@@ -242,12 +246,12 @@ export default function HeroSection() {
 							<div
 								data-reveal
 								style={reveal(220)}
-								className="mt-6 flex max-w-full items-center gap-4 sm:gap-5"
+								className="mt-5 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:mt-6 sm:max-w-2xl sm:flex-row sm:gap-5"
 							>
 								<span className="shrink-0 text-[9px] font-semibold uppercase tracking-[0.2em] text-(--ui-text-muted) sm:text-[10px]">
 									Core stack
 								</span>
-								<div className="min-w-0 flex-1 max-w-112">
+								<div className="min-w-0 w-full max-w-[18rem] sm:max-w-112">
 									<LogoLoop
 										logos={heroTechLogos}
 										speed={80}
@@ -265,12 +269,12 @@ export default function HeroSection() {
 							<div
 								data-reveal
 								style={reveal(280)}
-								className="mt-7 flex flex-wrap items-center gap-3"
+								className="mt-6 flex w-full flex-col items-stretch gap-3 sm:mt-7 sm:w-auto sm:flex-row sm:items-center sm:justify-center"
 							>
 								<Link
 									to="/services"
 									hash="pricing"
-									className={buttonVariants({ variant: "default" })}
+									className={`${buttonVariants({ variant: "default" })} w-full justify-center sm:w-auto`}
 								>
 									Services &amp; pricing
 									<ArrowUpRight aria-hidden="true" className="size-4" />
@@ -278,7 +282,7 @@ export default function HeroSection() {
 
 								<Link
 									to="/projects"
-									className={buttonVariants({ variant: "ghost" })}
+									className={`${buttonVariants({ variant: "ghost" })} w-full justify-center sm:w-auto`}
 								>
 									Explore projects
 									<ArrowUpRight aria-hidden="true" className="size-4" />
@@ -287,7 +291,7 @@ export default function HeroSection() {
 								{/* <a
 									href="/resume.pdf"
 									download
-									className={buttonVariants({ variant: "ghost" })}
+									className={`${buttonVariants({ variant: "ghost" })} w-full justify-center sm:w-auto`}
 								>
 									<Download aria-hidden="true" className="size-4" />
 									Download resume
@@ -299,9 +303,9 @@ export default function HeroSection() {
 						<div
 							data-reveal
 							style={reveal(360)}
-							className="mt-10 flex flex-col gap-6 pt-5 sm:flex-row sm:items-end sm:justify-between"
+							className="mt-8 flex w-full flex-col items-center gap-5 pt-5 sm:mt-10 sm:gap-6"
 						>
-							<div className="flex items-center gap-1">
+							<div className="flex items-center justify-center gap-1">
 								{socials.map(({ href, label, icon }) => {
 									const external = href.startsWith("http");
 									return (
@@ -319,38 +323,6 @@ export default function HeroSection() {
 									);
 								})}
 							</div>
-
-							{totalProfit > 0 && (
-								<div className="flex items-end gap-6 sm:gap-8">
-									<div>
-										<p className="text-[10px] font-medium uppercase tracking-[0.18em] text-(--ui-text-muted)">
-											Freelance profit
-										</p>
-										<p className="mt-1 text-2xl font-semibold tracking-tight text-(--ui-text) sm:text-3xl">
-											<span className="mr-1 text-emerald-500">$</span>
-											{animatedProfit.toLocaleString()}
-											<span className="ml-1 text-sm font-medium text-(--ui-text-muted)">
-												USD
-											</span>
-										</p>
-									</div>
-									<div
-										className="hidden h-10 w-px bg-(--ui-text)/10 sm:block"
-										aria-hidden="true"
-									/>
-									<div>
-										<p className="text-[10px] font-medium uppercase tracking-[0.18em] text-(--ui-text-muted)">
-											Paid projects
-										</p>
-										<p className="mt-1 text-2xl font-semibold tracking-tight text-(--ui-text) sm:text-3xl">
-											{paidProjects}
-											<span className="ml-2 text-sm font-medium text-(--ui-text-muted)">
-												delivered
-											</span>
-										</p>
-									</div>
-								</div>
-							)}
 						</div>
 					</div>
 				</div>
