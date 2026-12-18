@@ -32,6 +32,7 @@ import { Route as AdminProjectsRouteImport } from './routes/admin.projects'
 import { Route as AdminServicesRouteImport } from './routes/admin.services'
 import { Route as AdminTechnologiesRouteImport } from './routes/admin.technologies'
 import { Route as ApiAdminRouteImport } from './routes/api.admin'
+import { Route as ApiChatRouteImport } from './routes/api.chat'
 import { Route as ApiDownloadRouteImport } from './routes/api.download'
 import { Route as ApiInquiriesRouteImport } from './routes/api.inquiries'
 import { Route as ApiPresenceRouteImport } from './routes/api.presence'
@@ -166,6 +167,11 @@ const ApiAdminRoute = ApiAdminRouteImport.update({
   path: '/api/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiDownloadRoute = ApiDownloadRouteImport.update({
   id: '/api/download',
   path: '/api/download',
@@ -280,6 +286,7 @@ export interface FileRoutesByFullPath {
   '/admin/services': typeof AdminServicesRoute
   '/admin/technologies': typeof AdminTechnologiesRoute
   '/api/admin': typeof ApiAdminRouteWithChildren
+  '/api/chat': typeof ApiChatRoute
   '/api/download': typeof ApiDownloadRoute
   '/api/inquiries': typeof ApiInquiriesRoute
   '/api/presence': typeof ApiPresenceRoute
@@ -321,6 +328,7 @@ export interface FileRoutesByTo {
   '/admin/services': typeof AdminServicesRoute
   '/admin/technologies': typeof AdminTechnologiesRoute
   '/api/admin': typeof ApiAdminRouteWithChildren
+  '/api/chat': typeof ApiChatRoute
   '/api/download': typeof ApiDownloadRoute
   '/api/inquiries': typeof ApiInquiriesRoute
   '/api/presence': typeof ApiPresenceRoute
@@ -365,6 +373,7 @@ export interface FileRoutesById {
   '/admin/services': typeof AdminServicesRoute
   '/admin/technologies': typeof AdminTechnologiesRoute
   '/api/admin': typeof ApiAdminRouteWithChildren
+  '/api/chat': typeof ApiChatRoute
   '/api/download': typeof ApiDownloadRoute
   '/api/inquiries': typeof ApiInquiriesRoute
   '/api/presence': typeof ApiPresenceRoute
@@ -410,6 +419,7 @@ export interface FileRouteTypes {
     | '/admin/services'
     | '/admin/technologies'
     | '/api/admin'
+    | '/api/chat'
     | '/api/download'
     | '/api/inquiries'
     | '/api/presence'
@@ -451,6 +461,7 @@ export interface FileRouteTypes {
     | '/admin/services'
     | '/admin/technologies'
     | '/api/admin'
+    | '/api/chat'
     | '/api/download'
     | '/api/inquiries'
     | '/api/presence'
@@ -494,6 +505,7 @@ export interface FileRouteTypes {
     | '/admin/services'
     | '/admin/technologies'
     | '/api/admin'
+    | '/api/chat'
     | '/api/download'
     | '/api/inquiries'
     | '/api/presence'
@@ -530,6 +542,7 @@ export interface RootRouteChildren {
   TechnologiesRoute: typeof TechnologiesRoute
   VisitorsRoute: typeof VisitorsRoute
   ApiAdminRoute: typeof ApiAdminRouteWithChildren
+  ApiChatRoute: typeof ApiChatRoute
   ApiDownloadRoute: typeof ApiDownloadRoute
   ApiInquiriesRoute: typeof ApiInquiriesRoute
   ApiPresenceRoute: typeof ApiPresenceRoute
@@ -705,6 +718,13 @@ declare module '@tanstack/react-router' {
       path: '/api/admin'
       fullPath: '/api/admin'
       preLoaderRoute: typeof ApiAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/download': {
@@ -919,6 +939,7 @@ const rootRouteChildren: RootRouteChildren = {
   TechnologiesRoute: TechnologiesRoute,
   VisitorsRoute: VisitorsRoute,
   ApiAdminRoute: ApiAdminRouteWithChildren,
+  ApiChatRoute: ApiChatRoute,
   ApiDownloadRoute: ApiDownloadRoute,
   ApiInquiriesRoute: ApiInquiriesRoute,
   ApiPresenceRoute: ApiPresenceRoute,

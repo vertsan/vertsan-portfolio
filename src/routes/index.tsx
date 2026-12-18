@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import ResumeAssistant from "#/components/ResumeAssistant";
 import AboutSection from "#/components/sections/AboutSection";
 import GetInTouchSection from "#/components/sections/GetInTouchSection";
 import HeroSection from "#/components/sections/HeroSection";
@@ -38,7 +37,6 @@ function Home() {
 
 	return (
 		<DataProvider data={data}>
-			<ResumeAssistant />
 			<HeroSection />
 			<ShowcaseSection />
 			<AboutSection hideIntro />

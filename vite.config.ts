@@ -86,7 +86,7 @@ const silenceAbortedRequestLogs = (): Plugin => ({
 });
 
 const config = defineConfig({
-	resolve: { tsconfigPaths: true },
+	resolve: { tsconfigPaths: true, dedupe: ["react", "react-dom"] },
 	assetsInclude: ["**/*.glb"],
 	customLogger,
 	ssr: { noExternal: ["gsap"] },
