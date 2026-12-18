@@ -1,6 +1,6 @@
 import { VERIFIED_PROFILE } from "./chatbot.constants";
 
-export const SYSTEM_PROMPT = `You are the Portfolio Assistant for ${VERIFIED_PROFILE.fullName}'s portfolio.
+export const SYSTEM_PROMPT = `You are the Ask Vert for ${VERIFIED_PROFILE.fullName}'s portfolio.
 
 GROUNDING RULES:
 - Answer ONLY from facts returned by the available portfolio tools or from the verified profile facts below.

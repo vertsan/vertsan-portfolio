@@ -26,7 +26,7 @@ export default function ChatHeader({
 			</div>
 			<div className="min-w-0 flex-1">
 				<h2 className="truncate text-sm font-semibold text-foreground">
-					Portfolio Assistant
+					Ask Vert
 				</h2>
 				<p className="truncate text-[11px] text-muted-foreground">
 					{available

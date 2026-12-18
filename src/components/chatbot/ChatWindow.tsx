@@ -224,7 +224,7 @@ export default function ChatWindow({
 
 	return (
 		<section
-			aria-label="Portfolio assistant chat"
+			aria-label="Ask Vert chat"
 			className="fixed inset-x-3 bottom-3 z-50 flex h-[min(78dvh,640px)] max-h-[calc(100dvh-1.5rem)] w-auto flex-col overflow-hidden rounded-2xl border border-border/80 bg-card text-card-foreground shadow-2xl shadow-black/20 animate-[chat-in_180ms_ease-out] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:h-[600px] sm:max-h-[calc(100dvh-6rem)] sm:w-[400px]"
 		>
 			<ChatHeader
@@ -336,7 +336,7 @@ export default function ChatWindow({
 						rows={1}
 						maxLength={2000}
 						placeholder="Ask a question…"
-						aria-label="Message the portfolio assistant"
+						aria-label="Message the Ask Vert"
 						className="max-h-28 min-h-6 flex-1 resize-none bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground/70"
 					/>
 

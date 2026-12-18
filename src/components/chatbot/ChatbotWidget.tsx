@@ -31,12 +31,12 @@ export default function ChatbotWidget() {
 						role="tooltip"
 						className="pointer-events-none absolute right-full bottom-1/2 mr-3 translate-x-1 translate-y-1/2 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs whitespace-nowrap text-foreground opacity-0 shadow-lg transition-all group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100"
 					>
-						Ask the portfolio assistant
+						Ask the Ask Vert
 					</span>
 					<button
 						type="button"
 						onClick={() => setIsOpen(true)}
-						aria-label="Open portfolio assistant"
+						aria-label="Open Ask Vert"
 						aria-expanded={false}
 						aria-describedby="chatbot-fab-tooltip"
 						className="relative flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/25 transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:size-15"
