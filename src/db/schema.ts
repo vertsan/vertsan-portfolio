@@ -348,3 +348,67 @@ export const visitorCountries = pgTable(
 	},
 	(table) => [uniqueIndex("visitor_country_code_idx").on(table.countryCode)],
 );
+
+/**
+ * Verified portfolio facts used by the grounded assistant. This table is
+ * seeded with one row and intentionally contains no invented claims.
+ */
+export const portfolioProfile = pgTable("portfolio_profile", {
+	id: integer("id").primaryKey().default(1),
+	fullName: text("full_name").notNull(),
+	headline: text("headline").notNull(),
+	summary: text("summary").notNull(),
+	email: text("email").notNull(),
+	githubUrl: text("github_url").notNull(),
+	linkedinUrl: text("linkedin_url").notNull(),
+	telegramUrl: text("telegram_url").notNull(),
+	websiteUrl: text("website_url").notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true })
+		.notNull()
+		.defaultNow(),
+});
+
+export const chatConversations = pgTable(
+	"chat_conversations",
+	{
+		id: uuid("id").defaultRandom().primaryKey(),
+		sessionId: text("session_id").notNull(),
+		createdAt: timestamp("created_at", { withTimezone: true })
+			.notNull()
+			.defaultNow(),
+		updatedAt: timestamp("updated_at", { withTimezone: true })
+			.notNull()
+			.defaultNow(),
+	},
+	(table) => [uniqueIndex("chat_conversation_session_idx").on(table.sessionId)],
+);
+
+export const chatMessages = pgTable(
+	"chat_messages",
+	{
+		id: uuid("id").defaultRandom().primaryKey(),
+		conversationId: uuid("conversation_id")
+			.notNull()
+			.references(() => chatConversations.id, { onDelete: "cascade" }),
+		role: text("role", { enum: ["user", "assistant"] }).notNull(),
+		content: text("content").notNull(),
+		createdAt: timestamp("created_at", { withTimezone: true })
+			.notNull()
+			.defaultNow(),
+	},
+	(table) => [
+		index("chat_message_conversation_created_idx").on(
+			table.conversationId,
+			table.createdAt,
+		),
+	],
+);
+
+export const chatRateLimits = pgTable("chat_rate_limits", {
+	sessionId: text("session_id").primaryKey(),
+	windowStart: timestamp("window_start", { withTimezone: true }).notNull(),
+	count: integer("count").notNull().default(0),
+	updatedAt: timestamp("updated_at", { withTimezone: true })
+		.notNull()
+		.defaultNow(),
+});

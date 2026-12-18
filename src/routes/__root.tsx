@@ -7,6 +7,7 @@ import {
 	useLocation,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { lazy, Suspense } from "react";
 
 import Footer from "../components/Footer";
 import Header from "../components/Header";
@@ -16,6 +17,8 @@ import ScrollToTop from "../components/ScrollToTop";
 import { Spinner } from "../components/ui/spinner";
 
 import appCss from "../styles.css?url";
+
+const ChatbotWidget = lazy(() => import("#/components/chatbot/ChatbotWidget"));
 
 const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getItem('theme');var mode=(stored==='light'||stored==='dark'||stored==='auto')?stored:'auto';var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var resolved=mode==='auto'?(prefersDark?'dark':'light'):mode;var root=document.documentElement;root.classList.remove('light','dark');root.classList.add(resolved);if(mode==='auto'){root.removeAttribute('data-theme')}else{root.setAttribute('data-theme',mode)}root.style.colorScheme=resolved;}catch(e){}})();`;
 
@@ -154,12 +157,25 @@ export const Route = createRootRoute({
 			</Link>
 		</main>
 	),
+	errorComponent: () => (
+		<main className="min-h-[60vh] flex flex-col items-center justify-center gap-4 px-4 sm:px-6 text-center">
+			<h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-muted-foreground/30">
+				oops
+			</h1>
+			<p className="text-base sm:text-lg text-muted-foreground">
+				Something went wrong. Please reload the page.
+			</p>
+			<Link to="/" className="text-sm text-primary">
+				Back to Home
+			</Link>
+		</main>
+	),
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	const loc = useLocation();
 	const isAdmin =
-		loc.pathname.startsWith("/admin") || loc.pathname ==="/login";
+		loc.pathname.startsWith("/admin") || loc.pathname === "/login";
 
 	return (
 		<html lang="en" suppressHydrationWarning>
@@ -168,53 +184,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<HeadContent />
 			</head>
 			<body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0.24)]">
-				<script
-					defer
-					src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"
-				></script>
-				<script
-					dangerouslySetInnerHTML={{
-						__html: `(function(){var i=setInterval(function(){if(window.botpress){clearInterval(i);window.botpress.init(${JSON.stringify(
-							{
-								botId: "4160daa7-1be3-4d1e-b6ef-d2585925c0eb",
-								configuration: {
-									version: "v2",
-									botName: "Vert Bot",
-									botAvatar:
-										"https://files.bpcontent.cloud/2026/06/23/06/20260623062819-NM53T589.gif",
-									fabImage:
-										"https://files.bpcontent.cloud/2026/06/23/06/20260623062819-NM53T589.gif",
-									website: {},
-									email: {},
-									phone: {},
-									termsOfService: {},
-									privacyPolicy: {},
-									color: "#3276EA",
-									variant: "solid",
-									headerVariant: "solid",
-									themeMode: "light",
-									fontFamily: "inter",
-									radius: 4,
-									feedbackEnabled: false,
-									footer:
-										"[⚡ by Botpress](https://botpress.com/?from=webchat)",
-									soundEnabled: false,
-									proactiveMessageEnabled: false,
-									proactiveBubbleMessage: "Hi! 👋 Need help?",
-									proactiveBubbleTriggerType: "afterDelay",
-									proactiveBubbleDelayTime: 10,
-									conversationHistory: false,
-									homePageEnabled: false,
-									mainCardEnabled: false,
-									conversationStartersEnabled: false,
-									conversationStarters: [],
-									conversationStartersDisplayStyle: "cards",
-								},
-								clientId: "43a2f4e1-d418-4f74-b774-a33a0a2a976b",
-							},
-						)})}},100);})();`,
-					}}
-				/>
 				<ScrollReveal />
 				<RouteProgress />
 				{!isAdmin ? (
@@ -225,6 +194,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 						</div>
 						<Footer />
 						<ScrollToTop />
+						<Suspense fallback={null}>
+							<ChatbotWidget />
+						</Suspense>
 					</div>
 				) : (
 					children
