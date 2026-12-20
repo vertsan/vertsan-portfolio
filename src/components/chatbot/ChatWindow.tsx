@@ -1,5 +1,5 @@
-
-import { IconAlertCircle, IconSend } from "@tabler/icons-react";
+import { IconAlertCircle, IconSparkles } from "@tabler/icons-react";
+import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 import { SUGGESTED_QUESTIONS } from "#/features/chatbot/chatbot.constants";
@@ -10,6 +10,7 @@ import {
 
 import ChatHeader from "./ChatHeader";
 import ChatMessage from "./ChatMessage";
+import PromptBar from "./PromptBar";
 
 interface ChatWindowProps {
 	sessionId: string;
@@ -45,7 +46,6 @@ export default function ChatWindow({
 	sessionId,
 	onClose,
 }: ChatWindowProps) {
-	const [input, setInput] = useState("");
 	const [available, setAvailable] = useState(true);
 	const [hydrating, setHydrating] = useState(true);
 	const [historyError, setHistoryError] = useState<string | null>(null);
@@ -179,7 +179,6 @@ export default function ChatWindow({
 
 		if (!value || isLoading || hydrating) return;
 
-		setInput("");
 		setHistoryError(null);
 
 		void sendMessage(value);
@@ -216,17 +215,28 @@ export default function ChatWindow({
 	};
 
 	const lastMessage = messages.at(-1);
+	const lastMessageText =
+		lastMessage?.parts
+			?.filter((part) => part.type === "text")
+			.map((part) => (part.type === "text" ? part.content : ""))
+			.join("") ?? "";
 
 	const showTyping =
 		isLoading &&
-		lastMessage?.role !== "assistant" &&
-		messages.length > 0;
+		(lastMessage?.role !== "assistant" || !lastMessageText.trim());
 
 	return (
-		<section
+		<motion.section
 			aria-label="Ask Vert chat"
-			className="fixed inset-x-3 bottom-3 z-50 flex h-[min(78dvh,640px)] max-h-[calc(100dvh-1.5rem)] w-auto flex-col overflow-hidden rounded-2xl border border-border/80 bg-card text-card-foreground shadow-2xl shadow-black/20 animate-[chat-in_180ms_ease-out] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:h-[600px] sm:max-h-[calc(100dvh-6rem)] sm:w-[400px]"
+			initial={{ opacity: 0, y: 16, scale: 0.96 }}
+			animate={{ opacity: 1, y: 0, scale: 1 }}
+			exit={{ opacity: 0, y: 16, scale: 0.96 }}
+			transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+			className="fixed inset-x-3 bottom-3 z-50 flex h-[min(78dvh,680px)] max-h-[calc(100dvh-1.5rem)] w-auto flex-col overflow-hidden rounded-3xl border border-border/70 bg-card/95 text-card-foreground shadow-2xl shadow-black/25 ring-1 ring-white/5 backdrop-blur-xl sm:inset-x-auto sm:right-5 sm:bottom-5 sm:h-[620px] sm:max-h-[calc(100dvh-6rem)] sm:w-[420px]"
 		>
+			<div className="pointer-events-none absolute -top-24 right-0 h-48 w-48 rounded-full bg-primary/10 blur-3xl" />
+			<div className="pointer-events-none absolute -bottom-24 left-0 h-48 w-48 rounded-full bg-primary/5 blur-3xl" />
+
 			<ChatHeader
 				available={available}
 				canClear={messages.length > 0}
@@ -238,47 +248,80 @@ export default function ChatWindow({
 				role="log"
 				aria-live="polite"
 				aria-busy={isLoading}
-				className="flex flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 py-4"
+				className="relative flex flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 py-4 scroll-smooth"
 			>
 				{messages.length === 0 && !hydrating && (
-					<div className="my-auto px-2 text-center">
-						<p className="text-sm font-medium text-foreground">
-							Ask me about Vert's portfolio
+					<div className="my-auto flex flex-col items-center px-2 py-6 text-center">
+						<div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15 shadow-sm">
+							<IconSparkles size={26} stroke={1.6} aria-hidden="true" />
+						</div>
+						<p className="text-base font-semibold tracking-tight text-foreground">
+							Ask me about Vert
+						</p>
+						<p className="mt-1.5 max-w-[260px] text-xs leading-relaxed text-muted-foreground">
+							Grounded answers from verified portfolio data - projects, skills, and experience.
 						</p>
 
-						<p className="mt-1 text-xs text-muted-foreground">
-							Answers come only from published portfolio information.
-						</p>
-
-						<div className="mt-5 flex flex-wrap justify-center gap-2">
-							{SUGGESTED_QUESTIONS.map((question) => (
-								<button
+						<div className="mt-6 flex w-full flex-wrap justify-center gap-2">
+							{SUGGESTED_QUESTIONS.map((question, index) => (
+								<motion.button
 									key={question}
 									type="button"
+									initial={{ opacity: 0, y: 8 }}
+									animate={{ opacity: 1, y: 0 }}
+									transition={{ delay: 0.04 * index, duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
 									onClick={() => handleSend(question)}
 									disabled={hydrating || isLoading}
-									className="rounded-full border border-border bg-background/60 px-3 py-1.5 text-left text-xs text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-50"
+									className="rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-left text-xs text-muted-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-accent/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-50"
 								>
 									{question}
-								</button>
+								</motion.button>
 							))}
 						</div>
 					</div>
 				)}
 
-				{messages.map((message) => (
-					<ChatMessage key={message.id} message={message} />
+				{hydrating && messages.length === 0 && (
+					<div className="my-auto flex flex-col items-center gap-3 py-10 text-center">
+						<div className="flex gap-1.5">
+							<span className="size-2 animate-bounce rounded-full bg-primary/50 [animation-delay:-200ms]" />
+							<span className="size-2 animate-bounce rounded-full bg-primary/50 [animation-delay:-100ms]" />
+							<span className="size-2 animate-bounce rounded-full bg-primary/50" />
+						</div>
+						<p className="text-xs text-muted-foreground">Loading conversation...</p>
+					</div>
+				)}
+
+				{messages.map((message, index) => (
+					<ChatMessage
+						key={message.id}
+						message={message}
+						streaming={
+							isLoading &&
+							index === messages.length - 1 &&
+							message.role === "assistant"
+						}
+					/>
 				))}
 
 				{showTyping && (
-					<div className="flex items-center gap-2 text-xs text-muted-foreground">
-						<span className="flex gap-1">
-							<span className="size-1.5 animate-bounce rounded-full bg-primary/60 [animation-delay:-200ms]" />
-							<span className="size-1.5 animate-bounce rounded-full bg-primary/60 [animation-delay:-100ms]" />
-							<span className="size-1.5 animate-bounce rounded-full bg-primary/60" />
-						</span>
-						Thinking…
-					</div>
+					<motion.div
+						initial={{ opacity: 0, y: 6 }}
+						animate={{ opacity: 1, y: 0 }}
+						className="flex items-center gap-2.5"
+					>
+						<div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary ring-1 ring-primary/10">
+							<IconSparkles size={14} stroke={1.8} aria-hidden="true" />
+						</div>
+						<div className="inline-flex items-center gap-2 rounded-2xl rounded-tl-md border border-border/60 bg-muted/45 px-3.5 py-2.5 text-xs text-muted-foreground">
+							<span className="flex gap-1">
+								<span className="size-1.5 animate-bounce rounded-full bg-primary/60 [animation-delay:-200ms]" />
+								<span className="size-1.5 animate-bounce rounded-full bg-primary/60 [animation-delay:-100ms]" />
+								<span className="size-1.5 animate-bounce rounded-full bg-primary/60" />
+							</span>
+							<span>Thinking...</span>
+						</div>
+					</motion.div>
 				)}
 
 				{historyError && (
@@ -312,52 +355,28 @@ export default function ChatWindow({
 				<div ref={messagesEndRef} />
 			</div>
 
-			<form
-				className="border-t border-border/80 bg-card p-3"
-				onSubmit={(event) => {
-					event.preventDefault();
-					handleSend(input);
-				}}
-			>
-				<div className="flex items-end gap-2 rounded-xl border border-input bg-background px-3 py-2 focus-within:ring-2 focus-within:ring-ring/30">
-					<textarea
-						value={input}
-						onChange={(event) => setInput(event.target.value)}
-						onKeyDown={(event) => {
-							if (
-								event.key === "Enter" &&
-								!event.shiftKey &&
-								!event.nativeEvent.isComposing
-							) {
-								event.preventDefault();
-								handleSend(input);
-							}
-						}}
-						rows={1}
-						maxLength={2000}
-						placeholder="Ask a question…"
-						aria-label="Message the Ask Vert"
-						className="max-h-28 min-h-6 flex-1 resize-none bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground/70"
-					/>
-
-					<button
-						type="submit"
-						disabled={!input.trim() || isLoading || hydrating}
-						aria-label="Send message"
-						className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-35"
-					>
-						<IconSend
-							size={15}
-							stroke={1.8}
-							aria-hidden="true"
-						/>
-					</button>
-				</div>
-
+			<div className="border-t border-border/70 bg-card/80 p-3 backdrop-blur-sm">
+				<PromptBar
+					placeholder="Ask about Vert..."
+					sources={[]}
+					commands={[]}
+					models={[]}
+					efforts={[]}
+					busy={isLoading || hydrating}
+					onSend={(text: string) => handleSend(text)}
+					background="var(--card)"
+					color="var(--foreground)"
+					menuBackground="var(--popover, var(--card))"
+					sparkColor="var(--primary)"
+					sparkBoost={0}
+					width={420}
+					radius={16}
+					maxRows={4}
+				/>
 				<p className="mt-1.5 px-1 text-[10px] text-muted-foreground/70">
 					Enter to send · Shift + Enter for a new line
 				</p>
-			</form>
-		</section>
+			</div>
+		</motion.section>
 	);
 }
