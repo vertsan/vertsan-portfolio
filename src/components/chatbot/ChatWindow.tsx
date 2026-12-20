@@ -11,6 +11,7 @@ import {
 import ChatHeader from "./ChatHeader";
 import ChatMessage from "./ChatMessage";
 import PromptBar from "./PromptBar";
+import { ReasoningText } from "./ReasoningText";
 
 interface ChatWindowProps {
 	sessionId: string;
@@ -283,12 +284,11 @@ export default function ChatWindow({
 
 				{hydrating && messages.length === 0 && (
 					<div className="my-auto flex flex-col items-center gap-3 py-10 text-center">
-						<div className="flex gap-1.5">
-							<span className="size-2 animate-bounce rounded-full bg-primary/50 [animation-delay:-200ms]" />
-							<span className="size-2 animate-bounce rounded-full bg-primary/50 [animation-delay:-100ms]" />
-							<span className="size-2 animate-bounce rounded-full bg-primary/50" />
-						</div>
-						<p className="text-xs text-muted-foreground">Loading conversation...</p>
+						<ReasoningText
+							variant="swap"
+							phrases={["Loading conversation", "Restoring messages"]}
+							className="text-xs"
+						/>
 					</div>
 				)}
 
@@ -313,13 +313,18 @@ export default function ChatWindow({
 						<div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary ring-1 ring-primary/10">
 							<IconSparkles size={14} stroke={1.8} aria-hidden="true" />
 						</div>
-						<div className="inline-flex items-center gap-2 rounded-2xl rounded-tl-md border border-border/60 bg-muted/45 px-3.5 py-2.5 text-xs text-muted-foreground">
-							<span className="flex gap-1">
-								<span className="size-1.5 animate-bounce rounded-full bg-primary/60 [animation-delay:-200ms]" />
-								<span className="size-1.5 animate-bounce rounded-full bg-primary/60 [animation-delay:-100ms]" />
-								<span className="size-1.5 animate-bounce rounded-full bg-primary/60" />
-							</span>
-							<span>Thinking...</span>
+						<div className="inline-flex items-center rounded-2xl rounded-tl-md border border-border/60 bg-muted/45 px-3.5 py-2.5">
+							<ReasoningText
+								variant="cascade"
+								phrases={[
+									"Thinking",
+									"Reading portfolio context",
+									"Connecting the details",
+									"Crafting a response",
+								]}
+								indicator={null}
+								className="text-xs"
+							/>
 						</div>
 					</motion.div>
 				)}
