@@ -259,7 +259,7 @@ export default function ChatWindow({
 							Ask me about Vert
 						</p>
 						<p className="mt-1.5 max-w-[260px] text-xs leading-relaxed text-muted-foreground">
-							Grounded answers from verified portfolio data — projects, skills, and experience.
+							Grounded answers from verified portfolio data - projects, skills, and experience.
 						</p>
 
 						<div className="mt-6 flex w-full flex-wrap justify-center gap-2">
@@ -374,7 +374,7 @@ export default function ChatWindow({
 					maxRows={4}
 				/>
 				<p className="mt-1.5 px-1 text-[10px] text-muted-foreground/70">
-					Enter to send · Shift + Enter for a new line
+					Enter to send Â· Shift + Enter for a new line
 				</p>
 			</div>
 		</motion.section>
