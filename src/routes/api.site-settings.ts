@@ -46,6 +46,18 @@ export const Route = createFileRoute("/api/site-settings")({
 
 					return Response.json(settings);
 				} catch (err: unknown) {
+					const code =
+						(err as { code?: string; cause?: { code?: string } })?.code ??
+						(err as { cause?: { code?: string } })?.cause?.code;
+					if (code === "42P01") {
+						return Response.json(
+							{
+								error:
+									"site_settings table is missing. Run `npm run db:push` (or apply migrations), then try again.",
+							},
+							{ status: 503 },
+						);
+					}
 					const message = err instanceof Error ? err.message : "Unknown error";
 					console.error("Site settings POST error:", err);
 					return Response.json({ error: message }, { status: 500 });

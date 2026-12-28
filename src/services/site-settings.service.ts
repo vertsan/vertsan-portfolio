@@ -12,11 +12,19 @@ export function createSiteSettingsService() {
 	const repo = createSiteSettingsRepository();
 
 	async function getThemeSettings(): Promise<SiteThemeSettings> {
-		const row = await repo.get();
-		if (!row) return DEFAULTS;
-		return {
-			christmasEnabled: Boolean(row.christmasEnabled),
-		};
+		try {
+			const row = await repo.get();
+			if (!row) return DEFAULTS;
+			return {
+				christmasEnabled: Boolean(row.christmasEnabled),
+			};
+		} catch (err) {
+			// Table may not exist yet before migration is applied.
+			const code = (err as { code?: string; cause?: { code?: string } })?.code
+				?? (err as { cause?: { code?: string } })?.cause?.code;
+			if (code === "42P01") return DEFAULTS;
+			throw err;
+		}
 	}
 
 	async function updateThemeSettings(
