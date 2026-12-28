@@ -36,6 +36,13 @@
       "when": 1797601589318,
       "tag": "0004_lonely_tigra",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798431419363,
+      "tag": "0005_mushy_scarecrow",
+      "breakpoints": true
     }
   ]
 }

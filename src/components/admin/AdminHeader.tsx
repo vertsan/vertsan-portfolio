@@ -30,6 +30,7 @@ const breadcrumbMap: Record<string, string> = {
 	projects: "Projects",
 	certificates: "Certificates",
 	technologies: "Technologies",
+	settings: "Settings",
 };
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
@@ -55,8 +56,11 @@ export default function AdminHeader({
 	const loc = useLocation();
 	const segments = loc.pathname.split("/").filter(Boolean);
 	const [searchFocused, setSearchFocused] = useState(false);
-	const { enabled: christmasMode, toggle: toggleChristmasMode } =
-		useChristmasMode();
+	const {
+		enabled: christmasMode,
+		globalEnabled: christmasGlobalEnabled,
+		toggle: toggleChristmasMode,
+	} = useChristmasMode();
 
 	const crumbs: { label: string; to?: string }[] = [];
 	for (let i = 0; i < segments.length; i++) {
@@ -160,30 +164,32 @@ export default function AdminHeader({
 						<span className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-primary" />
 					</Button>
 
-					<Button
-						type="button"
-						variant="ghost"
-						size="icon"
-						onClick={toggleChristmasMode}
-						aria-label={
-							christmasMode
-								? "Turn off Christmas mode"
-								: "Turn on Christmas mode"
-						}
-						aria-pressed={christmasMode}
-						title={
-							christmasMode
-								? "Turn off Christmas mode"
-								: "Turn on Christmas mode"
-						}
-						className={`relative text-muted-foreground ${
-							christmasMode
-								? "bg-sky-500/15 text-sky-500 hover:bg-sky-500/20 dark:text-sky-300"
-								: ""
-						}`}
-					>
-						<Snowflake className="size-4" />
-					</Button>
+					{christmasGlobalEnabled && (
+						<Button
+							type="button"
+							variant="ghost"
+							size="icon"
+							onClick={toggleChristmasMode}
+							aria-label={
+								christmasMode
+									? "Turn off Christmas mode"
+									: "Turn on Christmas mode"
+							}
+							aria-pressed={christmasMode}
+							title={
+								christmasMode
+									? "Turn off Christmas mode"
+									: "Turn on Christmas mode"
+							}
+							className={`relative text-muted-foreground ${
+								christmasMode
+									? "bg-sky-500/15 text-sky-500 hover:bg-sky-500/20 dark:text-sky-300"
+									: ""
+							}`}
+						>
+							<Snowflake className="size-4" />
+						</Button>
+					)}
 					<ThemeToggle />
 
 					{/* User avatar */}

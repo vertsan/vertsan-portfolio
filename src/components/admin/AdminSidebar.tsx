@@ -59,7 +59,7 @@ const navSections: NavSection[] = [
 	{
 		label: "System",
 		items: [
-			{ label: "Settings", icon: Settings, disabled: true, color:"slate" },
+			{ to: "/admin/settings", label: "Settings", icon: Settings, color: "slate" },
 		],
 	},
 ];

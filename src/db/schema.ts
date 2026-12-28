@@ -412,3 +412,11 @@ export const chatRateLimits = pgTable("chat_rate_limits", {
 		.notNull()
 		.defaultNow(),
 });
+
+export const siteSettings = pgTable("site_settings", {
+	id: integer("id").primaryKey().default(1),
+	christmasEnabled: boolean("christmas_enabled").notNull().default(false),
+	updatedAt: timestamp("updated_at", { withTimezone: true })
+		.notNull()
+		.defaultNow(),
+});
