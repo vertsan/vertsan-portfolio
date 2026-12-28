@@ -67,8 +67,11 @@ function useScrollLock(locked: boolean) {
 export default function Header() {
 	const { pathname } = useLocation();
 	const [mobileOpen, setMobileOpen] = useState(false);
-	const { enabled: christmasMode, toggle: toggleChristmasMode } =
-		useChristmasMode();
+	const {
+		enabled: christmasMode,
+		globalEnabled: christmasGlobalEnabled,
+		toggle: toggleChristmasMode,
+	} = useChristmasMode();
 
 	useScrollLock(mobileOpen);
 
@@ -112,30 +115,32 @@ export default function Header() {
 						<Link to="/request-project">Start a project</Link>
 					</Button>
 					<PresenceBadge />
-					<Button
-						type="button"
-						variant="ghost"
-						size="icon"
-						onClick={toggleChristmasMode}
-						aria-label={
-							christmasMode
-								? "Turn off Christmas mode"
-								: "Turn on Christmas mode"
-						}
-						aria-pressed={christmasMode}
-						title={
-							christmasMode
-								? "Turn off Christmas mode"
-								: "Turn on Christmas mode"
-						}
-						className={`header-chip relative size-9 rounded-full p-2.5 active:scale-90 ${
-							christmasMode
-								? "bg-sky-500/15 text-sky-500 hover:bg-sky-500/20 dark:text-sky-300"
-								: ""
-						}`}
-					>
-						<Snowflake className="size-4" />
-					</Button>
+					{christmasGlobalEnabled && (
+						<Button
+							type="button"
+							variant="ghost"
+							size="icon"
+							onClick={toggleChristmasMode}
+							aria-label={
+								christmasMode
+									? "Turn off Christmas mode"
+									: "Turn on Christmas mode"
+							}
+							aria-pressed={christmasMode}
+							title={
+								christmasMode
+									? "Turn off Christmas mode"
+									: "Turn on Christmas mode"
+							}
+							className={`header-chip relative size-9 rounded-full p-2.5 active:scale-90 ${
+								christmasMode
+									? "bg-sky-500/15 text-sky-500 hover:bg-sky-500/20 dark:text-sky-300"
+									: ""
+							}`}
+						>
+							<Snowflake className="size-4" />
+						</Button>
+					)}
 					<ThemeToggle />
 					<Button
 						asChild
@@ -168,30 +173,32 @@ export default function Header() {
 						Vert<span className="text-primary">.</span>
 					</Link>
 					<div className="flex items-center gap-1">
-						<Button
-							type="button"
-							variant="ghost"
-							size="icon"
-							onClick={toggleChristmasMode}
-							aria-label={
-								christmasMode
-									? "Turn off Christmas mode"
-									: "Turn on Christmas mode"
-							}
-							aria-pressed={christmasMode}
-							title={
-								christmasMode
-									? "Turn off Christmas mode"
-									: "Turn on Christmas mode"
-							}
-							className={`header-chip relative size-9 rounded-full p-2.5 active:scale-90 ${
-								christmasMode
-									? "bg-sky-500/15 text-sky-500 hover:bg-sky-500/20 dark:text-sky-300"
-									: ""
-							}`}
-						>
-							<Snowflake className="size-4" />
-						</Button>
+						{christmasGlobalEnabled && (
+							<Button
+								type="button"
+								variant="ghost"
+								size="icon"
+								onClick={toggleChristmasMode}
+								aria-label={
+									christmasMode
+										? "Turn off Christmas mode"
+										: "Turn on Christmas mode"
+								}
+								aria-pressed={christmasMode}
+								title={
+									christmasMode
+										? "Turn off Christmas mode"
+										: "Turn on Christmas mode"
+								}
+								className={`header-chip relative size-9 rounded-full p-2.5 active:scale-90 ${
+									christmasMode
+										? "bg-sky-500/15 text-sky-500 hover:bg-sky-500/20 dark:text-sky-300"
+										: ""
+								}`}
+							>
+								<Snowflake className="size-4" />
+							</Button>
+						)}
 						<MobileNavToggle isOpen={mobileOpen} onClick={toggleMenu} />
 					</div>
 				</MobileNavHeader>

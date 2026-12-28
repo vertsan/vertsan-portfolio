@@ -30,6 +30,7 @@ import { Route as AdminInquiriesRouteImport } from './routes/admin.inquiries'
 import { Route as AdminJobsRouteImport } from './routes/admin.jobs'
 import { Route as AdminProjectsRouteImport } from './routes/admin.projects'
 import { Route as AdminServicesRouteImport } from './routes/admin.services'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminTechnologiesRouteImport } from './routes/admin.technologies'
 import { Route as ApiAdminRouteImport } from './routes/api.admin'
 import { Route as ApiChatRouteImport } from './routes/api.chat'
@@ -39,6 +40,7 @@ import { Route as ApiPresenceRouteImport } from './routes/api.presence'
 import { Route as ApiPublicRouteImport } from './routes/api.public'
 import { Route as ApiResumeChatRouteImport } from './routes/api.resume-chat'
 import { Route as ApiServicesRouteImport } from './routes/api.services'
+import { Route as ApiSiteSettingsRouteImport } from './routes/api.site-settings'
 import { Route as ApiTestimonialsRouteImport } from './routes/api.testimonials'
 import { Route as ApiVisitorCountriesRouteImport } from './routes/api.visitor-countries'
 import { Route as ApiVotesRouteImport } from './routes/api.votes'
@@ -157,6 +159,11 @@ const AdminServicesRoute = AdminServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminTechnologiesRoute = AdminTechnologiesRouteImport.update({
   id: '/technologies',
   path: '/technologies',
@@ -200,6 +207,11 @@ const ApiResumeChatRoute = ApiResumeChatRouteImport.update({
 const ApiServicesRoute = ApiServicesRouteImport.update({
   id: '/api/services',
   path: '/api/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSiteSettingsRoute = ApiSiteSettingsRouteImport.update({
+  id: '/api/site-settings',
+  path: '/api/site-settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiTestimonialsRoute = ApiTestimonialsRouteImport.update({
@@ -284,6 +296,7 @@ export interface FileRoutesByFullPath {
   '/admin/jobs': typeof AdminJobsRoute
   '/admin/projects': typeof AdminProjectsRoute
   '/admin/services': typeof AdminServicesRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/admin/technologies': typeof AdminTechnologiesRoute
   '/api/admin': typeof ApiAdminRouteWithChildren
   '/api/chat': typeof ApiChatRoute
@@ -293,6 +306,7 @@ export interface FileRoutesByFullPath {
   '/api/public': typeof ApiPublicRoute
   '/api/resume-chat': typeof ApiResumeChatRoute
   '/api/services': typeof ApiServicesRoute
+  '/api/site-settings': typeof ApiSiteSettingsRoute
   '/api/testimonials': typeof ApiTestimonialsRoute
   '/api/visitor-countries': typeof ApiVisitorCountriesRoute
   '/api/votes': typeof ApiVotesRoute
@@ -326,6 +340,7 @@ export interface FileRoutesByTo {
   '/admin/jobs': typeof AdminJobsRoute
   '/admin/projects': typeof AdminProjectsRoute
   '/admin/services': typeof AdminServicesRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/admin/technologies': typeof AdminTechnologiesRoute
   '/api/admin': typeof ApiAdminRouteWithChildren
   '/api/chat': typeof ApiChatRoute
@@ -335,6 +350,7 @@ export interface FileRoutesByTo {
   '/api/public': typeof ApiPublicRoute
   '/api/resume-chat': typeof ApiResumeChatRoute
   '/api/services': typeof ApiServicesRoute
+  '/api/site-settings': typeof ApiSiteSettingsRoute
   '/api/testimonials': typeof ApiTestimonialsRoute
   '/api/visitor-countries': typeof ApiVisitorCountriesRoute
   '/api/votes': typeof ApiVotesRoute
@@ -371,6 +387,7 @@ export interface FileRoutesById {
   '/admin/jobs': typeof AdminJobsRoute
   '/admin/projects': typeof AdminProjectsRoute
   '/admin/services': typeof AdminServicesRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/admin/technologies': typeof AdminTechnologiesRoute
   '/api/admin': typeof ApiAdminRouteWithChildren
   '/api/chat': typeof ApiChatRoute
@@ -380,6 +397,7 @@ export interface FileRoutesById {
   '/api/public': typeof ApiPublicRoute
   '/api/resume-chat': typeof ApiResumeChatRoute
   '/api/services': typeof ApiServicesRoute
+  '/api/site-settings': typeof ApiSiteSettingsRoute
   '/api/testimonials': typeof ApiTestimonialsRoute
   '/api/visitor-countries': typeof ApiVisitorCountriesRoute
   '/api/votes': typeof ApiVotesRoute
@@ -417,6 +435,7 @@ export interface FileRouteTypes {
     | '/admin/jobs'
     | '/admin/projects'
     | '/admin/services'
+    | '/admin/settings'
     | '/admin/technologies'
     | '/api/admin'
     | '/api/chat'
@@ -426,6 +445,7 @@ export interface FileRouteTypes {
     | '/api/public'
     | '/api/resume-chat'
     | '/api/services'
+    | '/api/site-settings'
     | '/api/testimonials'
     | '/api/visitor-countries'
     | '/api/votes'
@@ -459,6 +479,7 @@ export interface FileRouteTypes {
     | '/admin/jobs'
     | '/admin/projects'
     | '/admin/services'
+    | '/admin/settings'
     | '/admin/technologies'
     | '/api/admin'
     | '/api/chat'
@@ -468,6 +489,7 @@ export interface FileRouteTypes {
     | '/api/public'
     | '/api/resume-chat'
     | '/api/services'
+    | '/api/site-settings'
     | '/api/testimonials'
     | '/api/visitor-countries'
     | '/api/votes'
@@ -503,6 +525,7 @@ export interface FileRouteTypes {
     | '/admin/jobs'
     | '/admin/projects'
     | '/admin/services'
+    | '/admin/settings'
     | '/admin/technologies'
     | '/api/admin'
     | '/api/chat'
@@ -512,6 +535,7 @@ export interface FileRouteTypes {
     | '/api/public'
     | '/api/resume-chat'
     | '/api/services'
+    | '/api/site-settings'
     | '/api/testimonials'
     | '/api/visitor-countries'
     | '/api/votes'
@@ -549,6 +573,7 @@ export interface RootRouteChildren {
   ApiPublicRoute: typeof ApiPublicRoute
   ApiResumeChatRoute: typeof ApiResumeChatRoute
   ApiServicesRoute: typeof ApiServicesRoute
+  ApiSiteSettingsRoute: typeof ApiSiteSettingsRoute
   ApiTestimonialsRoute: typeof ApiTestimonialsRoute
   ApiVisitorCountriesRoute: typeof ApiVisitorCountriesRoute
   ApiVotesRoute: typeof ApiVotesRoute
@@ -706,6 +731,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminServicesRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/technologies': {
       id: '/admin/technologies'
       path: '/technologies'
@@ -767,6 +799,13 @@ declare module '@tanstack/react-router' {
       path: '/api/services'
       fullPath: '/api/services'
       preLoaderRoute: typeof ApiServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/site-settings': {
+      id: '/api/site-settings'
+      path: '/api/site-settings'
+      fullPath: '/api/site-settings'
+      preLoaderRoute: typeof ApiSiteSettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/testimonials': {
@@ -864,6 +903,7 @@ interface AdminRouteChildren {
   AdminJobsRoute: typeof AdminJobsRoute
   AdminProjectsRoute: typeof AdminProjectsRoute
   AdminServicesRoute: typeof AdminServicesRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
   AdminTechnologiesRoute: typeof AdminTechnologiesRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
@@ -876,6 +916,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminJobsRoute: AdminJobsRoute,
   AdminProjectsRoute: AdminProjectsRoute,
   AdminServicesRoute: AdminServicesRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
   AdminTechnologiesRoute: AdminTechnologiesRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
@@ -946,6 +987,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicRoute: ApiPublicRoute,
   ApiResumeChatRoute: ApiResumeChatRoute,
   ApiServicesRoute: ApiServicesRoute,
+  ApiSiteSettingsRoute: ApiSiteSettingsRoute,
   ApiTestimonialsRoute: ApiTestimonialsRoute,
   ApiVisitorCountriesRoute: ApiVisitorCountriesRoute,
   ApiVotesRoute: ApiVotesRoute,
