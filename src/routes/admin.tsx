@@ -1,8 +1,12 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import AdminSidebar from "#/components/admin/AdminSidebar";
 import AdminHeader from "#/components/admin/AdminHeader";
 import AuthGuard from "#/components/admin/AuthGuard";
+
+const ChristmasSnowOverlay = lazy(
+	() => import("#/components/ChristmasSnowOverlay"),
+);
 
 export const Route = createFileRoute("/admin")({
 	component: AdminLayout,
@@ -27,6 +31,9 @@ function AdminLayout() {
 						<Outlet />
 					</main>
 				</div>
+				<Suspense fallback={null}>
+					<ChristmasSnowOverlay />
+				</Suspense>
 			</div>
 		</AuthGuard>
 	);
