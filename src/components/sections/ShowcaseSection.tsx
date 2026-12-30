@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { useReducedMotion } from "motion/react";
 import {
 	type CSSProperties,
 	useCallback,
@@ -64,6 +65,7 @@ function ShowcaseSkeleton({ perView }: { perView: number }) {
 export default function ShowcaseSection() {
 	const { items: projects, loading } = useLiveContent<Project>("projects");
 	const perView = usePerView();
+	const reducedMotion = useReducedMotion() ?? false;
 	const [index, setIndex] = useState(0);
 	const [paused, setPaused] = useState(false);
 
@@ -85,13 +87,13 @@ export default function ShowcaseSection() {
 	);
 
 	useEffect(() => {
-		if (paused || maxIndex === 0) return;
+		if (paused || reducedMotion || maxIndex === 0) return;
 		const timer = window.setInterval(
 			() => setIndex((current) => (current + 1) % (maxIndex + 1)),
 			AUTOPLAY_MS,
 		);
 		return () => window.clearInterval(timer);
-	}, [paused, maxIndex]);
+	}, [paused, reducedMotion, maxIndex]);
 
 	if (!isLoading && showcase.length === 0) return null;
 
@@ -112,7 +114,8 @@ export default function ShowcaseSection() {
 				) : (
 					<section
 						className="showcase-viewport"
-						aria-label="Featured projects carousel"
+						aria-roledescription="carousel"
+						aria-label="Featured projects"
 						onMouseEnter={() => setPaused(true)}
 						onMouseLeave={() => setPaused(false)}
 						onFocusCapture={() => setPaused(true)}
@@ -167,18 +170,13 @@ export default function ShowcaseSection() {
 							</Button>
 						</div>
 
-						<div
-							className="showcase-dots"
-							role="tablist"
-							aria-label="Project slides"
-						>
+						<div className="showcase-dots">
 							{showcase.slice(0, maxIndex + 1).map((project, i) => (
 								<button
 									key={project.slug ?? project.title}
 									type="button"
-									role="tab"
 									aria-label={`Go to slide ${i + 1}`}
-									aria-selected={i === safeIndex}
+									aria-current={i === safeIndex ? "true" : undefined}
 									onClick={() => goTo(i)}
 									className={`showcase-dot ${i === safeIndex ? "is-active" : ""}`}
 								/>

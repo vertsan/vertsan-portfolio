@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import AboutSection from "#/components/sections/AboutSection";
 import GetInTouchSection from "#/components/sections/GetInTouchSection";
 import HeroSection from "#/components/sections/HeroSection";
 import ShowcaseSection from "#/components/sections/ShowcaseSection";
 import TestimonialsSection from "#/components/sections/TestimonialsSection";
 import { DataProvider, type InitialData } from "#/lib/data-context";
+import { getPublicData } from "#/lib/public-data";
+import { primeCache } from "#/lib/useLiveContent";
 
 const EMPTY: InitialData = {
 	projects: [],
@@ -16,24 +17,19 @@ const EMPTY: InitialData = {
 };
 
 export const Route = createFileRoute("/")({
+	loader: async (): Promise<InitialData> => {
+		try {
+			return await getPublicData();
+		} catch {
+			return EMPTY;
+		}
+	},
 	component: Home,
 });
 
 function Home() {
-	const [data, setData] = useState<InitialData>(EMPTY);
-
-	useEffect(() => {
-		fetch("/api/public", {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: "{}",
-		})
-			.then((r) => r.json())
-			.then((json) => {
-				if (!json.error) setData(json);
-			})
-			.catch(() => {});
-	}, []);
+	const data = Route.useLoaderData();
+	primeCache(data);
 
 	return (
 		<DataProvider data={data}>

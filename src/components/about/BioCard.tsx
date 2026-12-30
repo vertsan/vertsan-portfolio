@@ -1,5 +1,8 @@
 import { Sparkles } from "lucide-react";
 import type { CSSProperties } from "react";
+import { Badge } from "#/components/ui/badge";
+import { Card, CardContent } from "#/components/ui/card";
+import { Separator } from "#/components/ui/separator";
 import StatCard from "./StatCard";
 
 const techStack = [
@@ -11,55 +14,79 @@ const techStack = [
 ];
 
 /**
- * Open-canvas right column: the bio, metrics and tagline sit directly on the
- * page background. Only hairlines and type define the hierarchy.
+ * Bio panel: a calm shadcn Card that holds the intro copy, tech stack,
+ * and key metrics. It stays readable on its own and pairs with the portrait.
  */
 export default function BioCard() {
 	return (
-		<section
+		<Card
 			aria-labelledby="about-bio-heading"
 			data-reveal
 			style={{ "--reveal-delay": "120ms" } as CSSProperties}
-			className="flex h-full flex-col bg-transparent"
+			className="h-full gap-0 border-border/60 bg-card/40 py-0 shadow-sm backdrop-blur-sm hover:translate-y-0 hover:shadow-sm"
 		>
-			<div className="max-w-xl">
-				<h2
-					id="about-bio-heading"
-					className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white sm:text-3xl"
-				>
-					A bit about me
-				</h2>
+			<CardContent className="flex h-full flex-col p-6 sm:p-8">
+				<div className="max-w-xl space-y-4">
+					<p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+						Background
+					</p>
+					<h2
+						id="about-bio-heading"
+						className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+					>
+						A bit about me
+					</h2>
+					<p className="text-base leading-relaxed text-muted-foreground sm:text-[17px]">
+						I focus on building interfaces that are fast, accessible, and
+						visually clean. I enjoy working across the full stack — from
+						pixel-perfect frontends to robust backends.
+					</p>
+				</div>
 
-				<p className="mt-4 text-base leading-relaxed text-neutral-600 dark:text-neutral-300 sm:text-[17px]">
-					I focus on building interfaces that are fast, accessible, and visually
-					clean. I enjoy working across the full stack - from pixel-perfect
-					frontends to robust backends.
-				</p>
+				<div className="mt-6">
+					<p className="mb-3 text-xs font-medium text-muted-foreground">
+						Tech I work with
+					</p>
+					<ul aria-label="Tech stack" className="flex flex-wrap gap-2">
+						{techStack.map((tech) => (
+							<li key={tech}>
+								<Badge
+									variant="secondary"
+									className="rounded-full px-3 py-1 text-xs font-medium"
+								>
+									{tech}
+								</Badge>
+							</li>
+						))}
+					</ul>
+				</div>
 
-				<ul aria-label="Tech stack" className="mt-6 flex flex-wrap gap-2.5">
-					{techStack.map((tech) => (
-						<li key={tech} className="ui-chip">
-							{tech}
-						</li>
-					))}
-				</ul>
-			</div>
+				<Separator className="my-8 bg-border/60" />
 
-			<div className="mt-10 grid grid-cols-2 divide-x divide-black/10 border-y border-black/10 py-6 dark:divide-white/10 dark:border-white/10 sm:mt-12">
-				<StatCard
-					value={2.5}
-					decimals={1}
-					suffix="+"
-					label="Years Experience"
-					delay={180}
-				/>
-				<StatCard value={10} suffix="+" label="Projects Delivered" delay={240} />
-			</div>
+				<div className="grid grid-cols-2 gap-6 sm:gap-8">
+					<StatCard
+						value={2.5}
+						decimals={1}
+						suffix="+"
+						label="Years of experience"
+						delay={180}
+					/>
+					<StatCard
+						value={10}
+						suffix="+"
+						label="Projects delivered"
+						delay={240}
+					/>
+				</div>
 
-			<p className="mt-auto flex items-center gap-2 pt-8 text-xs text-neutral-500 dark:text-neutral-400">
-				<Sparkles className="size-3.5 shrink-0 text-(--accent-1)" aria-hidden="true" />
-				Always learning, always building
-			</p>
-		</section>
+				<div className="mt-auto flex items-center gap-2 pt-8 text-sm text-muted-foreground">
+					<Sparkles
+						className="size-4 shrink-0 text-primary/80"
+						aria-hidden="true"
+					/>
+					<span>Always learning, always building.</span>
+				</div>
+			</CardContent>
+		</Card>
 	);
 }

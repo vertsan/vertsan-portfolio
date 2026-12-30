@@ -8,14 +8,13 @@ import {
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { lazy, Suspense } from "react";
-
+import { canonicalUrl, site } from "#/lib/site";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import RouteProgress from "../components/RouteProgress";
 import ScrollReveal from "../components/ScrollReveal";
 import ScrollToTop from "../components/ScrollToTop";
 import { Spinner } from "../components/ui/spinner";
-
 import appCss from "../styles.css?url";
 
 const ChatbotWidget = lazy(() => import("#/components/chatbot/ChatbotWidget"));
@@ -54,25 +53,35 @@ export const Route = createRootRoute({
 				content: "ysOW2503SgfmufIhlZ3WVrF7TONcyLm3mwwDjquUS4s",
 			},
 			{
-				title: "vert",
+				title: site.title,
 			},
 			{
 				name: "description",
-				content:
-					"Vert San — Software Engineer building accessible, performant web applications with modern technologies.",
+				content: site.description,
+			},
+			{
+				name: "author",
+				content: site.name,
+			},
+			{
+				rel: "canonical",
+				href: canonicalUrl(),
 			},
 			{
 				property: "og:title",
-				content: "Vert San — Software Engineer",
+				content: site.title,
 			},
 			{
 				property: "og:description",
-				content:
-					"Portfolio and resume of Vert San — building accessible, performant web applications with modern technologies.",
+				content: site.description,
 			},
 			{
 				property: "og:image",
-				content: "https://vertsan.netlify.app/og-image.png",
+				content: site.ogImage,
+			},
+			{
+				property: "og:image:alt",
+				content: `${site.name} — ${site.role}`,
 			},
 			{
 				property: "og:image:width",
@@ -84,11 +93,15 @@ export const Route = createRootRoute({
 			},
 			{
 				property: "og:url",
-				content: "https://vertsan.netlify.app",
+				content: canonicalUrl(),
 			},
 			{
 				property: "og:type",
 				content: "website",
+			},
+			{
+				property: "og:locale",
+				content: site.locale,
 			},
 			{
 				name: "twitter:card",
@@ -96,16 +109,15 @@ export const Route = createRootRoute({
 			},
 			{
 				name: "twitter:title",
-				content: "Vert San — Software Engineer",
+				content: site.title,
 			},
 			{
 				name: "twitter:description",
-				content:
-					"Portfolio and resume of Vert San — building accessible, performant web applications with modern technologies.",
+				content: site.description,
 			},
 			{
 				name: "twitter:image",
-				content: "https://vertsan.netlify.app/og-image.png",
+				content: site.ogImage,
 			},
 			{
 				property: "twitter:image:width",
@@ -137,43 +149,75 @@ export const Route = createRootRoute({
 			},
 			{
 				rel: "stylesheet",
-				href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Maven+Pro:wght@400..900&display=swap",
+				href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Maven+Pro:wght@400..900&display=swap",
 			},
 		],
 	}),
 	shellComponent: RootDocument,
 	pendingComponent: () => (
-		<div className="flex min-h-[60vh] items-center justify-center">
-			<Spinner className="size-7" />
+		<div
+			className="flex min-h-[60vh] items-center justify-center"
+			aria-busy="true"
+			aria-live="polite"
+		>
+			<div className="flex flex-col items-center gap-3 text-muted-foreground">
+				<Spinner className="size-6" />
+				<p className="text-sm">Loading…</p>
+			</div>
 		</div>
 	),
 	notFoundComponent: () => (
-		<main className="min-h-[60vh] flex flex-col items-center justify-center gap-4 px-4 sm:px-6 text-center">
-			<h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-muted-foreground/30">
-				404
-			</h1>
-			<p className="text-base sm:text-lg text-muted-foreground">
-				Page not found
+		<div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center sm:px-6">
+			<p className="text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">
+				Error 404
 			</p>
-			<Link to="/" className="text-sm text-primary">
-				Back to Home
+			<h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+				Page not found
+			</h1>
+			<p className="max-w-md text-base text-muted-foreground">
+				The page you’re looking for doesn’t exist or has been moved.
+			</p>
+			<Link
+				to="/"
+				className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+			>
+				Back to home
 			</Link>
-		</main>
+		</div>
 	),
 	errorComponent: () => (
-		<main className="min-h-[60vh] flex flex-col items-center justify-center gap-4 px-4 sm:px-6 text-center">
-			<h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-muted-foreground/30">
-				oops
-			</h1>
-			<p className="text-base sm:text-lg text-muted-foreground">
-				Something went wrong. Please reload the page.
+		<div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center sm:px-6">
+			<p className="text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">
+				Something went wrong
 			</p>
-			<Link to="/" className="text-sm text-primary">
-				Back to Home
+			<h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+				Unexpected error
+			</h1>
+			<p className="max-w-md text-base text-muted-foreground">
+				Please refresh the page, or head back home if the problem continues.
+			</p>
+			<Link
+				to="/"
+				className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+			>
+				Back to home
 			</Link>
-		</main>
+		</div>
 	),
 });
+
+const STRUCTURED_DATA = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: site.name,
+	jobTitle: site.role,
+	description: site.description,
+	url: site.url,
+	email: `mailto:${site.email}`,
+	sameAs: site.socials
+		.filter((social) => social.href.startsWith("http"))
+		.map((social) => social.href),
+};
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	const loc = useLocation();
@@ -183,18 +227,38 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<head>
+				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: static inline theme bootstrap */}
 				<script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+				<script
+					type="application/ld+json"
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD from site config
+					dangerouslySetInnerHTML={{
+						__html: JSON.stringify(STRUCTURED_DATA),
+					}}
+				/>
 				<HeadContent />
 			</head>
-			<body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0.24)]">
+			<body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-primary/20">
+				<a
+					href="#main-content"
+					className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:shadow-lg"
+				>
+					Skip to content
+				</a>
 				<ScrollReveal />
 				<RouteProgress />
 				{!isAdmin ? (
-					<div className="min-h-screen bg-card overflow-x-clip pb-[env(safe-area-inset-bottom)]">
+					<div className="flex min-h-screen flex-col overflow-x-clip bg-background pb-[env(safe-area-inset-bottom)]">
 						<Header />
-						<div key={loc.pathname} className="animate-page-enter">
-							{children}
-						</div>
+						<main
+							id="main-content"
+							tabIndex={-1}
+							className="flex-1 outline-none"
+						>
+							<div key={loc.pathname} className="animate-page-enter">
+								{children}
+							</div>
+						</main>
 						<Footer />
 						<ScrollToTop />
 						<Suspense fallback={null}>
@@ -205,14 +269,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 						</Suspense>
 					</div>
 				) : (
-					<>
+					<main id="main-content" tabIndex={-1} className="outline-none">
 						{children}
 						{loc.pathname === "/login" && (
 							<Suspense fallback={null}>
 								<ChristmasSnowOverlay />
 							</Suspense>
 						)}
-					</>
+					</main>
 				)}
 				{import.meta.env.DEV && (
 					<TanStackDevtools
