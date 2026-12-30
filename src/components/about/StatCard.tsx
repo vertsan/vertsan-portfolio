@@ -70,15 +70,13 @@ export default function StatCard({
 			ref={ref}
 			data-reveal
 			style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
-			className="px-4 first:pl-0 last:pr-0 sm:px-6"
+			className="min-w-0"
 		>
-			<p className="text-2xl font-semibold tracking-tight tabular-nums text-neutral-900 dark:text-white sm:text-3xl">
+			<p className="text-3xl font-semibold tracking-tight tabular-nums text-foreground sm:text-4xl">
 				{count.toFixed(decimals)}
 				{suffix}
 			</p>
-			<p className="mt-1.5 text-xs font-medium text-neutral-500 dark:text-neutral-400">
-				{label}
-			</p>
+			<p className="mt-2 text-sm leading-snug text-muted-foreground">{label}</p>
 		</div>
 	);
 }

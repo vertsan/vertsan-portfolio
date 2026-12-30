@@ -1,9 +1,7 @@
-import { TelegramIcon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { type CSSProperties, useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import {
 	SiNextdotjs,
 	SiReact,
@@ -12,14 +10,15 @@ import {
 } from "react-icons/si";
 import ElapsedYearsCounter from "#/components/ElapsedYearsCounter";
 import LogoLoop from "#/components/LogoLoop";
+import SocialIcon from "#/components/SocialIcon";
 import WhatICanDoSection from "#/components/sections/WhatICanDoSection";
 import { buttonVariants } from "#/components/ui/button";
 import Heatwave from "#/components/ui/Heatwave";
 import RotatingText from "#/components/ui/RotatingText";
-import { useInitialData } from "#/lib/data-context";
+import { useInViewport } from "#/hooks/use-in-viewport";
+import { site } from "#/lib/site";
 import { useIsDark } from "#/lib/useIsDark";
 
-const EMAIL = "itsanvert@gmail.com";
 const BIRTH_DATE = new Date("2004-09-25T00:00:00Z");
 
 /** The hero statement cycles its second adjective — see the supporting copy. */
@@ -28,35 +27,6 @@ const HERO_ADJECTIVES = ["immersive", "accessible", "scalable", "secure"];
 /** Cool edge → hot crown palettes that read against each theme. */
 const HEATWAVE_DARK = ["#1e1b4b", "#4338ca", "#6366f1", "#22d3ee", "#ecfeff"];
 const HEATWAVE_LIGHT = ["#e0e7ff", "#a5b4fc", "#6366f1", "#0ea5e9", "#f0f9ff"];
-
-const socials = [
-	{
-		href: "https://github.com/vertsan",
-		label: "GitHub",
-		icon: <Github aria-hidden="true" className="size-4" />,
-	},
-	{
-		href: "https://linkedin.com/in/vertsan",
-		label: "LinkedIn",
-		icon: <Linkedin aria-hidden="true" className="size-4" />,
-	},
-	{
-		href: `mailto:${EMAIL}`,
-		label: "Email",
-		icon: <Mail aria-hidden="true" className="size-4" />,
-	},
-	{
-		href: "https://t.me/vertsan",
-		label: "Telegram",
-		icon: (
-			<HugeiconsIcon
-				aria-hidden="true"
-				icon={TelegramIcon}
-				className="size-4"
-			/>
-		),
-	},
-];
 
 const heroTechLogos = [
 	{
@@ -87,50 +57,15 @@ const heroTechLogos = [
 const reveal = (delay: number) =>
 	({ "--reveal-delay": `${delay}ms` }) as CSSProperties;
 
-function useCountUp(target: number, duration = 1400) {
-	const [value, setValue] = useState(0);
-	const reduced = useReducedMotion() ?? false;
-
-	useEffect(() => {
-		if (reduced || target <= 0) {
-			setValue(target);
-			return;
-		}
-
-		let frame = 0;
-		const start = performance.now();
-
-		const tick = (now: number) => {
-			const progress = Math.min((now - start) / duration, 1);
-			const eased = 1 - (1 - progress) ** 3;
-			setValue(Math.round(eased * target));
-			if (progress < 1) frame = requestAnimationFrame(tick);
-		};
-
-		frame = requestAnimationFrame(tick);
-		return () => cancelAnimationFrame(frame);
-	}, [target, duration, reduced]);
-
-	return value;
-}
-
 /**
- * Home hero — a full-bleed Heatwave field with centered, bottom-anchored copy.
+ * Home hero - a full-bleed Heatwave field with centered, bottom-anchored copy.
  * The waves carry the composition; the supporting UI stays quiet so the light
  * and the type do the work.
  */
 export default function HeroSection() {
 	const isDark = useIsDark();
 	const reduced = useReducedMotion() ?? false;
-	const projects = useInitialData<{ profit?: number }>("projects");
-	const totalProfit = projects.reduce(
-		(sum, p) => sum + (Number(p.profit) || 0),
-		0,
-	);
-	const paidProjects = projects.filter(
-		(p) => (Number(p.profit) || 0) > 0,
-	).length;
-	const animatedProfit = useCountUp(totalProfit);
+	const [fieldRef, fieldInView] = useInViewport<HTMLDivElement>();
 
 	return (
 		<section
@@ -143,6 +78,7 @@ export default function HeroSection() {
 				{/* FULL-BLEED FIELD                                                */}
 				{/* ============================================================== */}
 				<div
+					ref={fieldRef}
 					aria-hidden="true"
 					className="pointer-events-none absolute inset-x-0 top-0 h-svh select-none"
 				>
@@ -165,7 +101,7 @@ export default function HeroSection() {
 						mouseInteraction={!reduced}
 						mouseStrength={1.2}
 						clickWave={!reduced}
-						paused={reduced}
+						paused={reduced || !fieldInView}
 						className="size-full"
 					/>
 				</div>
@@ -306,19 +242,19 @@ export default function HeroSection() {
 							className="mt-8 flex w-full flex-col items-center gap-5 pt-5 sm:mt-10 sm:gap-6"
 						>
 							<div className="flex items-center justify-center gap-1">
-								{socials.map(({ href, label, icon }) => {
+								{site.socials.map(({ href, label, icon }) => {
 									const external = href.startsWith("http");
 									return (
 										<a
 											key={label}
 											href={href}
 											target={external ? "_blank" : undefined}
-											rel={external ? "noreferrer" : undefined}
+											rel={external ? "noopener noreferrer" : undefined}
 											aria-label={label}
 											title={label}
 											className="ui-focusable flex size-9 items-center justify-center rounded-full text-(--ui-text-muted) transition-colors hover:bg-(--ui-accent-soft) hover:text-(--ui-accent)"
 										>
-											{icon}
+											<SocialIcon name={icon} className="size-4" />
 										</a>
 									);
 								})}

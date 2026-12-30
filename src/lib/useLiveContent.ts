@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { useInitialData } from "#/lib/data-context";
+import { type InitialData, useInitialData } from "#/lib/data-context";
 
 interface LiveContentResult<T> {
 	items: T[];
@@ -32,6 +32,14 @@ export function setCache<T>(collection: string, data: T[]): void {
 	cache.set(collection, { data, at: Date.now() });
 }
 
+/** Seeds the client cache from route-loader data to avoid duplicate requests. */
+export function primeCache(data: Partial<Record<string, unknown[]>>): void {
+	const now = Date.now();
+	for (const [collection, items] of Object.entries(data)) {
+		if (Array.isArray(items)) cache.set(collection, { data: items, at: now });
+	}
+}
+
 export function clearCache(collection?: string): void {
 	if (collection) {
 		cache.delete(collection);
@@ -44,7 +52,7 @@ export function useLiveContent<T>(
 	collection: string,
 	ssrFallback?: T[],
 ): LiveContentResult<T> {
-	const ssrData = useInitialData<T>(collection as any);
+	const ssrData = useInitialData<T>(collection as keyof InitialData);
 	const initial = ssrData.length > 0 ? ssrData : (ssrFallback ?? []);
 
 	const [items, setItems] = useState<T[]>(() => {

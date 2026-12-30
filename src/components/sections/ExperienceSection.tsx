@@ -1,14 +1,15 @@
 import { Briefcase, CalendarDays } from "lucide-react";
 import { marked } from "marked";
 import { useMemo } from "react";
-import { Skeleton } from "#/components/ui/skeleton";
 import ActivityGallery from "#/components/sections/ActivityGallery";
 import EditorialHeading from "#/components/sections/EditorialHeading";
 import EditorialTimeline from "#/components/sections/EditorialTimeline";
+import { Skeleton } from "#/components/ui/skeleton";
 import { useLiveContent } from "#/lib/useLiveContent";
+import { cn } from "#/lib/utils";
 import {
-	normalizeActivityGallery,
 	type ActivityImage,
+	normalizeActivityGallery,
 } from "#/types/activity-gallery";
 
 interface Job {
@@ -48,7 +49,14 @@ function ExperienceShimmer() {
 const renderContent = (content: string) =>
 	marked(content, { async: false, breaks: true });
 
-export default function ExperienceSection() {
+export default function ExperienceSection({
+	embedded = false,
+	className,
+}: {
+	/** When rendered inside another section (e.g. About), drop outer padding. */
+	embedded?: boolean;
+	className?: string;
+}) {
 	const { items: jobs, loading } = useLiveContent<Job>("jobs");
 	const sortedJobs = useMemo(
 		() =>
@@ -59,14 +67,40 @@ export default function ExperienceSection() {
 		[jobs],
 	);
 
-	if (loading && jobs.length === 0) return <ExperienceShimmer />;
+	if (loading && jobs.length === 0) {
+		if (embedded) {
+			return (
+				<div className={cn("py-10 md:py-14", className)} aria-busy="true">
+					<div className="mx-auto max-w-4xl space-y-10">
+						<div className="space-y-4 text-center">
+							<Skeleton className="mx-auto h-3 w-24" />
+							<Skeleton className="mx-auto h-10 w-56" />
+							<Skeleton className="mx-auto h-5 w-72 max-w-full" />
+						</div>
+						{[1, 2].map((item) => (
+							<div key={item} className="ml-8 space-y-4 sm:ml-12">
+								<Skeleton className="h-7 w-64" />
+								<Skeleton className="h-4 w-48" />
+								<Skeleton className="h-20 w-full" />
+							</div>
+						))}
+					</div>
+				</div>
+			);
+		}
+		return <ExperienceShimmer />;
+	}
 
 	return (
 		<section
 			id="experience"
-			className="scroll-mt-20 px-4 py-20 sm:px-6 md:py-28 lg:px-8"
+			className={cn(
+				"scroll-mt-20",
+				embedded ? "py-10 md:py-14" : "px-4 py-20 sm:px-6 md:py-28 lg:px-8",
+				className,
+			)}
 		>
-			<div className="mx-auto w-full max-w-4xl space-y-14 md:space-y-20">
+			<div className="mx-auto w-full max-w-4xl space-y-12 md:space-y-16">
 				<EditorialHeading
 					eyebrow="Career"
 					title="Experience"
@@ -127,17 +161,25 @@ export default function ExperienceSection() {
 									/>
 								)}
 								{job.tags?.length > 0 && (
-									<div
-									className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 pt-1"
+									<ul
+										className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 pt-1"
 										aria-label="Technologies and tools"
 									>
 										{job.tags.map((tag, index) => (
-											<span key={tag} className="inline-flex items-center gap-2.5 text-[0.7rem] text-muted-foreground">
-												{index > 0 && <span className="size-0.5 rounded-full bg-foreground/35" aria-hidden="true" />}
+											<li
+												key={tag}
+												className="inline-flex items-center gap-2.5 text-[0.7rem] text-muted-foreground"
+											>
+												{index > 0 && (
+													<span
+														className="size-0.5 rounded-full bg-foreground/35"
+														aria-hidden="true"
+													/>
+												)}
 												{tag}
-											</span>
+											</li>
 										))}
-									</div>
+									</ul>
 								)}
 								<ActivityGallery
 									images={normalizeActivityGallery(job.gallery)}

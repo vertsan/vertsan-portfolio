@@ -1,8 +1,10 @@
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import type { CSSProperties } from "react";
 import GradientASCII from "#/components/GradientASCII";
+import SocialIcon from "#/components/SocialIcon";
 import { Button } from "#/components/ui/button";
 import { GRADIENT_ASCII_COLORS } from "#/lib/gradient-ascii";
+import { site } from "#/lib/site";
 import { useIsDark } from "#/lib/useIsDark";
 
 /** Radial falloff from the top edge, fading the shader into the card base. */
@@ -71,63 +73,55 @@ export default function GetInTouchSection() {
 						</h2>
 
 						<p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-neutral-600 md:text-lg dark:text-neutral-300">
-							Wanna chat? Let's{" "}
+							{site.availability}. Let's{" "}
 							<a
-								href="mailto:hello@vertsan.com?subject=Let's%20schedule%20a%20meet"
+								href={`mailto:${site.email}?subject=${encodeURIComponent("Let's schedule a meet")}`}
 								className="font-medium text-[#4f46e5] underline-offset-4 hover:underline dark:text-[#38bdf8]"
 							>
 								schedule a meet
 							</a>{" "}
-							or drop an{" "}
+							or{" "}
 							<a
-								href="mailto:hello@vertsan.com"
+								href={`mailto:${site.email}`}
 								className="font-medium text-[#4f46e5] underline-offset-4 hover:underline dark:text-[#38bdf8]"
 							>
-								email
+								send an email
 							</a>
-							{"."} I will be ignoring all soliciting.
+							{"."} For project inquiries, a short note about your goals and
+							timeline is the best place to start.
 						</p>
 
-						<div className="mt-9">
-							<Button variant="ghost" asChild>
-								<a href="mailto:hello@vertsan.com">
+						<div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+							<Button asChild>
+								<a href={`mailto:${site.email}`}>
 									<Mail className="size-4" />
 									Send a Message
 									<ArrowUpRight className="size-4" />
 								</a>
 							</Button>
+							<Button variant="outline" asChild>
+								<a href="/request-project">Request a project</a>
+							</Button>
 						</div>
 
 						<div className="mt-10 flex flex-col items-center gap-4">
 							<div className="flex items-center justify-center gap-3">
-								{[
-									{
-										href: "https://github.com/vertsan",
-										label: "GitHub",
-										icon: Github,
-									},
-									{
-										href: "https://linkedin.com/in/vertsan",
-										label: "LinkedIn",
-										icon: Linkedin,
-									},
-									{
-										href: "mailto:hello@vertsan.com",
-										label: "Email",
-										icon: Mail,
-									},
-								].map(({ href, label, icon: Icon }) => (
-									<a
-										key={label}
-										href={href}
-										target="_blank"
-										rel="noreferrer"
-										aria-label={label}
-										className="inline-flex size-10 items-center justify-center rounded-full border border-black/10 bg-white text-neutral-600 transition-colors duration-200 hover:border-black/20 hover:bg-neutral-50 hover:text-neutral-950 dark:border-white/10 dark:bg-white/[0.02] dark:text-neutral-300 dark:hover:border-white/25 dark:hover:bg-white/5 dark:hover:text-white"
-									>
-										<Icon className="size-4" />
-									</a>
-								))}
+								{site.socials.map(({ href, label, icon }) => {
+									const external = href.startsWith("http");
+									return (
+										<a
+											key={label}
+											href={href}
+											target={external ? "_blank" : undefined}
+											rel={external ? "noopener noreferrer" : undefined}
+											aria-label={label}
+											title={label}
+											className="inline-flex size-10 items-center justify-center rounded-full border border-black/10 bg-white text-neutral-600 transition-colors duration-200 hover:border-black/20 hover:bg-neutral-50 hover:text-neutral-950 dark:border-white/10 dark:bg-white/[0.02] dark:text-neutral-300 dark:hover:border-white/25 dark:hover:bg-white/5 dark:hover:text-white"
+										>
+											<SocialIcon name={icon} className="size-4" />
+										</a>
+									);
+								})}
 							</div>
 						</div>
 					</div>

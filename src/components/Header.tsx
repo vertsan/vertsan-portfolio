@@ -111,7 +111,11 @@ export default function Header() {
 				/>
 
 				<div className="relative z-20 flex shrink-0 items-center gap-1 md:gap-1.5">
-					<Button asChild size="sm" className="hidden rounded-full px-4 sm:inline-flex">
+					<Button
+						asChild
+						size="sm"
+						className="hidden rounded-full px-4 sm:inline-flex"
+					>
 						<Link to="/request-project">Start a project</Link>
 					</Button>
 					<PresenceBadge />
@@ -154,7 +158,7 @@ export default function Header() {
 							<span
 								id={loginTooltipId}
 								role="tooltip"
-								className="pointer-events-none absolute right-0 top-full z-50 mt-2 whitespace-nowrap rounded-md border border-border/60 bg-background/95 px-2 py-1 text-[10px] font-medium text-muted-foreground opacity-0 shadow-[0_12px_32px_-16px_rgb(0_0_0/0.55)] backdrop-blur-lg transition-opacity duration-150 group-hover:opacity-100"
+								className="pointer-events-none absolute right-0 top-full z-50 mt-2 whitespace-nowrap rounded-md border border-border/60 bg-background/95 px-2 py-1 text-[10px] font-medium text-muted-foreground opacity-0 shadow-[0_12px_32px_-16px_rgb(0_0_0/0.55)] backdrop-blur-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
 							>
 								Admin login
 							</span>
@@ -199,6 +203,7 @@ export default function Header() {
 								<Snowflake className="size-4" />
 							</Button>
 						)}
+						<ThemeToggle />
 						<MobileNavToggle isOpen={mobileOpen} onClick={toggleMenu} />
 					</div>
 				</MobileNavHeader>
@@ -232,9 +237,9 @@ export default function Header() {
 						<Link
 							to="/request-project"
 							onClick={closeMenu}
-							className="header-chip header-chip-nav flex min-h-11 w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-sm font-medium cursor-pointer"
+							className="header-chip flex min-h-11 w-full items-center gap-3 rounded-xl bg-primary px-3 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
 						>
-							<span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+							<span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary-foreground/15 text-primary-foreground">
 								<Wrench className="size-4" />
 							</span>
 							Request a project

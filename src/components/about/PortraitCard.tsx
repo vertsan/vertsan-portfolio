@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
 import DitherVeil from "#/components/DitherVeil";
 import { useIsDark } from "#/lib/useIsDark";
+import { cn } from "#/lib/utils";
 
 const thumbnails = [
 	{ src: "/profile1.webp", alt: "Vert San portrait, photo 1" },
@@ -28,15 +29,20 @@ function usePrefersReducedMotion() {
  * One clear focal portrait inside a contained rounded frame. The dithered
  * portrait can never overlap page copy because it is clipped to this card.
  */
-export default function PortraitCard() {
+export default function PortraitCard({ className }: { className?: string }) {
 	const isDark = useIsDark();
 	const reducedMotion = usePrefersReducedMotion();
 
 	return (
-		<figure className="mx-auto w-full max-w-[420px] lg:mx-0 lg:max-w-none">
+		<figure
+			className={cn(
+				"mx-auto w-full max-w-[440px] lg:mx-0 lg:max-w-none",
+				className,
+			)}
+		>
 			<div
 				data-reveal
-				className="relative aspect-[4/5] w-full overflow-hidden rounded-[24px] border border-black/10 bg-white/[0.02] dark:border-white/10 dark:bg-white/[0.02]"
+				className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border/60 bg-card/30 shadow-sm"
 			>
 				<div
 					aria-hidden

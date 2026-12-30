@@ -1,41 +1,37 @@
 import type { CSSProperties } from "react";
+import { Badge } from "#/components/ui/badge";
 
 const reveal = (delay: number) =>
 	({ "--reveal-delay": `${delay}ms` }) as CSSProperties;
 
 /**
- * Centered About hero: pill label, headline and a comfortably narrow
+ * Centered About hero: eyebrow label, headline and a comfortably narrow
  * subtitle. Every element fades up on a 60ms stagger.
  */
 export default function AboutHero() {
 	return (
-		<header className="relative flex flex-col items-center text-center">
-			<span
-				data-reveal
-				style={{
-					...reveal(0),
-					borderColor: "var(--ui-border)",
-					backgroundColor: "var(--ui-surface-soft)",
-					color: "var(--ui-text-muted)",
-				}}
-				className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em]"
-			>
-				
-				About me
-			</span>
+		<header className="relative mx-auto flex max-w-2xl flex-col items-center text-center">
+			<div data-reveal style={reveal(0)}>
+				<Badge
+					variant="outline"
+					className="rounded-full border-border/70 bg-background/50 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground backdrop-blur-sm"
+				>
+					About me
+				</Badge>
+			</div>
 
 			<h1
 				data-reveal
 				style={reveal(60)}
-				className="mt-6 text-[2.5rem] font-bold leading-[1.05] tracking-[-0.035em] text-[var(--ui-text)] sm:text-5xl md:text-6xl lg:text-[3.75rem]"
+				className="mt-6 text-balance text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-foreground sm:text-5xl md:text-6xl"
 			>
 				Who I Am
 			</h1>
 
 			<p
 				data-reveal
-				style={{ ...reveal(120), color: "var(--ui-text-muted)" }}
-				className="mt-5 max-w-[35rem] text-base leading-[1.65] sm:text-[17px]"
+				style={reveal(120)}
+				className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
 			>
 				Software engineer crafting accessible, performant web applications with
 				modern technologies and clean architecture.

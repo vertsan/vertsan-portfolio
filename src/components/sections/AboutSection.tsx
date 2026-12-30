@@ -1,6 +1,7 @@
 import AboutHero from "#/components/about/AboutHero";
 import BioCard from "#/components/about/BioCard";
 import PortraitCard from "#/components/about/PortraitCard";
+import { Separator } from "#/components/ui/separator";
 import { cn } from "#/lib/utils";
 import EducationSection from "./EducationSection";
 import ExperienceSection from "./ExperienceSection";
@@ -8,37 +9,35 @@ import ExperienceSection from "./ExperienceSection";
 /**
  * About page — premium, minimal, dark-first.
  *
- * What changed and why:
- * - The dithered portrait used to sit behind the whole page and collided with
- *   the heading, breadcrumb and bio. It now lives inside a contained portrait
- *   frame, so it can never overlap text.
- * - The drifting photo collage was replaced by one clear focal portrait plus a
- *   quiet thumbnail row, removing the cluttered, uneven crop.
- * - Shared surface tokens (near-black canvas, #111114 cards, one indigo accent)
- *   keep spacing, contrast and hierarchy consistent across the page.
- * - GradientASCII stays as a faint, masked backdrop for depth without
- *   competing with the copy.
+ * Layout is owned here (single container + vertical rhythm). The intro pairs a
+ * contained DitherVeil portrait with a shadcn Card bio; experience/education
+ * render as embedded timeline chapters below, separated by hairline rules.
  */
 export default function AboutSection({
 	hideIntro = false,
+	className,
 }: {
 	/** Home already tells this story inside the hero. */
 	hideIntro?: boolean;
+	className?: string;
 }) {
 	return (
 		<section
 			id="about"
+			aria-label="About"
 			className={cn(
 				"relative scroll-mt-20 overflow-hidden",
-				!hideIntro && "about-shell pt-16 pb-20 sm:pt-20 md:pt-24 md:pb-24",
+				!hideIntro && "about-shell py-16 sm:py-20 md:py-24",
+				hideIntro && "py-8 sm:py-10",
+				className,
 			)}
 		>
-			<div className="relative z-10 mx-auto w-full max-w-[75rem] px-5 sm:px-6">
+			<div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-6">
 				{!hideIntro && (
-					<>
+					<div className="space-y-10 sm:space-y-12 lg:space-y-16">
 						<AboutHero />
 
-						<div className="mt-14 grid grid-cols-1 gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-16">
+						<div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
 							<div className="lg:col-span-5">
 								<PortraitCard />
 							</div>
@@ -46,12 +45,20 @@ export default function AboutSection({
 								<BioCard />
 							</div>
 						</div>
-					</>
+					</div>
 				)}
 
-				<ExperienceSection />
-				
-				<EducationSection />
+				<div className={cn(!hideIntro && "mt-12 sm:mt-16 lg:mt-20")}>
+					{!hideIntro && (
+						<Separator className="mb-2 bg-border/60" aria-hidden="true" />
+					)}
+					<ExperienceSection embedded />
+					<Separator
+						className="mx-auto max-w-4xl bg-border/60"
+						aria-hidden="true"
+					/>
+					<EducationSection embedded />
+				</div>
 			</div>
 		</section>
 	);
